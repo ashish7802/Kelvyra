@@ -4,6 +4,7 @@ import React, { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { createClientBrowser } from '@/lib/supabase/client';
 import Link from 'next/link';
+import Image from 'next/image';
 
 function LoginForm() {
   const router = useRouter();
@@ -80,9 +81,7 @@ function LoginForm() {
     <div className="w-full max-w-md bg-[#0d0d0d] border border-white/5 rounded-2xl p-8 backdrop-blur-md shadow-2xl relative">
       <div className="text-center mb-8">
         <Link href="/" className="inline-flex items-center gap-2 font-display font-bold text-xl text-white mb-3">
-          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: '28px', height: '28px' }}>
-            <path d="M25 15V85M25 50L65 15M35 42L75 85" stroke="#10b981" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
+          <Image src="/logo.png" alt="Kelvyra Logo" width={28} height={28} className="object-contain" />
           <span>KELVYRA</span>
         </Link>
         <h2 className="text-2xl font-bold font-display text-white">

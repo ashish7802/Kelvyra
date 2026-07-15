@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { subscribeNewsletter } from '@/actions/newsletter';
 
 export default function Footer() {
@@ -42,10 +43,8 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <Link href="/" className="footer-logo">
-              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: '24px', height: '24px' }}>
-                <path d="M25 15V85M25 50L65 15M35 42L75 85" stroke="var(--primary-emerald)" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
+            <Link href="/" className="footer-logo flex items-center gap-2">
+              <Image src="/logo.png" alt="Kelvyra Logo" width={24} height={24} className="object-contain" />
               <span>KELVYRA</span>
             </Link>
             <p className="footer-brand-desc">Engineering Premium Web Experiences. We build high-performance visual portals for modern companies.</p>

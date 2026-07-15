@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { createClientBrowser } from '@/lib/supabase/client';
 import { User } from '@supabase/supabase-js';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -39,17 +40,8 @@ export default function Navbar() {
   return (
     <header className="header">
       <div className="container header-container">
-        <Link href="/" className="logo" aria-label="Kelvyra Home">
-          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#3b82f6" />
-                <stop offset="50%" stopColor="#8b5cf6" />
-                <stop offset="100%" stopColor="#10b981" />
-              </linearGradient>
-            </defs>
-            <path d="M25 15V85M25 50L65 15M35 42L75 85" stroke="url(#logo-grad)" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
+        <Link href="/" className="logo flex items-center gap-2" aria-label="Kelvyra Home">
+          <Image src="/logo.png" alt="Kelvyra Logo" width={32} height={32} className="object-contain" />
           <span>KELVYRA</span>
         </Link>
 
