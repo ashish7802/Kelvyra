@@ -28,7 +28,7 @@ const firaCode = Fira_Code({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://kelvyra.com'),
+  metadataBase: new URL('https://kelvyra.vercel.app'),
   title: {
     default: 'Kelvyra — Engineering Premium Web Experiences',
     template: '%s | Kelvyra',
