@@ -110,7 +110,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span className="copyright">© 2026 Kelvyra Inc. All rights reserved. Deployed at the edge.</span>
+          <span className="copyright">© 2026 Kelvyra. All rights reserved.</span>
           <div className="footer-bottom-links">
             <Link className="footer-bottom-link" href="/#faq">Terms of Service</Link>
             <Link className="footer-bottom-link" href="/#faq">Privacy Policy</Link>

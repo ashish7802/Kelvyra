@@ -24,7 +24,7 @@ export async function sendInquiryAutoReply(email: string, name: string, serviceT
           <p>This is an automated receipt confirming that your project specifications regarding <strong>${serviceType}</strong> have been securely queued in our systems.</p>
           <p>Our lead systems architect will analyze the details and follow up with a technical proposal within 24 hours.</p>
           <br />
-          <p style="color: #9ca3af; font-size: 0.8rem;">© 2026 Kelvyra Inc. Deployed at the edge.</p>
+          <p style="color: #9ca3af; font-size: 0.8rem;">© 2026 Kelvyra. Deployed at the edge.</p>
         </div>
       `,
     });
@@ -39,7 +39,7 @@ export async function sendInquiryAutoReply(email: string, name: string, serviceT
  * Transmits an internal administrative notification when an inquiry is received.
  */
 export async function sendAdminInquiryNotification(name: string, email: string, serviceType: string, details: string) {
-  const adminEmail = process.env.ADMIN_NOTIFY_EMAIL || 'hello@kelvyra.com';
+  const adminEmail = process.env.ADMIN_EMAIL || 'hello@kelvyra.com';
   
   if (!process.env.RESEND_API_KEY) {
     console.log(`[Resend Mock] Admin alert sent: "${name}" requested "${serviceType}"`);

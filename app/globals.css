@@ -251,12 +251,6 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: 0.05em;
 }
 
-.logo svg {
-  width: 32px;
-  height: 32px;
-  margin-right: 0.65rem;
-  filter: drop-shadow(0 0 8px var(--accent-blue));
-}
 
 .nav-menu {
   display: flex;
@@ -1860,11 +1854,6 @@ section {
   text-decoration: none;
 }
 
-.footer-logo svg {
-  width: 28px;
-  height: 28px;
-  margin-right: 0.5rem;
-}
 
 .footer-brand-desc {
   font-size: 0.95rem;

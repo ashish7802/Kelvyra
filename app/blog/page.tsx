@@ -25,8 +25,6 @@ const fallbackPosts = [
   }
 ];
 
-export const revalidate = 60;
-
 export default async function BlogPage() {
   let posts = fallbackPosts;
 

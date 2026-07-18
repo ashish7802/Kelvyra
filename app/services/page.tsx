@@ -47,8 +47,6 @@ const fallbackServices = [
   }
 ];
 
-export const revalidate = 300;
-
 export default async function ServicesPage() {
   let services = fallbackServices;
   
