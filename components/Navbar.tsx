@@ -1,146 +1,134 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { createClientBrowser } from '@/lib/supabase/client';
-import { User } from '@supabase/supabase-js';
-import { motion, AnimatePresence } from 'framer-motion';
+import { usePathname } from 'next/navigation';
+import { Menu, X, ArrowRight } from 'lucide-react';
+import { SITE_CONFIG } from '@/lib/config/site';
 
 export default function Navbar() {
-  const [user, setUser] = useState<User | null>(null);
-  const [isMegaOpen, setIsMegaOpen] = useState(false);
-  const supabase = useMemo(() => createClientBrowser(), []);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
+  // Handle scroll detection for background blur adjustment
   useEffect(() => {
-    if (!supabase) return;
-
-    supabase.auth.getUser().then(({ data: { user } }) => {
-      setUser(user);
-    }).catch(() => {});
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      setUser(session?.user || null);
-    });
-
-    return () => {
-      subscription.unsubscribe();
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
     };
-  }, [supabase]);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
-  const handleLogout = async () => {
-    if (supabase) {
-      await supabase.auth.signOut();
-    }
-    window.location.reload();
-  };
+  // Close mobile menu on route change
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [pathname]);
 
-  const openInquiryModal = (e: React.MouseEvent) => {
-    e.preventDefault();
-    // Dispatch custom event to open the unified Inquiry Modal
-    window.dispatchEvent(new CustomEvent('open-inquiry-modal'));
-  };
+  // Don't render public navbar on dedicated admin screens
+  if (pathname.startsWith('/admin')) {
+    return null;
+  }
 
   return (
-    <header className="header">
-      <div className="container header-container">
-        <Link href="/" className="logo flex items-center gap-2" aria-label="Kelvyra Home">
-          <Image src="/logo.png" alt="Kelvyra Logo" width={32} height={32} className="object-contain" />
-          <span>KELVYRA</span>
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+        isScrolled
+          ? 'bg-[#0B0F19]/90 backdrop-blur-md border-b border-[#1F2937] shadow-lg shadow-black/20 py-3.5'
+          : 'bg-[#0B0F19]/60 backdrop-blur-sm border-b border-transparent py-5'
+      }`}
+    >
+      <div className="site-container flex items-center justify-between">
+        {/* Brand Logo */}
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] rounded-lg p-1"
+          aria-label="Kelvyra Home"
+        >
+          <div className="w-8 h-8 relative rounded-md overflow-hidden bg-[#111827] border border-[#1F2937] flex items-center justify-center group-hover:border-[#06B6D4]/50 transition-colors">
+            <Image
+              src="/logo.png"
+              alt="Kelvyra Logo"
+              width={28}
+              height={28}
+              className="object-contain"
+              priority
+            />
+          </div>
+          <span className="font-extrabold tracking-tight text-lg text-[#F8FAFC] group-hover:text-white transition-colors">
+            KELVYRA
+          </span>
         </Link>
 
-        {/* Navigation Menu */}
-        <nav aria-label="Main Navigation">
-          <ul className="nav-menu">
-            <li 
-              className="nav-item"
-              onMouseEnter={() => setIsMegaOpen(true)}
-              onMouseLeave={() => setIsMegaOpen(false)}
-            >
-              <button className="nav-link bg-transparent border-none focus:outline-none" aria-haspopup="true">
-                Services
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-              </button>
-              
-              <AnimatePresence>
-                {isMegaOpen && (
-                  <motion.div 
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 10 }}
-                    transition={{ duration: 0.2 }}
-                    className="mega-menu"
-                  >
-                    <div>
-                      <h3 className="mega-col-title">Frontend Engineering</h3>
-                      <ul className="mega-list">
-                        <li className="mega-item">
-                          <Link href="/services/custom-web-development">
-                            <span className="mega-item-title">Custom Web Apps</span>
-                            <span className="mega-item-desc">Interactive Single-Page Applications via Next.js and React.</span>
-                          </Link>
-                        </li>
-                        <li className="mega-item">
-                          <Link href="/services/webgl-3d-experiences">
-                            <span className="mega-item-title">3D Immersive Design</span>
-                            <span className="mega-item-desc">High performance Three.js and dynamic WebGL shaders.</span>
-                          </Link>
-                        </li>
-                      </ul>
-                    </div>
-                    <div>
-                      <h3 className="mega-col-title">Core Systems</h3>
-                      <ul className="mega-list">
-                        <li className="mega-item">
-                          <Link href="/services/backend-architecture">
-                            <span className="mega-item-title">Backend Architecture</span>
-                            <span className="mega-item-desc">Reliable, scalable databases and FastAPI/Node services.</span>
-                          </Link>
-                        </li>
-                        <li className="mega-item">
-                          <Link href="/services/infrastructure-devops">
-                            <span className="mega-item-title">Performance & Cloud</span>
-                            <span className="mega-item-desc">Score 100/100 Core Web Vitals and deploy to AWS.</span>
-                          </Link>
-                        </li>
-                      </ul>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </li>
-            <li className="nav-item"><Link href="/" className="nav-link">Home</Link></li>
-            <li className="nav-item"><Link href="/#why-us" className="nav-link">Why Kelvyra</Link></li>
-            <li className="nav-item"><Link href="/#process" className="nav-link">Our Process</Link></li>
-            <li className="nav-item"><Link href="/blog" className="nav-link">Blog</Link></li>
-            <li className="nav-item"><Link href="/#faq" className="nav-link">FAQ</Link></li>
-            <li className="nav-item"><button onClick={openInquiryModal} className="nav-link bg-transparent border-none cursor-pointer">Contact</button></li>
-          </ul>
+        {/* Desktop Navigation Links */}
+        <nav className="hidden md:flex items-center gap-7" aria-label="Main Navigation">
+          {SITE_CONFIG.nav.map(item => {
+            const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`text-sm font-medium transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] rounded ${
+                  isActive
+                    ? 'text-[#06B6D4] font-semibold'
+                    : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="flex items-center gap-4">
-          {user ? (
-            <>
-              <Link href="/admin" className="text-sm font-semibold text-gray-300 hover:text-white transition-colors">
-                Dashboard
-              </Link>
-              <button 
-                onClick={handleLogout} 
-                className="text-sm font-semibold text-red-400 hover:text-red-300 transition-colors bg-transparent border-none cursor-pointer"
-              >
-                Logout
-              </button>
-            </>
-          ) : (
-            <Link href="/auth/login" className="text-sm font-semibold text-gray-300 hover:text-white transition-colors">
-              Login
-            </Link>
-          )}
-          <button onClick={openInquiryModal} className="btn btn-secondary py-2 px-4 text-sm font-semibold rounded-lg">
-            Start Project
-          </button>
+        {/* Primary Action Button */}
+        <div className="hidden md:flex items-center gap-4">
+          <Link
+            href="/start-a-project"
+            className="btn-primary"
+          >
+            <span>Start a Project</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
+
+        {/* Mobile Hamburger Toggle */}
+        <button
+          type="button"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          className="md:hidden p-2 text-[#94A3B8] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] rounded-md"
+          aria-expanded={isMobileMenuOpen}
+          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+        >
+          {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
       </div>
+
+      {/* Mobile Drawer */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden bg-[#0B0F19] border-b border-[#1F2937] px-6 py-6 shadow-2xl">
+          <nav className="flex flex-col gap-4" aria-label="Mobile Navigation">
+            {SITE_CONFIG.nav.map(item => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-base font-medium text-[#F8FAFC] hover:text-[#06B6D4] py-2 border-b border-[#1F2937]/50"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <div className="pt-3">
+              <Link
+                href="/start-a-project"
+                className="btn-primary w-full justify-center py-3"
+              >
+                <span>Start a Project</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

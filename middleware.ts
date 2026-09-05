@@ -18,14 +18,11 @@ export async function middleware(request: NextRequest) {
     !supabaseUrl.includes('placeholder')
   );
 
-  // If Supabase is not configured, avoid creating client or issuing network requests
+  const pathname = request.nextUrl.pathname;
+  const isAdminRoute = pathname.startsWith('/admin') && !pathname.startsWith('/admin/login');
+
+  // If Supabase is not configured, permit preview access with demo indicator in admin
   if (!isConfigured) {
-    if (request.nextUrl.pathname.startsWith('/admin')) {
-      const url = request.nextUrl.clone();
-      url.pathname = '/auth/login';
-      url.searchParams.set('redirectedFrom', request.nextUrl.pathname);
-      return NextResponse.redirect(url);
-    }
     return response;
   }
 
@@ -60,12 +57,17 @@ export async function middleware(request: NextRequest) {
   }
 
   // Route protection for Admin Panel
-  if (request.nextUrl.pathname.startsWith('/admin')) {
-    if (!user) {
-      // Redirect to login page if unauthenticated
+  if (isAdminRoute) {
+    const adminEmail = (process.env.ADMIN_EMAIL || 'kelvyra@outlook.com').toLowerCase();
+    const isAuthorized = user && user.email && user.email.toLowerCase() === adminEmail;
+
+    if (!user || !isAuthorized) {
       const url = request.nextUrl.clone();
-      url.pathname = '/auth/login';
-      url.searchParams.set('redirectedFrom', request.nextUrl.pathname);
+      url.pathname = '/admin/login';
+      url.searchParams.set('redirectedFrom', pathname);
+      if (user && !isAuthorized) {
+        url.searchParams.set('error', 'unauthorized_email');
+      }
       return NextResponse.redirect(url);
     }
   }

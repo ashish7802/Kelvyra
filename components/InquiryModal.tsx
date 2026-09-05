@@ -43,7 +43,7 @@ export default function InquiryModal() {
       } else {
         setErrorMessage(result.message || 'Validation failed. Check inputs.');
       }
-    } catch (err) {
+    } catch {
       setErrorMessage('Critical transmission failure.');
     } finally {
       setIsSubmitting(false);

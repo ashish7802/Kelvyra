@@ -1,110 +1,103 @@
-export const dynamic = 'force-dynamic';
-
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { createClient } from '@/lib/supabase/server';
+import { ArrowRight } from 'lucide-react';
+import ServiceCard from '@/components/ServiceCard';
+import { SITE_CONFIG } from '@/lib/config/site';
 
-const fallbackServices = [
-  {
-    id: 's1',
-    slug: 'custom-web-development',
-    title: 'Custom Web Development',
-    tagline: 'High-conversion web platforms.',
-    description: 'We build sub-second loading web applications designed to maximize conversion rates and user engagement metrics.',
-    benefits: ['Sub-second Largest Contentful Paint (LCP)', 'Fully customized flows without template overhead', 'Optimized SEO frameworks with structured metadata'],
-    technologies: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
-    icon: 'layers'
-  },
-  {
-    id: 's2',
-    slug: 'webgl-3d-experiences',
-    title: 'WebGL & 3D Web Experiences',
-    tagline: 'Immersive rendering to drive user engagement.',
-    description: 'Interactive 3D showcases that keep visitors on your page longer, increasing brand memorability and customer conversion rates.',
-    benefits: ['Up to 400% uplift in average session duration', 'Smooth execution on mobile and desktop devices', 'Bespoke procedural visualizers'],
-    technologies: ['Three.js', 'React Three Fiber', 'GLSL', 'WebGL'],
-    icon: 'box'
-  },
-  {
-    id: 's3',
-    slug: 'backend-architecture',
-    title: 'Backend Architecture',
-    tagline: 'High-availability data pipelines.',
-    description: 'Secure and scalable system architectures built to handle high user concurrency without performance degradation.',
-    benefits: ['Guaranteed 99.99% system uptime benchmarks', 'Fast query executions under 50ms', 'Zero-leak session security models'],
-    technologies: ['Python', 'Node.js', 'FastAPI', 'PostgreSQL', 'Redis'],
-    icon: 'database'
-  },
-  {
-    id: 's4',
-    slug: 'infrastructure-devops',
-    title: 'Infrastructure & Cloud Systems',
-    tagline: 'Automated deployments and speed optimization.',
-    description: 'Deploying custom infrastructures globally to deliver sub-second loading states in any geographic location.',
-    benefits: ['Global CDN edge routing pipelines', 'Lighthouse score targets of 100/100', 'Automated regression testing runs'],
-    technologies: ['AWS', 'Terraform', 'Docker', 'Vercel', 'Edge Runtime'],
-    icon: 'server'
-  }
-];
+export const metadata: Metadata = {
+  title: 'Services & Technical Capabilities — Kelvyra',
+  description:
+    'Explore Kelvyra core engineering verticals: high-converting websites, AI lead qualification systems, custom web apps, eCommerce platforms, and maintenance support.',
+};
 
-export default async function ServicesPage() {
-  let services = fallbackServices;
-  
-  try {
-    const supabase = await createClient();
-    if (supabase) {
-      const { data } = await supabase
-        .from('services')
-        .select('*')
-        .order('created_at', { ascending: true });
-      if (data && data.length > 0) services = data;
-    }
-  } catch (error) {
-    console.warn('Supabase services fetch failed, using fallback:', error);
-  }
-
+export default function ServicesPage() {
   return (
-    <section className="pt-32 pb-16 min-h-screen">
-      <div className="container">
-        <div className="max-w-2xl mb-12">
-          <span className="section-tag">CAPABILITIES CMS</span>
-          <h1 className="text-4xl font-bold font-display gradient-text mb-4">Our Service Verticals.</h1>
-          <p className="text-gray-400">Discover our precise engineering disciplines built to handle high-throughput client traffic and premium UI animations.</p>
+    <div className="pt-32 pb-24 min-h-screen bg-[#0B0F19]">
+      <div className="site-container">
+        {/* Header */}
+        <div className="max-w-3xl mx-auto text-center mb-16">
+          <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#06B6D4] bg-[#06B6D4]/10 px-3 py-1 rounded">
+            Engineering Capabilities
+          </span>
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-4 mb-4">
+            Services Built to Drive Growth
+          </h1>
+          <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed">
+            We don’t build generic brochure sites. Every solution is architected on Next.js, tailored for high search rankings, and integrated directly into lead qualification pipelines.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {services.map((service) => (
-            <div key={service.id} className="service-card p-8 flex flex-col justify-between">
-              <div className="service-body mb-6">
-                <h2 className="text-2xl font-bold font-display text-white mb-2">{service.title}</h2>
-                <p className="text-sm text-[#10b981] font-mono mb-4">{service.tagline}</p>
-                <p className="text-gray-400 text-sm mb-6">{service.description}</p>
-                
-                <h4 className="text-xs font-mono text-gray-500 uppercase tracking-wider mb-2">Key Advantages</h4>
-                <ul className="space-y-2 mb-6">
-                  {service.benefits.map((benefit, idx) => (
-                    <li key={idx} className="flex items-center text-sm text-gray-300 gap-2">
-                      <svg className="text-[#10b981] w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                      {benefit}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              
-              <div className="flex flex-wrap gap-2 mb-6">
-                {service.technologies.map((tech, idx) => (
-                  <span key={idx} className="tech-tag text-xs">{tech}</span>
-                ))}
-              </div>
-
-              <Link href={`/services/${service.slug}`} className="service-cta text-sm font-semibold flex items-center gap-2 mt-auto">
-                Explore Vertical Specifications
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-              </Link>
-            </div>
+        {/* Services Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+          {SITE_CONFIG.services.map(service => (
+            <ServiceCard key={service.id} service={service} />
           ))}
         </div>
+
+        {/* Technical Architecture Standards */}
+        <div className="bg-[#0D1322] border border-[#1E293B] rounded-2xl p-8 sm:p-12 mb-20">
+          <div className="max-w-2xl mx-auto text-center mb-10">
+            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#10B981] bg-[#10B981]/10 px-3 py-1 rounded">
+              Engineering Principles
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white mt-3 mb-2">
+              Our Non-Negotiable Standards
+            </h2>
+            <p className="text-sm text-[#94A3B8]">
+              Every website or system delivered by Kelvyra is engineered against strict quality metrics.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+            <div className="bg-[#111827] p-5 rounded-xl border border-[#1F2937]">
+              <div className="text-xl font-bold text-[#06B6D4] mb-2 font-mono">&lt; 1.0s</div>
+              <h4 className="font-bold text-white mb-1">Core Web Vitals</h4>
+              <p className="text-xs text-[#94A3B8]">
+                Lightweight bundle optimization and edge caching ensure near-instant page transitions.
+              </p>
+            </div>
+
+            <div className="bg-[#111827] p-5 rounded-xl border border-[#1F2937]">
+              <div className="text-xl font-bold text-[#10B981] mb-2 font-mono">100%</div>
+              <h4 className="font-bold text-white mb-1">Type Safety</h4>
+              <p className="text-xs text-[#94A3B8]">
+                Written in strict TypeScript with end-to-end Zod schemas preventing runtime crashes.
+              </p>
+            </div>
+
+            <div className="bg-[#111827] p-5 rounded-xl border border-[#1F2937]">
+              <div className="text-xl font-bold text-[#0EA5E9] mb-2 font-mono">0-100</div>
+              <h4 className="font-bold text-white mb-1">Lead Scoring</h4>
+              <p className="text-xs text-[#94A3B8]">
+                Automated deterministic scoring ensures your sales team focuses strictly on high-intent clients.
+              </p>
+            </div>
+
+            <div className="bg-[#111827] p-5 rounded-xl border border-[#1F2937]">
+              <div className="text-xl font-bold text-white mb-2 font-mono">OWASP</div>
+              <h4 className="font-bold text-white mb-1">Security Hardened</h4>
+              <p className="text-xs text-[#94A3B8]">
+                Row-level security, CSP headers, rate-limiting, and sanitized CSV exports prevent vulnerabilities.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom CTA */}
+        <div className="text-center">
+          <h3 className="text-2xl font-bold text-white mb-3">
+            Have a custom requirement or specialized platform?
+          </h3>
+          <p className="text-sm text-[#94A3B8] max-w-lg mx-auto mb-6">
+            We collaborate with technical founders and growing businesses to architect custom web applications.
+          </p>
+          <Link href="/start-a-project" className="btn-primary">
+            <span>Discuss Your Project</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
       </div>
-    </section>
+    </div>
   );
 }
