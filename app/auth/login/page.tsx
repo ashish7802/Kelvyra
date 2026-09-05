@@ -21,15 +21,20 @@ function LoginForm() {
   const supabase = createClientBrowser();
 
   useEffect(() => {
+    if (!supabase) return;
     supabase.auth.getUser().then(({ data: { user } }) => {
       if (user) {
         router.push(redirectedFrom);
       }
-    });
+    }).catch(() => {});
   }, [supabase, router, redirectedFrom]);
 
   const handleOAuthLogin = async (provider: 'google' | 'github') => {
     setErrorMsg(null);
+    if (!supabase) {
+      setErrorMsg('Authentication service is optional and currently unconfigured.');
+      return;
+    }
     setLoading(true);
     try {
       const { error } = await supabase.auth.signInWithOAuth({
@@ -49,6 +54,12 @@ function LoginForm() {
     e.preventDefault();
     setErrorMsg(null);
     setSuccessMsg(null);
+
+    if (!supabase) {
+      setErrorMsg('Authentication service is optional and currently unconfigured.');
+      return;
+    }
+
     setLoading(true);
 
     try {

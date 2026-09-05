@@ -16,23 +16,51 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const supabase = await createClient();
 
-    // 1. Services slugs
-    const { data: services } = await supabase.from('services').select('slug');
-    if (services) {
-      services.forEach(s => {
+    if (supabase) {
+      // 1. Services slugs
+      const { data: services } = await supabase.from('services').select('slug');
+      if (services) {
+        services.forEach(s => {
+          sitemaps.push({
+            url: `${baseUrl}/services/${s.slug}`,
+            lastModified: new Date(),
+          });
+        });
+      }
+
+      // 2. Blog slugs
+      const { data: blog } = await supabase.from('blog').select('slug').eq('published', true);
+      if (blog) {
+        blog.forEach(b => {
+          sitemaps.push({
+            url: `${baseUrl}/blog/${b.slug}`,
+            lastModified: new Date(),
+          });
+        });
+      }
+    } else {
+      // Static fallback slugs when Supabase is not configured
+      const staticServiceSlugs = [
+        'custom-web-development',
+        'webgl-3d-experiences',
+        'backend-architecture',
+        'infrastructure-devops',
+      ];
+      staticServiceSlugs.forEach(slug => {
         sitemaps.push({
-          url: `${baseUrl}/services/${s.slug}`,
+          url: `${baseUrl}/services/${slug}`,
           lastModified: new Date(),
         });
       });
-    }
 
-    // 3. Blog slugs
-    const { data: blog } = await supabase.from('blog').select('slug').eq('published', true);
-    if (blog) {
-      blog.forEach(b => {
+      const staticBlogSlugs = [
+        'nextjs-15-enterprise-performance-guide',
+        'zero-trust-api-architecture-edge',
+        'webgl-shaders-gpu-performance-web',
+      ];
+      staticBlogSlugs.forEach(slug => {
         sitemaps.push({
-          url: `${baseUrl}/blog/${b.slug}`,
+          url: `${baseUrl}/blog/${slug}`,
           lastModified: new Date(),
         });
       });

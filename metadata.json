@@ -1,0 +1,6 @@
+{
+  "name": "Kelvyra",
+  "description": "High-performance web engineering studio platform showcasing custom web platforms, WebGL 3D experiences, backend architecture, and infrastructure capabilities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

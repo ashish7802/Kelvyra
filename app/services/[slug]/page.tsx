@@ -49,13 +49,15 @@ const fallbackServices = [
 async function getServiceBySlug(slug: string) {
   try {
     const supabase = await createClient();
-    const { data } = await supabase
-      .from('services')
-      .select('*')
-      .eq('slug', slug)
-      .maybeSingle();
-    
-    if (data) return data;
+    if (supabase) {
+      const { data } = await supabase
+        .from('services')
+        .select('*')
+        .eq('slug', slug)
+        .maybeSingle();
+      
+      if (data) return data;
+    }
   } catch (error) {
     console.warn(`Supabase service fetch for "${slug}" failed. Falling back to local data:`, error);
   }

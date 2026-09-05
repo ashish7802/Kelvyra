@@ -1,15 +1,35 @@
 import { Resend } from 'resend';
 
-// Initialize Resend Client
-const resend = new Resend(process.env.RESEND_API_KEY || 're_mock_key');
+// Helper to determine whether Resend API key is configured
+export function isResendConfigured(): boolean {
+  const key = process.env.RESEND_API_KEY;
+  return Boolean(
+    key &&
+    key.trim() !== '' &&
+    !key.includes('mock') &&
+    !key.includes('placeholder')
+  );
+}
+
+let resendClient: Resend | null = null;
+
+function getResendClient(): Resend | null {
+  if (!isResendConfigured()) {
+    return null;
+  }
+  if (!resendClient) {
+    resendClient = new Resend(process.env.RESEND_API_KEY);
+  }
+  return resendClient;
+}
 
 /**
  * Transmits an automated reply to the user who inquired.
  */
 export async function sendInquiryAutoReply(email: string, name: string, serviceType: string) {
-  if (!process.env.RESEND_API_KEY) {
-    console.log(`[Resend Mock] Auto-reply message sent to ${email} for service "${serviceType}"`);
-    return { success: true, mock: true };
+  const resend = getResendClient();
+  if (!resend) {
+    return { success: false, configured: false };
   }
 
   try {
@@ -39,12 +59,12 @@ export async function sendInquiryAutoReply(email: string, name: string, serviceT
  * Transmits an internal administrative notification when an inquiry is received.
  */
 export async function sendAdminInquiryNotification(name: string, email: string, serviceType: string, details: string) {
-  const adminEmail = process.env.ADMIN_EMAIL || 'hello@kelvyra.com';
-  
-  if (!process.env.RESEND_API_KEY) {
-    console.log(`[Resend Mock] Admin alert sent: "${name}" requested "${serviceType}"`);
-    return { success: true, mock: true };
+  const resend = getResendClient();
+  if (!resend) {
+    return { success: false, configured: false };
   }
+
+  const adminEmail = process.env.ADMIN_EMAIL || 'hello@kelvyra.com';
 
   try {
     const data = await resend.emails.send({

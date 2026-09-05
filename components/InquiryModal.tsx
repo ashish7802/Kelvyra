@@ -38,7 +38,7 @@ export default function InquiryModal() {
       const result = await submitInquiry(null, formData);
       if (result.success) {
         setToastMessage(result.message || 'Inquiry submitted successfully.');
-        setTimeout(() => setToastMessage(null), 4000);
+        setTimeout(() => setToastMessage(null), 7000);
         handleClose();
       } else {
         setErrorMessage(result.message || 'Validation failed. Check inputs.');
@@ -108,9 +108,14 @@ export default function InquiryModal() {
 
       {/* Success Toast Alert */}
       {toastMessage && (
-        <div className="success-toast show" role="alert">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span className="toast-message">{toastMessage}</span>
+        <div 
+          className="success-toast show cursor-pointer" 
+          role="alert"
+          onClick={() => setToastMessage(null)}
+          title="Click to dismiss"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="shrink-0"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span className="toast-message text-sm leading-relaxed">{toastMessage}</span>
         </div>
       )}
     </>

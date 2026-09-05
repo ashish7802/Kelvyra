@@ -88,7 +88,7 @@ export default function HeroVisual() {
     const lines = text.split('\n');
     return lines.map((line, idx) => {
       // Highlight simple patterns
-      let lineHtml = line
+      const lineHtml = line
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')

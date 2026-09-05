@@ -52,11 +52,13 @@ export default async function ServicesPage() {
   
   try {
     const supabase = await createClient();
-    const { data } = await supabase
-      .from('services')
-      .select('*')
-      .order('created_at', { ascending: true });
-    if (data && data.length > 0) services = data;
+    if (supabase) {
+      const { data } = await supabase
+        .from('services')
+        .select('*')
+        .order('created_at', { ascending: true });
+      if (data && data.length > 0) services = data;
+    }
   } catch (error) {
     console.warn('Supabase services fetch failed, using fallback:', error);
   }

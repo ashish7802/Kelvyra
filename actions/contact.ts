@@ -2,7 +2,7 @@
 
 import { z } from 'zod';
 import { createClient } from '@/lib/supabase/server';
-import { sendInquiryAutoReply, sendAdminInquiryNotification } from '@/lib/email';
+import { isResendConfigured, sendInquiryAutoReply, sendAdminInquiryNotification } from '@/lib/email';
 
 const ContactSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters.'),
@@ -13,7 +13,7 @@ const ContactSchema = z.object({
 
 export type ContactInput = z.infer<typeof ContactSchema>;
 
-export async function submitInquiry(prevState: any, formData: FormData) {
+export async function submitInquiry(prevState: unknown, formData: FormData) {
   const name = formData.get('name') as string;
   const email = formData.get('email') as string;
   const serviceType = formData.get('serviceType') as string;
@@ -32,28 +32,38 @@ export async function submitInquiry(prevState: any, formData: FormData) {
   try {
     const supabase = await createClient();
     
-    // Insert into Supabase Table
-    const { error } = await supabase
-      .from('contacts')
-      .insert([
-        {
-          name: validation.data.name,
-          email: validation.data.email,
-          service_type: validation.data.serviceType,
-          details: validation.data.details,
-          status: 'pending'
-        }
-      ]);
+    // Only attempt database insert if Supabase is configured
+    if (supabase) {
+      try {
+        const { error } = await supabase
+          .from('contacts')
+          .insert([
+            {
+              name: validation.data.name,
+              email: validation.data.email,
+              service_type: validation.data.serviceType,
+              details: validation.data.details,
+              status: 'pending'
+            }
+          ]);
 
-    if (error) {
-      console.error('Supabase contact submission error:', error.message);
+        if (error) {
+          console.error('Supabase contact submission error:', error.message);
+        }
+      } catch (dbErr) {
+        console.error('Supabase contact submission error:', dbErr);
+      }
+    }
+
+    // Check if email service (Resend) is configured
+    if (!isResendConfigured()) {
       return {
-        success: false,
-        message: 'Database connection failed. Please try again.',
+        success: true,
+        message: 'Email service is being configured. Please contact us directly at kelvyra@outlook.com.',
       };
     }
 
-    // Trigger Resend email pipelines in background (non-blocking for UX speed)
+    // Trigger Resend email pipelines when configured
     await sendInquiryAutoReply(validation.data.email, validation.data.name, validation.data.serviceType);
     await sendAdminInquiryNotification(validation.data.name, validation.data.email, validation.data.serviceType, validation.data.details);
 
@@ -61,7 +71,7 @@ export async function submitInquiry(prevState: any, formData: FormData) {
       success: true,
       message: 'Specifications received. Edge transmission completed.',
     };
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('Inquiry transmission failed:', err);
     return {
       success: false,

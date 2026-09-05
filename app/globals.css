@@ -1802,6 +1802,7 @@ section {
   position: fixed;
   bottom: 2rem;
   right: 2rem;
+  max-width: min(90vw, 480px);
   background: rgba(16, 185, 129, 0.95);
   border: 1px solid rgba(16, 185, 129, 0.3);
   backdrop-filter: blur(12px);

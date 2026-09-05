@@ -71,13 +71,15 @@ Avoid heavy computations in the fragment shader. Utilize vertex attribute buffer
 async function getBlogPostBySlug(slug: string) {
   try {
     const supabase = await createClient();
-    const { data } = await supabase
-      .from('blog')
-      .select('*')
-      .eq('slug', slug)
-      .maybeSingle();
-    
-    if (data) return data;
+    if (supabase) {
+      const { data } = await supabase
+        .from('blog')
+        .select('*')
+        .eq('slug', slug)
+        .maybeSingle();
+      
+      if (data) return data;
+    }
   } catch (error) {
     console.warn(`Supabase blog fetch for "${slug}" failed. Falling back to local data:`, error);
   }

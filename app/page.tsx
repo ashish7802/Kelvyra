@@ -60,13 +60,14 @@ export default async function HomePage() {
 
   try {
     const supabase = await createClient();
-    
-    // Fetch Services
-    const { data: dbServices } = await supabase
-      .from('services')
-      .select('*')
-      .order('created_at', { ascending: true });
-    if (dbServices && dbServices.length > 0) services = dbServices;
+    if (supabase) {
+      // Fetch Services
+      const { data: dbServices } = await supabase
+        .from('services')
+        .select('*')
+        .order('created_at', { ascending: true });
+      if (dbServices && dbServices.length > 0) services = dbServices;
+    }
   } catch (error) {
     console.warn('Supabase initial fetch failed, using fallback static data:', error);
   }

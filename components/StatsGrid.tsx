@@ -32,7 +32,6 @@ function StatItem({ value, suffix = '', label, decimals = 0 }: StatItemProps) {
   useEffect(() => {
     if (!hasStarted) return;
 
-    let start = 0;
     const duration = 1800; // ms
     const startTime = performance.now();
 

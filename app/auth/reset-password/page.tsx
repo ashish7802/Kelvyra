@@ -15,9 +15,15 @@ export default function ResetPasswordPage() {
 
   const handleReset = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
-    setSuccessMsg(null);
     setErrorMsg(null);
+    setSuccessMsg(null);
+
+    if (!supabase) {
+      setErrorMsg('Authentication service is optional and currently unconfigured.');
+      return;
+    }
+
+    setLoading(true);
 
     try {
       const { error } = await supabase.auth.resetPasswordForEmail(email, {

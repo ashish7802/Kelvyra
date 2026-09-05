@@ -7,6 +7,9 @@ import { estimateReadingTime } from '@/lib/utils';
 // Helper to authenticate admin calls
 async function verifyAdmin() {
   const supabase = await createClient();
+  if (!supabase) {
+    throw new Error('Supabase is not configured in this environment.');
+  }
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) {
     throw new Error('Unauthorized admin invocation.');

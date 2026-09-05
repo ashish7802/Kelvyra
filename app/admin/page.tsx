@@ -8,6 +8,10 @@ export const revalidate = 0; // Disable caching for the Admin dashboard to show 
 export default async function AdminPage() {
   const supabase = await createClient();
 
+  if (!supabase) {
+    redirect('/auth/login');
+  }
+
   // double check auth session
   const { data: { user }, error: authError } = await supabase.auth.getUser();
   if (authError || !user) {

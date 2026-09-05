@@ -30,13 +30,15 @@ export default async function BlogPage() {
 
   try {
     const supabase = await createClient();
-    const { data } = await supabase
-      .from('blog')
-      .select('*')
-      .eq('published', true)
-      .order('published_at', { ascending: false });
-    
-    if (data && data.length > 0) posts = data;
+    if (supabase) {
+      const { data } = await supabase
+        .from('blog')
+        .select('*')
+        .eq('published', true)
+        .order('published_at', { ascending: false });
+      
+      if (data && data.length > 0) posts = data;
+    }
   } catch (error) {
     console.warn('Supabase blog fetch failed, using fallback:', error);
   }
