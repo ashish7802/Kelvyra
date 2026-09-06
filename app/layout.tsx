@@ -146,7 +146,7 @@ export default function RootLayout({
       className={`${plusJakartaSans.variable} ${manrope.variable}`}
       data-scroll-behavior="smooth"
     >
-      <head>
+      <body className="antialiased min-h-screen flex flex-col bg-[#0B0F19] text-[#F8FAFC]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -164,9 +164,7 @@ export default function RootLayout({
             gtag('config', 'G-37VFTJWQHX');
           `}
         </Script>
-      </head>
 
-      <body className="antialiased min-h-screen flex flex-col bg-[#0B0F19] text-[#F8FAFC]">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[999] focus:bg-[#111827] focus:border focus:border-[#06B6D4] focus:px-4 focus:py-2 focus:rounded-md text-[#06B6D4] font-medium text-sm"

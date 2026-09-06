@@ -14,10 +14,6 @@ const securityHeaders = [
     value: '1; mode=block',
   },
   {
-    key: 'X-Frame-Options',
-    value: 'SAMEORIGIN',
-  },
-  {
     key: 'X-Content-Type-Options',
     value: 'nosniff',
   },
@@ -32,7 +28,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  output: "standalone",
+  output: process.env.VERCEL ? undefined : "standalone",
   async headers() {
     return [
       {
