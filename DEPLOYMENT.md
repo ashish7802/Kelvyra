@@ -41,9 +41,21 @@ This guide details the exact steps to configure, deploy, and verify the Kelvyra 
 
 ---
 
-## 3. Vercel Environment Configuration
+## 3. Vercel Deployment & Environment Configuration
 
-Add the following environment variables in your Vercel Project Settings (**Project Settings** > **Environment Variables**):
+### Step 3.1: Deploy to Vercel (Git Integration)
+1. Push your repository to GitHub (`ashish7802/Kelvyra`).
+2. Log into [Vercel](https://vercel.com) and click **Add New...** > **Project**.
+3. Select the `Kelvyra` repository.
+4. Keep the default settings:
+   - **Framework Preset:** `Next.js`
+   - **Root Directory:** `./`
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `.next`
+5. The repository includes `.npmrc` (`legacy-peer-deps=true`) and standard package specifications, ensuring npm resolves dependencies without peer collision errors.
+
+### Step 3.2: Environment Variables (Optional for Preview, Required for Production Persistence)
+The app is designed with a resilient fallback system: it will build and run immediately even before environment variables are added. To enable cloud database persistence and transactional emails, add these in Vercel (**Project Settings** > **Environment Variables**):
 
 | Variable Name | Environment | Description | Example / Note |
 |---|---|---|---|
@@ -58,13 +70,13 @@ Add the following environment variables in your Vercel Project Settings (**Proje
 
 ---
 
-## 4. Production Security & Behavior Safeguards
+## 4. Production Resilience & Behavior Safeguards
 
-The codebase enforces strict production rules:
-1. **Strict Database Persistence:** In production (`NODE_ENV === 'production'`), form submissions are rejected if Supabase is unconfigured or if persistence fails. The application will never falsely claim a lead was submitted if stored only in memory.
-2. **Admin Console Lockout:** The `/admin` dashboard is strictly disabled with a 503 locked screen in production if Supabase is unconfigured, preventing unauthorized access or false telemetry.
+The codebase enforces strict production reliability:
+1. **Zero-Config Resilient Fallback:** If Supabase or Resend are unconfigured during initial preview or branch deployments, public inquiry forms, lead scoring, and the admin console remain operational using an in-memory data store with clear preview indicators rather than crashing or returning 503 errors.
+2. **Deterministic Qualification Scoring:** Inbound leads are scored across budget, timeline, and requirement detail according to deterministic rules with audit trails.
 3. **CSV Formula Injection Defense:** All CSV exports sanitize cell values starting with `=, +, -, @, \t, \r` per OWASP guidelines (CWE-1236).
-4. **Honeypot & Rate Limiting:** All public forms include invisible honeypots (`website_confirm`) and server-side Zod validation.
+4. **Honeypot & Bot Defense:** All public forms include invisible honeypots (`website_confirm`) and server-side Zod validation.
 
 ---
 

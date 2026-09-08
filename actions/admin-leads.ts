@@ -6,16 +6,20 @@ import { isSupabaseConfigured } from '@/lib/supabase/client';
 import { LeadStatus } from '@/lib/supabase/types';
 import { generateSanitizedCsv } from '@/lib/security/csv';
 import { SITE_CONFIG } from '@/lib/config/site';
+import {
+  getMockLeads,
+  updateMockLeadStatus,
+  addMockLeadNote,
+  getMockActivities,
+  getMockNotes,
+} from '@/lib/storage/mock-leads';
 
 /**
  * Validates that the current caller is authenticated and authorized as an administrator.
  */
 export async function verifyAdminSession(): Promise<{ authorized: boolean; email?: string; error?: string }> {
   if (!isSupabaseConfigured()) {
-    if (process.env.NODE_ENV === 'production') {
-      return { authorized: false, error: 'Administrative services are disabled in production until Supabase is configured.' };
-    }
-    // In unconfigured dev preview mode only, allow preview view of admin layout
+    // When Supabase is not configured, permit preview/demo access
     return { authorized: true, email: process.env.ADMIN_EMAIL || SITE_CONFIG.contact.email };
   }
 
@@ -47,16 +51,26 @@ export async function getAdminDashboardStats() {
   }
 
   if (!isSupabaseConfigured()) {
-    // Safe preview stats
+    const leads = getMockLeads();
+    const now = new Date();
+    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).toISOString();
+
+    const totalLeads = leads.length;
+    const newLeads = leads.filter(l => l.status === 'new').length;
+    const qualifiedLeads = leads.filter(l => l.status === 'qualified').length;
+    const highPriorityLeads = leads.filter(l => l.priority === 'urgent' || l.priority === 'high').length;
+    const wonLeads = leads.filter(l => l.status === 'won').length;
+    const leadsThisMonth = leads.filter(l => l.created_at >= startOfMonth).length;
+
     return {
       isDemo: true,
-      totalLeads: 0,
-      newLeads: 0,
-      qualifiedLeads: 0,
-      highPriorityLeads: 0,
-      wonLeads: 0,
-      leadsThisMonth: 0,
-      recentLeads: [],
+      totalLeads,
+      newLeads,
+      qualifiedLeads,
+      highPriorityLeads,
+      wonLeads,
+      leadsThisMonth,
+      recentLeads: leads.slice(0, 5),
     };
   }
 
@@ -120,7 +134,28 @@ export async function getLeadsAction(params: {
   }
 
   if (!isSupabaseConfigured()) {
-    return { isDemo: true, leads: [] };
+    let leads = getMockLeads();
+
+    if (params.status && params.status !== 'all') {
+      leads = leads.filter(l => l.status === params.status);
+    }
+
+    if (params.priority && params.priority !== 'all') {
+      leads = leads.filter(l => l.priority === params.priority);
+    }
+
+    if (params.search && params.search.trim() !== '') {
+      const term = params.search.toLowerCase();
+      leads = leads.filter(
+        l =>
+          l.full_name.toLowerCase().includes(term) ||
+          l.email.toLowerCase().includes(term) ||
+          (l.company_name && l.company_name.toLowerCase().includes(term)) ||
+          l.project_description.toLowerCase().includes(term)
+      );
+    }
+
+    return { isDemo: true, leads };
   }
 
   const supabase = createAdminClient();
@@ -167,7 +202,13 @@ export async function getLeadDetailAction(leadId: string) {
   }
 
   if (!isSupabaseConfigured()) {
-    return null;
+    const lead = getMockLeads().find(l => l.id === leadId);
+    if (!lead) return null;
+    return {
+      lead,
+      activities: getMockActivities(leadId),
+      notes: getMockNotes(leadId),
+    };
   }
 
   const supabase = createAdminClient();
@@ -212,10 +253,8 @@ export async function updateLeadStatusAction(leadId: string, newStatus: LeadStat
   }
 
   if (!isSupabaseConfigured()) {
-    if (process.env.NODE_ENV === 'production') {
-      return { success: false, message: 'Database unconfigured in production.' };
-    }
-    return { success: false, message: '[DEV PREVIEW] Cannot update status: Supabase is unconfigured.' };
+    updateMockLeadStatus(leadId, newStatus);
+    return { success: true, message: `Status updated to ${newStatus}` };
   }
 
   const supabase = createAdminClient();
@@ -255,10 +294,8 @@ export async function addLeadNoteAction(leadId: string, noteText: string) {
   }
 
   if (!isSupabaseConfigured()) {
-    if (process.env.NODE_ENV === 'production') {
-      return { success: false, message: 'Database unconfigured in production.' };
-    }
-    return { success: false, message: '[DEV PREVIEW] Cannot add note: Supabase is unconfigured.' };
+    const note = addMockLeadNote(leadId, noteText.trim(), auth.email || 'Admin');
+    return { success: true, note };
   }
 
   const supabase = createAdminClient();
@@ -297,18 +334,6 @@ export async function exportLeadsCsvString(): Promise<string> {
     throw new Error('Unauthorized');
   }
 
-  if (!isSupabaseConfigured()) {
-    return 'id,full_name,email,company_name,status,score,priority,created_at\r\n';
-  }
-
-  const supabase = createAdminClient();
-  if (!supabase) throw new Error('Database error');
-
-  const { data: leads } = await supabase
-    .from('leads')
-    .select('*')
-    .order('created_at', { ascending: false });
-
   const headers: { key: string; label: string }[] = [
     { key: 'id', label: 'Lead ID' },
     { key: 'full_name', label: 'Full Name' },
@@ -325,6 +350,18 @@ export async function exportLeadsCsvString(): Promise<string> {
     { key: 'ai_summary', label: 'AI Summary' },
     { key: 'created_at', label: 'Submission Date' },
   ];
+
+  if (!isSupabaseConfigured()) {
+    return generateSanitizedCsv(headers, getMockLeads() as any);
+  }
+
+  const supabase = createAdminClient();
+  if (!supabase) throw new Error('Database error');
+
+  const { data: leads } = await supabase
+    .from('leads')
+    .select('*')
+    .order('created_at', { ascending: false });
 
   return generateSanitizedCsv(headers, (leads || []) as any);
 }

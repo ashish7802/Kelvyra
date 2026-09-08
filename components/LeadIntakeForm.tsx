@@ -48,6 +48,7 @@ export default function LeadIntakeForm() {
 
   const [formLoadedAt, setFormLoadedAt] = useState<number>(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitResult, setSubmitResult] = useState<LeadSubmissionResponse | null>(null);
 
@@ -124,6 +125,7 @@ export default function LeadIntakeForm() {
 
     setIsSubmitting(true);
     setErrors({});
+    setSubmitError(null);
 
     try {
       const response = await submitProjectInquiry({
@@ -141,11 +143,11 @@ export default function LeadIntakeForm() {
           }
           setErrors(flatErrors);
         }
-        alert(response.message || 'Error submitting inquiry. Please check your entries.');
+        setSubmitError(response.message || 'Error submitting inquiry. Please check your entries.');
       }
     } catch (err) {
       console.error('Submission failed:', err);
-      alert('Unable to submit inquiry at this moment. Please email kelvyra@outlook.com directly.');
+      setSubmitError('Unable to submit inquiry at this moment. Please email kelvyra@outlook.com directly.');
     } finally {
       setIsSubmitting(false);
     }
@@ -569,6 +571,14 @@ export default function LeadIntakeForm() {
                 <p className="text-xs text-red-400 mt-1.5">{errors.privacyConsent}</p>
               )}
             </div>
+          </div>
+        )}
+
+        {/* Error notification banner */}
+        {submitError && (
+          <div className="mt-6 p-4 rounded-xl bg-red-950/40 border border-red-800/50 text-red-300 text-sm flex items-start gap-3">
+            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-red-400" />
+            <span>{submitError}</span>
           </div>
         )}
 

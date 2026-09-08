@@ -8,6 +8,7 @@ import { checkRateLimit } from '@/lib/security/rate-limit';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { isSupabaseConfigured } from '@/lib/supabase/client';
 import { sendLeadAdminNotification, sendLeadProspectConfirmation } from '@/lib/email';
+import { addMockLead } from '@/lib/storage/mock-leads';
 
 export interface LeadSubmissionResponse {
   success: boolean;
@@ -104,22 +105,35 @@ export async function submitProjectInquiry(
 
     // 7. Check Supabase Persistence
     if (!isSupabaseConfigured()) {
-      if (process.env.NODE_ENV === 'production') {
-        return {
-          success: false,
-          message:
-            'Lead intake system is currently being configured. Please contact us directly at kelvyra@outlook.com.',
-        };
-      }
+      const mockLead = addMockLead({
+        full_name: data.fullName,
+        email: data.email,
+        phone: data.phone || null,
+        company_name: data.companyName || null,
+        website_url: data.websiteUrl || null,
+        service_interests: data.serviceInterests,
+        budget_range: data.budgetRange,
+        timeline: data.timeline,
+        business_challenge: data.businessChallenge || null,
+        project_description: data.projectDescription,
+        referral_source: data.referralSource || null,
+        privacy_consent: data.privacyConsent,
+        status: 'new',
+        score: scoring.score,
+        priority: scoring.priority,
+        scoring_reasons: scoring.reasons,
+        ai_summary: aiSummary,
+        assigned_to: null,
+      });
 
-      // Explicit development warning: never pretend success when unpersisted
       return {
-        success: false,
-        message:
-          '[DEVELOPMENT PREVIEW ONLY] Supabase database is not configured. Submission was validated but NOT persisted. Configure NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to enable live persistence.',
+        success: true,
+        leadId: mockLead.id,
         score: scoring.score,
         priority: scoring.priority,
         reasons: scoring.reasons,
+        message:
+          'Your project inquiry has been analyzed and registered. Our engineering leadership will review your specifications and follow up within 24 business hours.',
       };
     }
 

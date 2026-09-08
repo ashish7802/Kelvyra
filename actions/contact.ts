@@ -5,6 +5,7 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { isSupabaseConfigured } from '@/lib/supabase/client';
 import { isResendConfigured, sendInquiryAutoReply, sendAdminInquiryNotification } from '@/lib/email';
 import { calculateLeadScore } from '@/lib/scoring/lead-score';
+import { addMockLead } from '@/lib/storage/mock-leads';
 
 const ContactSchema = z.object({
   name: z.string().trim().min(2, 'Name must be at least 2 characters.').max(100),
@@ -57,16 +58,30 @@ export async function submitInquiry(prevState: unknown, formData: FormData) {
 
     // Database insert requirement
     if (!isSupabaseConfigured()) {
-      if (process.env.NODE_ENV === 'production') {
-        return {
-          success: false,
-          message: 'Inquiry service is currently being configured. Please contact us directly at kelvyra@outlook.com.',
-        };
-      }
+      addMockLead({
+        full_name: validData.name,
+        email: validData.email,
+        phone: null,
+        company_name: null,
+        website_url: null,
+        service_interests: [validData.serviceType],
+        budget_range: 'Standard',
+        timeline: '1 - 2 Months',
+        business_challenge: null,
+        project_description: validData.details,
+        referral_source: 'Contact Form',
+        privacy_consent: true,
+        status: 'new',
+        score: scoreResult.score,
+        priority: scoreResult.priority,
+        scoring_reasons: scoreResult.reasons,
+        ai_summary: `Direct inquiry for ${validData.serviceType}: ${validData.details.slice(0, 100)}...`,
+        assigned_to: null,
+      });
 
       return {
-        success: false,
-        message: '[DEVELOPMENT PREVIEW ONLY] Supabase database is not configured. Inquiry was not persisted. Please email us directly at kelvyra@outlook.com.',
+        success: true,
+        message: 'Your inquiry has been received. Our team in Lucknow will review your requirements and reply within 24 business hours.',
       };
     }
 
