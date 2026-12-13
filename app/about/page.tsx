@@ -5,9 +5,15 @@ import { ArrowRight, MapPin, Globe, ShieldCheck, CheckCircle2 } from 'lucide-rea
 import { SITE_CONFIG } from '@/lib/config/site';
 
 export const metadata: Metadata = {
-  title: 'About Kelvyra — Custom Software & Lead Systems Studio',
+  title: 'About — Web Development & B2B Lead Generation Agency',
   description:
-    'Kelvyra is an independent IT custom software studio headquartered in Lucknow, Uttar Pradesh, India, founded in 2026. We build high-converting websites and AI lead systems for growing businesses worldwide.',
+    'Kelvyra is an independent digital growth agency headquartered in Lucknow, Uttar Pradesh, India, founded in 2026. We deliver custom Web Development and verified B2B Lead Generation & Data Research worldwide.',
+  openGraph: {
+    title: 'About — Web Development & B2B Lead Generation Agency',
+    description:
+      'Custom Web Development and verified B2B Lead Generation & Data Research, built with transparency and engineering rigor.',
+    type: 'website',
+  },
 };
 
 export default function AboutPage() {
@@ -23,7 +29,7 @@ export default function AboutPage() {
             Built on Engineering Discipline &amp; Total Transparency
           </h1>
           <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed">
-            Kelvyra is an independent custom software studio founded in 2026. We build fast, high-converting web applications connected to automated lead qualification workflows.
+            Kelvyra is an independent digital growth agency founded in 2026. We pair custom Web Development with verified B2B Lead Generation &amp; Data Research to help businesses grow both inbound and outbound pipeline.
           </p>
         </div>
 
@@ -73,7 +79,7 @@ export default function AboutPage() {
               Why We Rejected the Traditional Agency Model
             </h2>
             <p className="text-sm text-[#94A3B8]">
-              Most web agencies sell bloated templates with generic contact forms that produce unqualified leads. Here is how we do things differently:
+              Most agencies sell bloated templates or unverified lead lists that stall growth. Here is how we do things differently:
             </p>
           </div>
 
@@ -111,10 +117,10 @@ export default function AboutPage() {
             <div className="space-y-3">
               <h4 className="font-bold text-white flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#10B981]" />
-                Direct Engineering Access
+                Direct Specialist Access
               </h4>
               <p className="text-xs text-[#94A3B8] leading-relaxed">
-                You work directly with senior systems engineers, not non-technical project managers or outsourced junior contractors. Your project scope is implemented with architectural rigor from day one.
+                You work directly with senior engineers and B2B data researchers, not outsourced junior contractors. Your web or lead research scope is executed with rigor from day one.
               </p>
             </div>
           </div>
@@ -123,15 +129,20 @@ export default function AboutPage() {
         {/* Bottom CTA */}
         <div className="text-center">
           <h3 className="text-2xl font-bold text-white mb-3">
-            Want to work with an honest, focused engineering team?
+            Ready to work with a transparent web &amp; B2B data partner?
           </h3>
           <p className="text-sm text-[#94A3B8] max-w-lg mx-auto mb-6">
-            We are currently scheduling initial consultations for upcoming sprints.
+            Share your Web Development or B2B Lead Generation goals via our contact form or email—every project is custom-scoped.
           </p>
-          <Link href="/start-a-project" className="btn-primary">
-            <span>Start a Project with Us</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link href="/contact" className="btn-primary">
+              <span>Contact Kelvyra</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a href={`mailto:${SITE_CONFIG.contact.email}`} className="btn-secondary">
+              <span>Email {SITE_CONFIG.contact.email}</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>

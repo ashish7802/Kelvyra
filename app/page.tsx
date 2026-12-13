@@ -9,6 +9,9 @@ import FaqAccordion from '@/components/FaqAccordion';
 import { SITE_CONFIG } from '@/lib/config/site';
 
 export default function HomePage() {
+  const webServices = SITE_CONFIG.services.filter(s => s.pillar === 'web-development');
+  const leadGenServices = SITE_CONFIG.services.filter(s => s.pillar === 'lead-generation');
+
   return (
     <div className="flex flex-col">
       {/* 1. HERO SECTION */}
@@ -22,30 +25,34 @@ export default function HomePage() {
             {/* Top Identity Tag */}
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#111827] border border-[#1F2937] text-xs font-semibold text-[#06B6D4] mb-6">
               <span className="w-2 h-2 rounded-full bg-[#06B6D4]" />
-              <span>IT Custom Software &amp; Conversion Systems Studio</span>
+              <span>Web Development &amp; B2B Lead Generation Agency</span>
             </div>
 
             {/* Main Headline */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6 leading-[1.15]">
-              Websites and AI lead systems that{' '}
+              High-converting websites &amp; verified B2B leads{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#06B6D4] via-[#0EA5E9] to-[#10B981]">
-                turn traffic into customers.
+                built for predictable growth.
               </span>
             </h1>
 
             {/* Subheading */}
             <p className="text-lg sm:text-xl text-[#94A3B8] leading-relaxed mb-8 max-w-2xl mx-auto">
-              We design and engineer fast, SEO-ready Next.js web applications connected to automated lead capture, deterministic qualification scoring, and instant sales dispatch.
+              Kelvyra is your digital growth partner—engineering fast, SEO-ready websites and supplying verified B2B prospect lists, CRM-ready data, and custom ICP research.
             </p>
 
             {/* Action CTAs */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
-              <Link href="/start-a-project" className="btn-primary w-full sm:w-auto px-8 py-3.5 text-base">
-                <span>Start a Project</span>
+              <Link href="/web-development" className="btn-primary w-full sm:w-auto px-7 py-3.5 text-base">
+                <span>Web Development</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="/services" className="btn-secondary w-full sm:w-auto px-7 py-3.5 text-base">
-                <span>View All Services</span>
+              <Link href="/lead-generation" className="btn-secondary w-full sm:w-auto px-7 py-3.5 text-base">
+                <span>B2B Lead Generation</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link href="/contact" className="btn-secondary w-full sm:w-auto px-6 py-3.5 text-base">
+                <span>Contact Us</span>
               </Link>
             </div>
 
@@ -61,7 +68,7 @@ export default function HomePage() {
               </span>
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
-                Zero Fabricated Metrics
+                Custom Project-Based Delivery
               </span>
             </div>
           </div>
@@ -73,32 +80,80 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. SERVICES OVERVIEW */}
+      {/* 2. SERVICE VERTICAL 01: WEB DEVELOPMENT */}
       <section className="py-24 bg-[#090D17] border-t border-[#1F2937]">
         <div className="site-container">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div className="max-w-xl">
               <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#06B6D4] bg-[#06B6D4]/10 px-3 py-1 rounded">
-                Core Capabilities
+                Vertical 01 &bull; Web Development
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-3 mb-3">
-                Engineered for Commercial Impact
+                Custom Websites &amp; Web Applications
               </h2>
               <p className="text-base text-[#94A3B8]">
-                Every engagement is tailored to solve specific business friction, accelerate loading speeds, and systematically capture inbound demand.
+                Engineered for sub-second speed, search visibility, and clean conversion flows—scoped independently to your exact technical requirements.
               </p>
             </div>
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#06B6D4] hover:text-[#0EA5E9]"
-            >
-              <span>Explore full service specifications</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/web-development"
+                className="btn-secondary text-sm py-2.5 px-5"
+              >
+                <span>Web Development Page</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/contact?service=Web%20Development"
+                className="btn-primary text-sm py-2.5 px-5"
+              >
+                <span>Inquire: Web Dev</span>
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SITE_CONFIG.services.map(service => (
+            {webServices.map(service => (
+              <ServiceCard key={service.id} service={service} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. SERVICE VERTICAL 02: B2B LEAD GENERATION & DATA RESEARCH */}
+      <section className="py-24 bg-[#0B0F19] border-t border-[#1F2937]">
+        <div className="site-container">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div className="max-w-xl">
+              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#10B981] bg-[#10B981]/10 px-3 py-1 rounded">
+                Vertical 02 &bull; B2B Lead Generation &amp; Data Research
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-3 mb-3">
+                Verified B2B Leads &amp; CRM-Ready Data
+              </h2>
+              <p className="text-base text-[#94A3B8]">
+                Accurate decision-maker prospect lists, contact enrichment, and clean spreadsheet formatting—delivered independently around your Ideal Customer Profile.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/lead-generation"
+                className="btn-secondary text-sm py-2.5 px-5"
+              >
+                <span>Lead Generation Page</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/contact?service=B2B%20Lead%20Generation"
+                className="btn-primary text-sm py-2.5 px-5"
+              >
+                <span>Inquire: Lead Gen</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {leadGenServices.map(service => (
               <ServiceCard key={service.id} service={service} />
             ))}
           </div>
@@ -135,18 +190,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. BALANCED LIGHT SECTION: THE VALUE PROPOSITION */}
+      {/* 4. BALANCED LIGHT SECTION: WHY KELVYRA */}
       <section className="py-24 section-light border-y border-[#E2E8F0]">
         <div className="site-container">
           <div className="max-w-2xl mx-auto text-center mb-16">
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284C7] bg-[#E0F2FE] px-3 py-1 rounded">
-              Commercial Logic
+              Why Choose Kelvyra
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] mt-3 mb-4">
-              Why Traditional Websites Fail to Generate Leads
+              Built for Precision Across Both Services
             </h2>
             <p className="text-base text-[#475569]">
-              Most agency websites are built as static brochures. Without conversion architecture and intake scoring, expensive marketing traffic bounces away uncaptured.
+              Whether you engage us for Web Development or B2B Lead Generation &amp; Data Research, every project is executed independently with clear deliverables.
             </p>
           </div>
 
@@ -156,10 +211,10 @@ export default function HomePage() {
                 01
               </div>
               <h3 className="text-lg font-bold text-[#0F172A] mb-2">
-                Sub-Second Core Web Vitals
+                Conversion-Ready Web Performance
               </h3>
               <p className="text-sm text-[#475569] leading-relaxed">
-                Slow page loads degrade search rankings and increase mobile bounce rates. We engineer static and server-rendered Next.js pages that load in under 800ms.
+                Slow, template-heavy websites lose qualified visitors. We engineer custom Next.js pages that load fast, rank cleanly, and guide prospects straight to your inquiry flow.
               </p>
             </div>
 
@@ -168,10 +223,10 @@ export default function HomePage() {
                 02
               </div>
               <h3 className="text-lg font-bold text-[#0F172A] mb-2">
-                Multi-Step Lead Qualification
+                Verified Decision-Maker Leads
               </h3>
               <p className="text-sm text-[#475569] leading-relaxed">
-                Generic 2-field contact forms deliver spam and tire-kickers. Our multi-step intake flows capture real project scope, timeline, and investment readiness.
+                Unverified scraped lists hurt sender reputation. We research Founders, CEOs, and key decision-makers against your ICP and validate every contact before delivery.
               </p>
             </div>
 
@@ -180,10 +235,10 @@ export default function HomePage() {
                 03
               </div>
               <h3 className="text-lg font-bold text-[#0F172A] mb-2">
-                Automated Triage &amp; Alerts
+                CRM-Ready &amp; Custom-Scoped
               </h3>
               <p className="text-sm text-[#475569] leading-relaxed">
-                Every enquiry is deterministically scored (0-100) and immediately dispatched via Resend and Supabase so your team closes high-intent prospects in hours.
+                From deduplicated spreadsheets to integrated lead scoring and clean codebases, every engagement is custom-scoped around your goals—with zero rigid packages.
               </p>
             </div>
           </div>
@@ -204,7 +259,7 @@ export default function HomePage() {
               Frequently Asked Questions
             </h2>
             <p className="text-base text-[#94A3B8]">
-              Straightforward answers about our engineering process, pricing models, timelines, and remote collaboration.
+              Straightforward answers about our web development, B2B lead research, custom scoping, and remote collaboration.
             </p>
           </div>
 
@@ -221,19 +276,22 @@ export default function HomePage() {
                 Initiate Engagement
               </span>
               <h2 className="text-3xl sm:text-5xl font-extrabold text-white mt-4 mb-4">
-                Ready to turn your traffic into customers?
+                Ready to grow with custom web builds &amp; verified B2B leads?
               </h2>
               <p className="text-base sm:text-lg text-[#94A3B8] max-w-xl mx-auto mb-8 leading-relaxed">
-                Submit your project specifications through our structured intake engine to receive a tailored scope and timeline within 24 business hours.
+                Tell us whether you need Web Development, B2B Lead Generation, or both. Every engagement is custom-scoped and answered within 24 business hours.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Link href="/start-a-project" className="btn-primary px-8 py-3.5 text-base">
-                  <span>Start a Project</span>
+                <Link href="/contact" className="btn-primary px-8 py-3.5 text-base">
+                  <span>Open Contact Form</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                <Link href="/contact" className="btn-secondary px-7 py-3.5 text-base">
-                  <span>Send Direct Question</span>
-                </Link>
+                <a
+                  href={`mailto:${SITE_CONFIG.contact.email}`}
+                  className="btn-secondary px-7 py-3.5 text-base"
+                >
+                  <span>Email {SITE_CONFIG.contact.email}</span>
+                </a>
               </div>
             </div>
           </div>

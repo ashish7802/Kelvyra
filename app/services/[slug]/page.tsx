@@ -3,50 +3,42 @@ export const dynamic = 'force-dynamic';
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { createClient } from '@/lib/supabase/server';
 import { Metadata } from 'next';
-import InquiryButton from '@/components/InquiryButton';
+import { ArrowLeft, ArrowRight, CheckCircle2, Mail } from 'lucide-react';
+import { createClient } from '@/lib/supabase/server';
+import { SITE_CONFIG } from '@/lib/config/site';
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
 }
 
-const fallbackServices = [
-  {
-    slug: 'custom-web-development',
-    title: 'Custom Web Development',
-    tagline: 'High-conversion web platforms.',
-    description: 'We build sub-second loading web applications designed to maximize conversion rates and user engagement metrics.',
-    benefits: ['Sub-second Largest Contentful Paint (LCP)', 'Fully customized flows without template overhead', 'Optimized SEO frameworks with structured metadata'],
-    technologies: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS']
-  },
-  {
-    slug: 'webgl-3d-experiences',
-    title: 'WebGL & 3D Web Experiences',
-    tagline: 'Immersive rendering to drive user engagement.',
-    description: 'Interactive 3D showcases that keep visitors on your page longer, increasing brand memorability and customer conversion rates.',
-    benefits: ['Up to 400% uplift in average session duration', 'Smooth execution on mobile and desktop devices', 'Bespoke procedural visualizers'],
-    technologies: ['Three.js', 'React Three Fiber', 'GLSL', 'WebGL']
-  },
-  {
-    slug: 'backend-architecture',
-    title: 'Backend Architecture',
-    tagline: 'High-availability data pipelines.',
-    description: 'Secure and scalable system architectures built to handle high user concurrency without performance degradation.',
-    benefits: ['Guaranteed 99.99% system uptime benchmarks', 'Fast query executions under 50ms', 'Zero-leak session security models'],
-    technologies: ['Python', 'Node.js', 'FastAPI', 'PostgreSQL', 'Redis']
-  },
-  {
-    slug: 'infrastructure-devops',
-    title: 'Infrastructure & Cloud Systems',
-    tagline: 'Automated deployments and speed optimization.',
-    description: 'Deploying custom infrastructures globally to deliver sub-second loading states in any geographic location.',
-    benefits: ['Global CDN edge routing pipelines', 'Lighthouse score targets of 100/100', 'Automated regression testing runs'],
-    technologies: ['AWS', 'Terraform', 'Docker', 'Vercel', 'Edge Runtime']
-  }
-];
+interface ResolvedService {
+  slug: string;
+  title: string;
+  tagline: string;
+  description: string;
+  benefits: string[];
+  technologies: string[];
+  pillar: 'web-development' | 'lead-generation';
+}
 
-async function getServiceBySlug(slug: string) {
+async function getServiceBySlug(slug: string): Promise<ResolvedService | null> {
+  const configMatch = SITE_CONFIG.services.find(s => s.slug === slug);
+  if (configMatch) {
+    return {
+      slug: configMatch.slug,
+      title: configMatch.title,
+      tagline:
+        configMatch.pillar === 'lead-generation'
+          ? 'B2B Lead Generation & Data Research'
+          : 'Web Engineering & Conversion Systems',
+      description: configMatch.description,
+      benefits: configMatch.deliverables,
+      technologies: configMatch.technologies,
+      pillar: configMatch.pillar,
+    };
+  }
+
   try {
     const supabase = await createClient();
     if (supabase) {
@@ -55,29 +47,39 @@ async function getServiceBySlug(slug: string) {
         .select('*')
         .eq('slug', slug)
         .maybeSingle();
-      
-      if (data) return data;
+
+      if (data) {
+        return {
+          slug: data.slug,
+          title: data.title,
+          tagline: data.tagline || 'Kelvyra Service',
+          description: data.description,
+          benefits: (data.benefits as string[]) || [],
+          technologies: (data.technologies as string[]) || [],
+          pillar: 'web-development',
+        };
+      }
     }
   } catch (error) {
-    console.warn(`Supabase service fetch for "${slug}" failed. Falling back to local data:`, error);
+    console.warn(`Supabase service fetch for "${slug}" failed:`, error);
   }
 
-  return fallbackServices.find(s => s.slug === slug) || null;
+  return null;
 }
 
 export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {
   const { slug } = await params;
   const service = await getServiceBySlug(slug);
   if (!service) return { title: 'Service Not Found' };
-  
+
   return {
-    title: `${service.title} — Kelvyra`,
+    title: service.title,
     description: service.description,
     openGraph: {
       title: `${service.title} — Kelvyra`,
       description: service.description,
       type: 'article',
-    }
+    },
   };
 }
 
@@ -89,66 +91,89 @@ export default async function ServiceDetailsPage({ params }: ServicePageProps) {
     notFound();
   }
 
+  const isLeadGen = service.pillar === 'lead-generation';
+  const contactServiceParam = isLeadGen ? 'B2B Lead Generation' : 'Web Development';
+
   return (
-    <section className="pt-32 pb-20 min-h-screen">
-      <div className="container max-w-4xl">
+    <section className="pt-32 pb-24 min-h-screen bg-[#0B0F19]">
+      <div className="site-container max-w-4xl">
         <div className="mb-12">
-          <Link href="/services" className="text-[#10b981] hover:underline text-sm font-mono flex items-center gap-1 mb-6">
-            ← Back to all services
+          <Link
+            href={isLeadGen ? '/lead-generation' : '/services'}
+            className="text-[#06B6D4] hover:underline text-sm font-mono inline-flex items-center gap-1.5 mb-6"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>{isLeadGen ? 'Back to B2B Lead Generation' : 'Back to all services'}</span>
           </Link>
-          <span className="section-tag">{service.tagline}</span>
-          <h1 className="text-4xl md:text-5xl font-bold font-display gradient-text mt-3 mb-6">
+
+          <span
+            className={`block w-fit text-xs font-mono font-semibold uppercase tracking-wider px-3 py-1 rounded ${
+              isLeadGen
+                ? 'text-[#10B981] bg-[#10B981]/10'
+                : 'text-[#06B6D4] bg-[#06B6D4]/10'
+            }`}
+          >
+            {service.tagline}
+          </span>
+
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-4 mb-5">
             {service.title}
           </h1>
-          <p className="text-lg text-gray-300 leading-relaxed">
+
+          <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed">
             {service.description}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-y border-white/5 py-12 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-y border-[#1F2937] py-12 mb-12">
           <div className="md:col-span-2">
-            <h3 className="text-xl font-bold font-display text-white mb-4">Core Specifications & Advantages</h3>
+            <h2 className="text-xl font-bold text-white mb-4">Core Deliverables &amp; Standards</h2>
             <ul className="space-y-3">
-              {(service.benefits as string[]).map((benefit: string, idx: number) => (
-                <li key={idx} className="flex items-start text-gray-300 gap-3 text-sm">
-                  <svg className="text-[#10b981] w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              {service.benefits.map((benefit, idx) => (
+                <li key={idx} className="flex items-start text-[#CBD5E1] gap-3 text-sm">
+                  <CheckCircle2 className="text-[#10B981] w-5 h-5 shrink-0 mt-0.5" />
                   <span>{benefit}</span>
                 </li>
               ))}
             </ul>
           </div>
+
           <div>
-            <h3 className="text-xl font-bold font-display text-white mb-4">Technologies</h3>
+            <h2 className="text-xl font-bold text-white mb-4">Stack &amp; Methods</h2>
             <div className="flex flex-wrap gap-2">
-              {(service.technologies as string[]).map((tech: string, idx: number) => (
-                <span key={idx} className="tech-tag text-xs">{tech}</span>
+              {service.technologies.map((tech, idx) => (
+                <span
+                  key={idx}
+                  className="text-xs font-mono px-2.5 py-1 rounded bg-[#111827] border border-[#1F2937] text-[#94A3B8]"
+                >
+                  {tech}
+                </span>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Localized FAQ Block */}
-        <div className="bg-[#0b0b0b] border border-white/5 rounded-2xl p-8 mb-12">
-          <h3 className="text-2xl font-bold font-display text-white mb-6">Vertical FAQ</h3>
-          <div className="space-y-4">
-            <div className="border-b border-white/5 pb-4">
-              <h4 className="font-semibold text-white mb-2">How is this service configured?</h4>
-              <p className="text-sm text-gray-400">Our engineering cycles are fully structured, starting with deep blueprint reviews before writing a single line of production code.</p>
-            </div>
-            <div>
-              <h4 className="font-semibold text-white mb-2">Can we migrate existing setups?</h4>
-              <p className="text-sm text-gray-400">Yes. We specialize in converting legacy setups (e.g. static pages, unoptimized databases, high-latency servers) into premium edge infrastructures.</p>
-            </div>
-          </div>
-        </div>
-
         {/* Dynamic CTA */}
-        <div className="final-cta-wrap py-12 px-8 text-center rounded-2xl">
-          <h2 className="text-3xl font-bold font-display text-white mb-4">Ready to configure this capability?</h2>
-          <p className="text-gray-400 text-sm max-w-lg mx-auto mb-6">Transmit your project details securely. Our architect team will review your inputs and contact you within 24 hours.</p>
-          <InquiryButton className="btn btn-accent">
-            Book Technical Call
-          </InquiryButton>
+        <div className="bg-[#0D1322] border border-[#1E293B] py-12 px-8 text-center rounded-2xl">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">
+            Ready to scope this service?
+          </h2>
+          <p className="text-[#94A3B8] text-sm max-w-lg mx-auto mb-6">
+            All engagements are custom and project-based. Share your requirements via our contact form or email and we will respond within 24 business hours.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href={`/contact?service=${encodeURIComponent(contactServiceParam)}`}
+              className="btn-primary"
+            >
+              <span>Inquire via Contact Form</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a href={`mailto:${SITE_CONFIG.contact.email}`} className="btn-secondary">
+              <Mail className="w-4 h-4" />
+              <span>Email {SITE_CONFIG.contact.email}</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

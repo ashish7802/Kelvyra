@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Mail, Globe, MapPin, Clock, ArrowRight, ShieldCheck } from 'lucide-react';
@@ -6,9 +6,15 @@ import QuickContactForm from '@/components/QuickContactForm';
 import { SITE_CONFIG } from '@/lib/config/site';
 
 export const metadata: Metadata = {
-  title: 'Contact Studio — Kelvyra',
+  title: 'Contact — Web Development & B2B Lead Generation',
   description:
-    'Reach out to the Kelvyra engineering team in Lucknow. Send general inquiries or use our project scoping engine for structured proposals.',
+    'Contact Kelvyra for custom Web Development, B2B Lead Generation & Data Research, or both. Reach us via email or our contact form for a custom project scope.',
+  openGraph: {
+    title: 'Contact — Web Development & B2B Lead Generation',
+    description:
+      'Get in touch with Kelvyra for custom websites, web applications, verified B2B prospect lists, and CRM-ready data research.',
+    type: 'website',
+  },
 };
 
 export default function ContactPage() {
@@ -23,7 +29,7 @@ export default function ContactPage() {
             Contact Kelvyra
           </h1>
           <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed">
-            Have a question about our capabilities, technical architecture, or partnership opportunities? Reach out directly to our engineering team.
+            Looking for custom Web Development, verified B2B Lead Generation &amp; Data Research, or both? Reach out directly via our contact form or email.
           </p>
         </div>
 
@@ -89,7 +95,7 @@ export default function ContactPage() {
                   Use our Structured Intake Engine
                 </h4>
                 <p className="text-xs text-[#94A3B8] leading-relaxed mb-4">
-                  For comprehensive proposals, budget scoping, and deterministic fit scoring, submit via our multi-step project form.
+                  For comprehensive web development or B2B lead research proposals and custom scoping, submit via our multi-step project form.
                 </p>
                 <Link href="/start-a-project" className="btn-primary w-full justify-center text-xs py-2.5">
                   <span>Open Scoping Form</span>
@@ -110,10 +116,12 @@ export default function ContactPage() {
               <div className="mb-6">
                 <h3 className="text-xl font-bold text-white mb-1">Send a Message</h3>
                 <p className="text-xs text-[#94A3B8]">
-                  Fill out the form below and an engineer will reply within 24 business hours.
+                  Select your service interest below and our team will reply within 24 business hours.
                 </p>
               </div>
-              <QuickContactForm />
+              <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-[#111827]" />}>
+                <QuickContactForm />
+              </Suspense>
             </div>
           </div>
         </div>

@@ -8,6 +8,9 @@ interface ServiceCardProps {
 }
 
 export default function ServiceCard({ service }: ServiceCardProps) {
+  const isLeadGen = service.pillar === 'lead-generation';
+  const contactServiceParam = isLeadGen ? 'B2B Lead Generation' : 'Web Development';
+
   return (
     <div
       id={service.id}
@@ -15,10 +18,16 @@ export default function ServiceCard({ service }: ServiceCardProps) {
     >
       <div>
         <div className="flex items-center justify-between mb-4">
-          <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#06B6D4] bg-[#06B6D4]/10 px-2.5 py-1 rounded">
-            Service Capability
+          <span
+            className={`text-xs font-mono font-semibold uppercase tracking-wider px-2.5 py-1 rounded ${
+              isLeadGen
+                ? 'text-[#10B981] bg-[#10B981]/10'
+                : 'text-[#06B6D4] bg-[#06B6D4]/10'
+            }`}
+          >
+            {isLeadGen ? 'B2B Lead & Data' : 'Web Engineering'}
           </span>
-          <span className="text-xs text-[#64748B]">Production Ready</span>
+          <span className="text-xs text-[#64748B]">Custom Scoped</span>
         </div>
 
         <h3 className="text-xl font-bold text-white mb-2 group-hover:text-[#06B6D4] transition-colors">
@@ -53,10 +62,10 @@ export default function ServiceCard({ service }: ServiceCardProps) {
 
       <div className="pt-4 border-t border-[#1F2937]">
         <Link
-          href={`/start-a-project?service=${encodeURIComponent(service.title)}`}
+          href={`/contact?service=${encodeURIComponent(contactServiceParam)}`}
           className="inline-flex items-center gap-2 text-sm font-semibold text-[#06B6D4] hover:text-[#0EA5E9] group/link"
         >
-          <span>Start with this vertical</span>
+          <span>Inquire about this service</span>
           <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
         </Link>
       </div>

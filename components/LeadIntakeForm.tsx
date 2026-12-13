@@ -78,7 +78,7 @@ export default function LeadIntakeForm() {
       }
     } else if (currentStep === 2) {
       if (!formData.budgetRange) {
-        newErrors.budgetRange = 'Please select an estimated budget tier.';
+        newErrors.budgetRange = 'Please select an engagement scope.';
       }
       if (!formData.timeline) {
         newErrors.timeline = 'Please select your target launch timeline.';
@@ -207,7 +207,7 @@ export default function LeadIntakeForm() {
           <span>Step {step} of 4</span>
           <span>
             {step === 1 && 'Scope of Work'}
-            {step === 2 && 'Budget & Timeline'}
+            {step === 2 && 'Scope & Timeline'}
             {step === 3 && 'Project Requirements'}
             {step === 4 && 'Contact & Submission'}
           </span>
@@ -288,16 +288,16 @@ export default function LeadIntakeForm() {
           </div>
         )}
 
-        {/* STEP 2: BUDGET & TIMELINE */}
+        {/* STEP 2: ENGAGEMENT SCOPE & TIMELINE */}
         {step === 2 && (
           <div className="space-y-8">
-            {/* Budget Range */}
+            {/* Engagement Scope */}
             <div>
               <h3 className="text-xl sm:text-2xl font-bold text-white mb-1.5">
-                What is your estimated investment tier?
+                Which engagement scope fits your project?
               </h3>
               <p className="text-sm text-[#94A3B8] mb-4">
-                Helps us recommend an appropriate architecture and delivery scope.
+                All engagements are custom-scoped around your deliverables—no fixed packages.
               </p>
 
               {errors.budgetRange && (
@@ -308,14 +308,14 @@ export default function LeadIntakeForm() {
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {SITE_CONFIG.budgetTiers.map(tier => {
-                  const isSelected = formData.budgetRange === tier.id;
+                {SITE_CONFIG.engagementScopes.map(scope => {
+                  const isSelected = formData.budgetRange === scope.id;
                   return (
                     <button
                       type="button"
-                      key={tier.id}
+                      key={scope.id}
                       onClick={() => {
-                        setFormData({ ...formData, budgetRange: tier.id });
+                        setFormData({ ...formData, budgetRange: scope.id });
                         if (errors.budgetRange) setErrors(prev => ({ ...prev, budgetRange: '' }));
                       }}
                       className={`text-left p-4 rounded-xl border transition-all ${
@@ -325,10 +325,10 @@ export default function LeadIntakeForm() {
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-sm font-bold text-white">{tier.label}</span>
+                        <span className="text-sm font-bold text-white">{scope.label}</span>
                         {isSelected && <CheckCircle2 className="w-4 h-4 text-[#06B6D4]" />}
                       </div>
-                      <span className="text-xs text-[#94A3B8]">{tier.description}</span>
+                      <span className="text-xs text-[#94A3B8]">{scope.description}</span>
                     </button>
                   );
                 })}

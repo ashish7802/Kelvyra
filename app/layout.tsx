@@ -25,20 +25,22 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.vercel.app'
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Kelvyra — Websites & AI Lead Systems That Turn Traffic Into Customers',
+    default: 'Kelvyra — Web Development & B2B Lead Generation Agency',
     template: '%s | Kelvyra',
   },
   description:
-    'Kelvyra designs fast, conversion-focused websites and AI-powered lead workflows that capture, qualify, and follow up with the right prospects. Built in Lucknow, working remotely worldwide.',
+    'Kelvyra is a digital growth agency offering custom Web Development and B2B Lead Generation & Data Research. We build high-converting websites and deliver verified decision-maker lists, CRM-ready data, and custom ICP research.',
   keywords: [
-    'conversion websites',
-    'AI lead systems',
-    'lead qualification workflows',
+    'web development agency',
+    'B2B lead generation',
+    'B2B data research',
+    'verified prospect lists',
     'Next.js web development',
     'custom web applications',
-    'Lucknow software studio',
-    'B2B website design',
-    'lead scoring system',
+    'data enrichment',
+    'ICP lead research',
+    'conversion websites',
+    'Kelvyra',
   ],
   authors: [{ name: 'Kelvyra', url: siteUrl }],
   creator: 'Kelvyra',
@@ -49,9 +51,9 @@ export const metadata: Metadata = {
     telephone: false,
   },
   openGraph: {
-    title: 'Kelvyra — Websites & AI Lead Systems That Turn Traffic Into Customers',
+    title: 'Kelvyra — Web Development & B2B Lead Generation Agency',
     description:
-      'Kelvyra builds fast, SEO-ready websites connected to lead capture, qualification, scoring and automated follow-up systems.',
+      'High-converting websites and verified B2B lead generation & data research that power predictable business growth.',
     url: siteUrl,
     siteName: 'Kelvyra',
     locale: 'en_US',
@@ -67,9 +69,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Kelvyra — Websites & AI Lead Systems That Turn Traffic Into Customers',
+    title: 'Kelvyra — Web Development & B2B Lead Generation Agency',
     description:
-      'Turn your website into a working growth system with custom Next.js engineering and automated lead qualification.',
+      'Digital growth partner building high-converting websites and supplying verified B2B prospect lists and CRM-ready data.',
     images: ['/logo.png'],
   },
   robots: {

@@ -6,9 +6,15 @@ import ProjectCard from '@/components/ProjectCard';
 import { getPortfolioProjects } from '@/actions/portfolio';
 
 export const metadata: Metadata = {
-  title: 'Technical Demos & Concept Projects — Kelvyra',
+  title: 'Technical Demos & Concept Projects',
   description:
     'Explore studio architecture builds and concept projects from Kelvyra. Transparent technical solutions, architectural breakdowns, and concrete deliverables.',
+  openGraph: {
+    title: 'Technical Demos & Concept Projects — Kelvyra',
+    description:
+      'Explore studio architecture builds and concept projects from Kelvyra across web engineering and lead systems.',
+    type: 'website',
+  },
 };
 
 export default async function WorkPage() {

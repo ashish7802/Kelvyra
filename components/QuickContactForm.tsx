@@ -1,14 +1,28 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { submitInquiry } from '@/actions/contact';
-import { SITE_CONFIG } from '@/lib/config/site';
+
+const SERVICE_OPTIONS = [
+  'Web Development',
+  'B2B Lead Generation',
+  'Both',
+] as const;
 
 export default function QuickContactForm() {
+  const searchParams = useSearchParams();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [serviceType, setServiceType] = useState(SITE_CONFIG.services[0].title);
+  const [serviceType, setServiceType] = useState<string>('Web Development');
+
+  useEffect(() => {
+    const param = searchParams.get('service');
+    if (param && SERVICE_OPTIONS.includes(param as (typeof SERVICE_OPTIONS)[number])) {
+      setServiceType(param);
+    }
+  }, [searchParams]);
   const [details, setDetails] = useState('');
   const [websiteConfirm, setWebsiteConfirm] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -112,7 +126,7 @@ export default function QuickContactForm() {
 
       <div>
         <label htmlFor="qc-service" className="block text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-1.5">
-          Primary Need *
+          Service Interested In *
         </label>
         <select
           id="qc-service"
@@ -120,12 +134,11 @@ export default function QuickContactForm() {
           onChange={e => setServiceType(e.target.value)}
           className="form-input-custom bg-[#0E1526] cursor-pointer"
         >
-          {SITE_CONFIG.services.map(s => (
-            <option key={s.id} value={s.title} className="bg-[#0E1526]">
-              {s.title}
+          {SERVICE_OPTIONS.map(option => (
+            <option key={option} value={option} className="bg-[#0E1526]">
+              {option}
             </option>
           ))}
-          <option value="General Inquiry" className="bg-[#0E1526]">General Partnership / Technical Inquiry</option>
         </select>
       </div>
 

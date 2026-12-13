@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Mail, MapPin, ShieldCheck, Clock, Globe } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/config/site';
@@ -22,11 +21,14 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-14 border-b border-[#1F2937]">
           {/* Brand Column (Span 2) */}
           <div className="lg:col-span-2 flex flex-col gap-4">
-            <Link href="/" className="flex items-center gap-2.5" aria-label="Kelvyra Home">
-              <div className="w-8 h-8 rounded-md overflow-hidden bg-[#111827] border border-[#1F2937] flex items-center justify-center">
-                <Image src="/logo.png" alt="Kelvyra" width={26} height={26} className="object-contain" />
-              </div>
-              <span className="font-extrabold tracking-tight text-lg text-white">KELVYRA</span>
+            <Link
+              href="/"
+              className="inline-flex items-center w-fit focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] rounded-lg transition-opacity hover:opacity-90"
+              aria-label="Kelvyra Home"
+            >
+              <span className="font-[family-name:var(--font-display)] font-extrabold tracking-tight text-xl text-white uppercase">
+                KELVYRA<span className="text-[#06B6D4]">.</span>
+              </span>
             </Link>
             <p className="text-sm text-[#94A3B8] max-w-sm leading-relaxed mt-1">
               {SITE_CONFIG.tagline}
@@ -66,33 +68,33 @@ export default function Footer() {
             <h4 className="text-sm font-semibold text-white tracking-wider uppercase mb-4">Services</h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/services#conversion-focused-websites" className="hover:text-white transition-colors">
+                <Link href="/web-development#conversion-focused-websites" className="hover:text-white transition-colors">
                   Conversion Websites
                 </Link>
               </li>
               <li>
-                <Link href="/services#ai-lead-intelligence-systems" className="hover:text-white transition-colors">
-                  AI Lead Systems
-                </Link>
-              </li>
-              <li>
-                <Link href="/services#custom-web-applications" className="hover:text-white transition-colors">
+                <Link href="/web-development#custom-web-applications" className="hover:text-white transition-colors">
                   Custom Web Apps
                 </Link>
               </li>
               <li>
-                <Link href="/services#ecommerce-development" className="hover:text-white transition-colors">
+                <Link href="/web-development#ecommerce-development" className="hover:text-white transition-colors">
                   eCommerce Platforms
                 </Link>
               </li>
               <li>
-                <Link href="/services#website-redesign-optimization" className="hover:text-white transition-colors">
-                  Redesign & Speed
+                <Link href="/lead-generation#verified-b2b-prospect-lists" className="hover:text-white transition-colors">
+                  Verified B2B Prospect Lists
                 </Link>
               </li>
               <li>
-                <Link href="/services#maintenance-post-launch-support" className="hover:text-white transition-colors">
-                  Maintenance Support
+                <Link href="/lead-generation#b2b-data-entry-cleaning" className="hover:text-white transition-colors">
+                  Data Cleaning &amp; CRM Prep
+                </Link>
+              </li>
+              <li>
+                <Link href="/lead-generation#custom-icp-lead-research" className="hover:text-white transition-colors">
+                  Custom ICP Lead Research
                 </Link>
               </li>
             </ul>
@@ -155,7 +157,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#64748B]">
           <p>
-            &copy; {SITE_CONFIG.founded} Kelvyra. All rights reserved. Registered IT custom software development studio in Lucknow, Uttar Pradesh.
+            &copy; {SITE_CONFIG.founded} Kelvyra. All rights reserved. Web Development &amp; B2B Lead Generation studio in Lucknow, Uttar Pradesh.
           </p>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="hover:text-[#94A3B8] transition-colors">

@@ -10,7 +10,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Core production routes
   const sitemaps: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: currentDate, changeFrequency: 'weekly', priority: 1.0 },
-    { url: `${baseUrl}/services`, lastModified: currentDate, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/web-development`, lastModified: currentDate, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/lead-generation`, lastModified: currentDate, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/services`, lastModified: currentDate, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/work`, lastModified: currentDate, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/start-a-project`, lastModified: currentDate, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/about`, lastModified: currentDate, changeFrequency: 'monthly', priority: 0.7 },
@@ -21,8 +23,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Service Slugs
   SITE_CONFIG.services.forEach(service => {
+    const baseRoute = service.pillar === 'lead-generation' ? 'lead-generation' : 'web-development';
     sitemaps.push({
-      url: `${baseUrl}/services#${service.id}`,
+      url: `${baseUrl}/${baseRoute}#${service.id}`,
       lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.8,

@@ -4,9 +4,15 @@ import { ShieldCheck, Clock, Lock } from 'lucide-react';
 import LeadIntakeForm from '@/components/LeadIntakeForm';
 
 export const metadata: Metadata = {
-  title: 'Start a Project — Kelvyra',
+  title: 'Start a Project — Web Development & B2B Lead Generation',
   description:
-    'Submit your project requirements through our structured intake engine. Receive an architectural assessment, timeline, and scope estimate within 24 business hours.',
+    'Submit your Web Development or B2B Lead Generation requirements through our structured intake form. Receive a custom project scope and timeline within 24 business hours.',
+  openGraph: {
+    title: 'Start a Project — Kelvyra',
+    description:
+      'Submit your Web Development or B2B Lead Generation requirements for a custom-scoped proposal within 24 business hours.',
+    type: 'website',
+  },
 };
 
 export default function StartAProjectPage() {
@@ -25,7 +31,7 @@ export default function StartAProjectPage() {
           </h1>
 
           <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed">
-            Tell us about your requirements, timeline, and investment tier. Every submission is analyzed by our lead systems engineer to deliver a concrete technical proposal.
+            Tell us about your Web Development or B2B Lead Generation requirements, timeline, and scope. Every submission is reviewed to deliver a custom project-based proposal.
           </p>
 
           {/* SLA Guarantees */}
@@ -65,9 +71,9 @@ export default function StartAProjectPage() {
               </p>
             </div>
             <div>
-              <span className="font-bold text-white block mb-1 text-sm">3. Technical Alignment</span>
+              <span className="font-bold text-white block mb-1 text-sm">3. Scope Confirmation</span>
               <p className="leading-relaxed">
-                We schedule a focused 25-minute discovery call to finalize requirements before contract initiation.
+                We finalize requirements, milestones, and deliverables directly via email and your project board.
               </p>
             </div>
           </div>

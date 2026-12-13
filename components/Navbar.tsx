@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/config/site';
@@ -43,21 +42,11 @@ export default function Navbar() {
         {/* Brand Logo */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] rounded-lg p-1"
+          className="inline-flex items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] rounded-lg px-1 py-0.5 transition-opacity hover:opacity-90"
           aria-label="Kelvyra Home"
         >
-          <div className="w-8 h-8 relative rounded-md overflow-hidden bg-[#111827] border border-[#1F2937] flex items-center justify-center group-hover:border-[#06B6D4]/50 transition-colors">
-            <Image
-              src="/logo.png"
-              alt="Kelvyra Logo"
-              width={28}
-              height={28}
-              className="object-contain"
-              priority
-            />
-          </div>
-          <span className="font-extrabold tracking-tight text-lg text-[#F8FAFC] group-hover:text-white transition-colors">
-            KELVYRA
+          <span className="font-[family-name:var(--font-display)] font-extrabold tracking-tight text-xl text-white uppercase">
+            KELVYRA<span className="text-[#06B6D4]">.</span>
           </span>
         </Link>
 
