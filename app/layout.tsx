@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import Script from 'next/script';
 import { Plus_Jakarta_Sans, Manrope } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
@@ -200,24 +199,23 @@ export default function RootLayout({
       className={`${plusJakartaSans.variable} ${manrope.variable}`}
       data-scroll-behavior="smooth"
     >
+      <head>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-TPL9RRGP"
+        />
+        <script
+          id="google-tag-init"
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`,
+          }}
+        />
+      </head>
       <body className="antialiased min-h-screen flex flex-col bg-[#0B0F19] text-[#F8FAFC]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {/* Google Analytics */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-37VFTJWQHX"
-          strategy="lazyOnload"
-        />
-        <Script id="google-analytics" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-37VFTJWQHX');
-          `}
-        </Script>
 
         <a
           href="#main-content"
