@@ -20,7 +20,7 @@ const manrope = Manrope({
   display: 'swap',
 });
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.com').replace(/\/$/, '');
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
 
 export const viewport: Viewport = {
   themeColor: '#0B0F19',

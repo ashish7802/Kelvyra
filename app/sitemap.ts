@@ -3,7 +3,7 @@ export const dynamic = 'force-dynamic';
 import { MetadataRoute } from 'next';
 import { SITE_CONFIG } from '@/lib/config/site';
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.com').replace(/\/$/, '');
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const currentDate = new Date();
