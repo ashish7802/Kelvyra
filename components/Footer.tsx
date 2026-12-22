@@ -23,11 +23,19 @@ export default function Footer() {
           <div className="lg:col-span-2 flex flex-col gap-4">
             <Link
               href="/"
-              className="inline-flex items-center w-fit focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] rounded-lg transition-opacity hover:opacity-90"
+              className="inline-flex items-center w-fit group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] rounded-lg"
               aria-label="Kelvyra Home"
             >
-              <span className="font-[family-name:var(--font-display)] font-extrabold tracking-tight text-xl text-white uppercase">
-                KELVYRA<span className="text-[#06B6D4]">.</span>
+              <span className="flex flex-col leading-none select-none">
+                <span className="font-[family-name:var(--font-display)] font-extrabold text-[1.4rem] tracking-[-0.04em] bg-gradient-to-b from-white via-[#F1F5F9] to-[#CBD5E1] bg-clip-text text-transparent transition-opacity group-hover:opacity-95">
+                  Kelvyra
+                  <span className="inline-block ml-[1px] bg-gradient-to-tr from-[#06B6D4] to-[#22D3EE] bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(6,182,212,0.55)]">
+                    .
+                  </span>
+                </span>
+                <span className="font-mono text-[8px] font-semibold tracking-[0.38em] uppercase text-[#64748B] group-hover:text-[#94A3B8] transition-colors mt-[3px] pl-[1px]">
+                  Agency
+                </span>
               </span>
             </Link>
             <p className="text-sm text-[#94A3B8] max-w-sm leading-relaxed mt-1">

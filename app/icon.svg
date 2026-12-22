@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#070B14" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="kGrad" x1="16" y1="14" x2="42" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#CBD5E1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded obsidian badge -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="#06B6D4" stroke-opacity="0.35" stroke-width="2" />
+
+  <!-- Bold geometric K monogram -->
+  <path
+    d="M17 15h8v14.2L38.2 15H48L33.4 30.8 48.8 49H38.6L27.5 35.5 25 38.2V49h-8V15z"
+    fill="url(#kGrad)"
+  />
+
+  <!-- Signature Kelvyra dot -->
+  <circle cx="49" cy="46.5" r="4.5" fill="url(#accent)" />
+</svg>
