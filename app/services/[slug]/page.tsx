@@ -75,10 +75,22 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   return {
     title: service.title,
     description: service.description,
+    alternates: {
+      canonical: `/services/${service.slug}`,
+    },
     openGraph: {
-      title: `${service.title} — Kelvyra`,
+      title: `${service.title} | Kelvyra`,
       description: service.description,
+      url: `/services/${service.slug}`,
+      siteName: 'Kelvyra',
       type: 'article',
+      images: [{ url: '/logo.png', width: 512, height: 512, alt: service.title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${service.title} | Kelvyra`,
+      description: service.description,
+      images: ['/logo.png'],
     },
   };
 }

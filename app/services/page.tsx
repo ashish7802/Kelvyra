@@ -1,62 +1,133 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Code2, Database, ShieldCheck, Zap, Mail } from 'lucide-react';
 import ServiceCard from '@/components/ServiceCard';
 import { SITE_CONFIG } from '@/lib/config/site';
 
 export const metadata: Metadata = {
-  title: 'Services: Web Development & B2B Lead Generation',
+  title: 'Services — Web Development & B2B Lead Generation Agency',
   description:
-    'Explore Kelvyra’s dual-service capabilities: custom Next.js Web Development, web applications, and B2B Lead Generation & Data Research (verified prospect lists, data cleaning, enrichment, and ICP research).',
+    'Explore Kelvyra’s dual-vertical agency services: custom Next.js Web Development, full-stack web applications, and verified B2B Lead Generation & Data Research (prospect lists, enrichment, and CRM-ready formatting).',
+  keywords: [
+    'web development services',
+    'B2B lead generation services',
+    'data enrichment agency',
+    'Next.js development company',
+    'CRM data cleaning',
+    'custom ICP research',
+  ],
+  alternates: {
+    canonical: '/services',
+  },
   openGraph: {
-    title: 'Services: Web Development & B2B Lead Generation',
+    title: 'Services — Web Development & B2B Lead Generation | Kelvyra',
     description:
-      'Custom Web Development and verified B2B Lead Generation & Data Research—scoped around your growth goals.',
+      'Custom Web Development and verified B2B Lead Generation & Data Research—scoped around your revenue goals.',
+    url: '/services',
+    siteName: 'Kelvyra',
     type: 'website',
+    images: [{ url: '/logo.png', width: 512, height: 512, alt: 'Kelvyra' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Services — Web Development & B2B Lead Generation | Kelvyra',
+    description:
+      'Two specialized agency practices: custom Web Development and verified B2B Lead Generation & Data Research.',
+    images: ['/logo.png'],
   },
 };
 
+const STANDARDS = [
+  {
+    metric: 'Core Web',
+    title: 'Performance Baseline',
+    description:
+      'Lightweight component bundles, optimized assets, and edge rendering built for fast mobile and desktop loads.',
+    accent: 'text-[#22D3EE]',
+    icon: Zap,
+  },
+  {
+    metric: 'Strict TS',
+    title: 'End-to-End Type Safety',
+    description:
+      'Strict TypeScript and Zod schema validation across forms, actions, and APIs for reliable production behavior.',
+    accent: 'text-[#34D399]',
+    icon: Code2,
+  },
+  {
+    metric: 'SMTP QA',
+    title: 'Verified B2B Hygiene',
+    description:
+      'Syntax, MX, and deliverability validation plus deduplication so lists import cleanly into modern CRMs.',
+    accent: 'text-[#38BDF8]',
+    icon: Database,
+  },
+  {
+    metric: 'OWASP',
+    title: 'Security Hardened',
+    description:
+      'Row-level security policies, CSP headers, rate limiting, and sanitized CSV exports built into system architecture.',
+    accent: 'text-white',
+    icon: ShieldCheck,
+  },
+];
+
 export default function ServicesPage() {
-  const webServices = SITE_CONFIG.services.filter(s => s.pillar === 'web-development');
-  const leadGenServices = SITE_CONFIG.services.filter(s => s.pillar === 'lead-generation');
+  const webServices = SITE_CONFIG.services.filter(
+    (s) => s.pillar === 'web-development'
+  );
+  const leadGenServices = SITE_CONFIG.services.filter(
+    (s) => s.pillar === 'lead-generation'
+  );
 
   return (
-    <div className="pt-32 pb-24 min-h-screen bg-[#0B0F19]">
-      <div className="site-container">
-        {/* Header */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#06B6D4] bg-[#06B6D4]/10 px-3 py-1 rounded">
-            Independent Service Verticals
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-4 mb-4">
-            Web Development &amp; B2B Lead Generation
-          </h1>
-          <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed">
-            Two specialized practices—custom Web Development and verified B2B Lead Generation &amp; Data Research. Engage either vertical independently based on your immediate goals.
-          </p>
+    <div className="min-h-screen bg-[#070B14]">
+      {/* Hero */}
+      <section className="agency-hero pt-32 pb-20 md:pt-40 md:pb-24">
+        <div className="site-container relative z-10">
+          <div className="max-w-3xl">
+            <span className="agency-eyebrow mb-5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#06B6D4]" />
+              Agency Capabilities
+            </span>
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-white tracking-tight leading-[1.08] mt-4 mb-5">
+              Web Development &amp; B2B Lead Generation
+            </h1>
+            <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed max-w-2xl mb-8">
+              Two specialized, independently scoped agency practices built to strengthen digital credibility and outbound pipeline. Engage either vertical based on your immediate priority.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <a href="#web-vertical" className="btn-primary">
+                <span>Web Development ({webServices.length})</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+              <a href="#lead-vertical" className="btn-secondary">
+                <span>B2B Lead Generation ({leadGenServices.length})</span>
+              </a>
+            </div>
+          </div>
         </div>
+      </section>
 
-        {/* Vertical 1: Web Development */}
-        <div className="mb-20 bg-[#0D1322]/60 border border-[#1F2937] rounded-2xl p-6 sm:p-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-            <div>
-              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#06B6D4] bg-[#06B6D4]/10 px-3 py-1 rounded">
+      {/* Vertical 01: Web Development */}
+      <section id="web-vertical" className="py-20 md:py-24 scroll-mt-24">
+        <div className="site-container">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-8 border-b border-white/[0.08]">
+            <div className="max-w-2xl">
+              <span className="agency-eyebrow mb-3">
                 Vertical 01 &bull; Web Development
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white mt-3 mb-2">
+              <h2 className="text-3xl sm:text-4xl font-bold text-white mt-3 mb-2 tracking-tight">
                 Web Engineering &amp; Conversion Systems
               </h2>
-              <p className="text-sm text-[#94A3B8] max-w-2xl">
-                Custom Next.js websites, full-stack applications, eCommerce builds, and speed optimization.
+              <p className="text-sm sm:text-base text-[#94A3B8]">
+                Custom Next.js websites, full-stack client portals, eCommerce storefronts, and performance modernization.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href="/web-development"
-                className="btn-secondary text-xs py-2.5 px-4"
-              >
-                <span>Explore Web Development</span>
+              <Link href="/web-development" className="btn-secondary text-xs py-2.5 px-4">
+                <span>Dedicated Practice Page</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
@@ -67,33 +138,36 @@ export default function ServicesPage() {
               </Link>
             </div>
           </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {webServices.map(service => (
+            {webServices.map((service) => (
               <ServiceCard key={service.id} service={service} />
             ))}
           </div>
         </div>
+      </section>
 
-        {/* Vertical 2: B2B Lead Generation & Data Research */}
-        <div className="mb-20 bg-[#0D1322]/60 border border-[#1F2937] rounded-2xl p-6 sm:p-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-            <div>
-              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#10B981] bg-[#10B981]/10 px-3 py-1 rounded">
-                Vertical 02 &bull; B2B Lead Generation &amp; Data Research
+      {/* Vertical 02: B2B Lead Generation */}
+      <section
+        id="lead-vertical"
+        className="section-band py-20 md:py-24 scroll-mt-24"
+      >
+        <div className="site-container">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-8 border-b border-white/[0.08]">
+            <div className="max-w-2xl">
+              <span className="agency-eyebrow agency-eyebrow-emerald mb-3">
+                Vertical 02 &bull; B2B Lead Generation
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white mt-3 mb-2">
+              <h2 className="text-3xl sm:text-4xl font-bold text-white mt-3 mb-2 tracking-tight">
                 Verified Prospect Lists &amp; Data Enrichment
               </h2>
-              <p className="text-sm text-[#94A3B8] max-w-2xl">
-                Targeted decision-maker lists, CRM-ready data cleaning, contact enrichment, and custom ICP research.
+              <p className="text-sm sm:text-base text-[#94A3B8]">
+                Targeted decision-maker lists, CRM-ready data cleaning, firmographic enrichment, and bespoke ICP research.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href="/lead-generation"
-                className="btn-secondary text-xs py-2.5 px-4"
-              >
-                <span>Explore Lead Generation</span>
+              <Link href="/lead-generation" className="btn-secondary text-xs py-2.5 px-4">
+                <span>Dedicated Practice Page</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
@@ -104,81 +178,74 @@ export default function ServicesPage() {
               </Link>
             </div>
           </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {leadGenServices.map(service => (
+            {leadGenServices.map((service) => (
               <ServiceCard key={service.id} service={service} />
             ))}
           </div>
         </div>
+      </section>
 
-        {/* Technical Architecture Standards */}
-        <div className="bg-[#0D1322] border border-[#1E293B] rounded-2xl p-8 sm:p-12 mb-20">
-          <div className="max-w-2xl mx-auto text-center mb-10">
-            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#10B981] bg-[#10B981]/10 px-3 py-1 rounded">
-              Engineering Principles
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mt-3 mb-2">
-              Our Non-Negotiable Standards
+      {/* Quality Standards */}
+      <section className="py-20 md:py-24">
+        <div className="site-container">
+          <div className="max-w-2xl mb-12">
+            <span className="agency-eyebrow mb-4">Delivery Standards</span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mt-3 mb-2 tracking-tight">
+              Non-negotiable engineering &amp; data baselines
             </h2>
-            <p className="text-sm text-[#94A3B8]">
-              Every website or system delivered by Kelvyra is engineered against strict quality metrics.
+            <p className="text-sm sm:text-base text-[#94A3B8]">
+              Every project delivered by Kelvyra is verified against consistent quality controls before handoff.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
-            <div className="bg-[#111827] p-5 rounded-xl border border-[#1F2937]">
-              <div className="text-xl font-bold text-[#06B6D4] mb-2 font-mono">&lt; 1.0s</div>
-              <h4 className="font-bold text-white mb-1">Core Web Vitals</h4>
-              <p className="text-xs text-[#94A3B8]">
-                Lightweight bundle optimization and edge caching ensure near-instant page transitions.
-              </p>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {STANDARDS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.title} className="card-studio">
+                  <div className="flex items-center justify-between mb-5">
+                    <span className={`font-mono text-lg font-bold ${item.accent}`}>
+                      {item.metric}
+                    </span>
+                    <Icon className="w-4 h-4 text-[#64748B]" />
+                  </div>
+                  <h3 className="text-sm font-bold text-white mb-2">{item.title}</h3>
+                  <p className="text-xs text-[#94A3B8] leading-relaxed">{item.description}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
-            <div className="bg-[#111827] p-5 rounded-xl border border-[#1F2937]">
-              <div className="text-xl font-bold text-[#10B981] mb-2 font-mono">100%</div>
-              <h4 className="font-bold text-white mb-1">Type Safety</h4>
-              <p className="text-xs text-[#94A3B8]">
-                Written in strict TypeScript with end-to-end Zod schemas preventing runtime crashes.
-              </p>
-            </div>
-
-            <div className="bg-[#111827] p-5 rounded-xl border border-[#1F2937]">
-              <div className="text-xl font-bold text-[#0EA5E9] mb-2 font-mono">Verified</div>
-              <h4 className="font-bold text-white mb-1">B2B Data Hygiene</h4>
-              <p className="text-xs text-[#94A3B8]">
-                Multi-step email validation, deduplication, and CRM-ready formatting ensure high deliverability.
-              </p>
-            </div>
-
-            <div className="bg-[#111827] p-5 rounded-xl border border-[#1F2937]">
-              <div className="text-xl font-bold text-white mb-2 font-mono">OWASP</div>
-              <h4 className="font-bold text-white mb-1">Security Hardened</h4>
-              <p className="text-xs text-[#94A3B8]">
-                Row-level security, CSP headers, rate-limiting, and sanitized CSV exports prevent vulnerabilities.
-              </p>
+      {/* Closing CTA */}
+      <section className="pb-24">
+        <div className="site-container">
+          <div className="agency-cta-panel p-8 sm:p-14 text-center">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white mb-4 tracking-tight">
+              Have a web build or B2B data scope in mind?
+            </h2>
+            <p className="text-sm sm:text-base text-[#94A3B8] max-w-xl mx-auto mb-8">
+              Every engagement is custom-scoped around your deliverables and timeline. Reach out via our contact form or direct email.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link href="/contact" className="btn-primary w-full sm:w-auto">
+                <span>Contact Kelvyra</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <a
+                href={`mailto:${SITE_CONFIG.contact.email}`}
+                className="btn-secondary w-full sm:w-auto"
+              >
+                <Mail className="w-4 h-4" />
+                <span>{SITE_CONFIG.contact.email}</span>
+              </a>
             </div>
           </div>
         </div>
-
-        {/* Bottom CTA */}
-        <div className="text-center">
-          <h3 className="text-2xl font-bold text-white mb-3">
-            Have a custom web project or B2B data requirement?
-          </h3>
-          <p className="text-sm text-[#94A3B8] max-w-lg mx-auto mb-6">
-            Every engagement is custom-scoped around your goals. Reach out via our contact form or email to get started.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/contact" className="btn-primary">
-              <span>Contact Us</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <a href={`mailto:${SITE_CONFIG.contact.email}`} className="btn-secondary">
-              <span>Email {SITE_CONFIG.contact.email}</span>
-            </a>
-          </div>
-        </div>
-      </div>
+      </section>
     </div>
   );
 }

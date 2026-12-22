@@ -1,12 +1,15 @@
 import { MetadataRoute } from 'next';
 
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.com').replace(/\/$/, '');
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/admin/', '/auth/'],
+      disallow: ['/admin/', '/auth/', '/api/'],
     },
-    sitemap: 'https://kelvyra.com/sitemap.xml',
+    sitemap: `${siteUrl}/sitemap.xml`,
+    host: siteUrl,
   };
 }

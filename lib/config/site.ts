@@ -92,7 +92,7 @@ export const SITE_CONFIG = {
   contact: {
     email: 'kelvyra@outlook.com',
     linkedin: 'https://www.linkedin.com/company/kelvyra/',
-    liveUrl: 'https://kelvyra.vercel.app/',
+    liveUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.com',
     responseSla: 'Inquiries acknowledged within 24 business hours.',
     operatingNote: 'Remote operations. Communications conducted via email and asynchronous project boards. All engagements are custom-scoped.',
   },

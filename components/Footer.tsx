@@ -100,9 +100,9 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Studio */}
+          {/* Column 3: Agency */}
           <div>
-            <h4 className="text-sm font-semibold text-white tracking-wider uppercase mb-4">Studio</h4>
+            <h4 className="text-sm font-semibold text-white tracking-wider uppercase mb-4">Agency</h4>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link href="/about" className="hover:text-white transition-colors">
@@ -115,8 +115,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#process" className="hover:text-white transition-colors">
-                  Working Process
+                <Link href="/blog" className="hover:text-white transition-colors">
+                  Insights
                 </Link>
               </li>
               <li>
@@ -126,7 +126,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/contact" className="hover:text-white transition-colors">
-                  Contact Studio
+                  Contact Agency
                 </Link>
               </li>
             </ul>
@@ -157,7 +157,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#64748B]">
           <p>
-            &copy; {SITE_CONFIG.founded} Kelvyra. All rights reserved. Web Development &amp; B2B Lead Generation studio in Lucknow, Uttar Pradesh.
+            &copy; {SITE_CONFIG.founded} Kelvyra. All rights reserved. Web Development &amp; B2B Lead Generation agency headquartered in Lucknow, Uttar Pradesh, India.
           </p>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="hover:text-[#94A3B8] transition-colors">

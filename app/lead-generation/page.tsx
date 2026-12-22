@@ -1,162 +1,254 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, Mail } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Database, Mail, PhoneCall, Table2 } from 'lucide-react';
 import ServiceCard from '@/components/ServiceCard';
 import { SITE_CONFIG } from '@/lib/config/site';
 
 export const metadata: Metadata = {
-  title: 'B2B Lead Generation & Data Research',
+  title: 'B2B Lead Generation & Data Research Agency',
   description:
-    'Verified B2B prospect lists, decision-maker research, contact & company data enrichment, and CRM-ready data cleaning & formatting. Custom project-based delivery by Kelvyra.',
+    'Verified B2B prospect lists, decision-maker contact research, data enrichment, and CRM-ready data cleaning & formatting delivered by Kelvyra.',
+  keywords: [
+    'B2B lead generation agency',
+    'verified B2B prospect lists',
+    'B2B data research',
+    'contact data enrichment',
+    'CRM data cleaning',
+    'custom ICP lead research',
+  ],
+  alternates: {
+    canonical: '/lead-generation',
+  },
   openGraph: {
-    title: 'B2B Lead Generation & Data Research',
+    title: 'B2B Lead Generation & Data Research | Kelvyra',
     description:
       'Verified B2B prospect lists (Founders, CEOs, Decision-Makers), data cleaning, enrichment, and custom ICP lead research.',
+    url: '/lead-generation',
+    siteName: 'Kelvyra',
     type: 'website',
+    images: [{ url: '/logo.png', width: 512, height: 512, alt: 'Kelvyra Lead Generation' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'B2B Lead Generation & Data Research | Kelvyra',
+    description:
+      'Verified decision-maker prospect lists and CRM-ready B2B data research tailored to your ICP.',
+    images: ['/logo.png'],
   },
 };
 
+const SCHEMA_FIELDS = [
+  'First & Last Name',
+  'Verified Job Title / Role',
+  'Verified Work Email Address',
+  'Contact LinkedIn Profile URL',
+  'Company Name & Website Domain',
+  'Industry & Niche Category',
+  'Company Headcount / Size Range',
+  'HQ City, State & Country',
+];
+
 export default function LeadGenerationPage() {
   const leadGenServices = SITE_CONFIG.services.filter(
-    s => s.pillar === 'lead-generation'
+    (s) => s.pillar === 'lead-generation'
   );
 
   return (
-    <div className="pt-32 pb-24 min-h-screen bg-[#0B0F19]">
-      <div className="site-container">
-        {/* Header */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#10B981] bg-[#10B981]/10 px-3 py-1 rounded">
-            B2B Lead Generation &amp; Data Research
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-4 mb-4">
-            Verified B2B Data Built Around Your Ideal Customer Profile
-          </h1>
-          <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed">
-            Stop wasting outbound cycles on bounced emails and stale directories. We research, verify, enrich, and format clean B2B prospect datasets ready for your CRM and sales team.
-          </p>
-        </div>
+    <div className="min-h-screen bg-[#070B14]">
+      {/* Split Hero */}
+      <section className="agency-hero pt-32 pb-20 md:pt-40 md:pb-24">
+        <div className="site-container relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-7">
+              <span className="agency-eyebrow agency-eyebrow-emerald mb-5">
+                <Database className="w-3.5 h-3.5" />
+                Practice 02 &bull; B2B Lead Generation
+              </span>
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-white tracking-tight leading-[1.08] mt-4 mb-5">
+                Verified B2B data built around your{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#34D399] to-[#22D3EE]">
+                  Ideal Customer Profile.
+                </span>
+              </h1>
+              <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed max-w-2xl mb-8">
+                Stop wasting outbound cycles on bounced emails and outdated directories. We manually research, verify, enrich, and format clean B2B prospect datasets ready for immediate CRM import.
+              </p>
+              <div className="flex flex-wrap items-center gap-3.5">
+                <Link
+                  href="/contact?service=B2B%20Lead%20Generation"
+                  className="btn-primary"
+                >
+                  <span>Request Custom Lead Research</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <a href="#capabilities" className="btn-secondary">
+                  <span>View Services</span>
+                </a>
+              </div>
+            </div>
 
-        {/* Lead Generation Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-20">
-          {leadGenServices.map(service => (
-            <ServiceCard key={service.id} service={service} />
-          ))}
+            {/* Deliverable Schema Panel */}
+            <div className="lg:col-span-5">
+              <div className="card-studio p-0 overflow-hidden">
+                <div className="px-6 py-4 bg-[#070B14] border-b border-white/[0.07] flex items-center justify-between">
+                  <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-[#34D399]">
+                    <Table2 className="w-3.5 h-3.5" />
+                    Standard Output Schema
+                  </span>
+                  <span className="text-[11px] font-mono text-[#64748B]">CSV / XLSX / Sheets</span>
+                </div>
+                <div className="p-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {SCHEMA_FIELDS.map((field) => (
+                    <div
+                      key={field}
+                      className="flex items-center gap-2 bg-[#070B14] border border-white/[0.06] rounded-lg px-3 py-2.5"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
+                      <span className="text-xs text-[#E2E8F0] font-medium leading-tight">
+                        {field}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+      </section>
 
-        {/* Data Verification & Hygiene Standards */}
-        <div className="bg-[#0D1322] border border-[#1E293B] rounded-2xl p-8 sm:p-12 mb-20">
-          <div className="max-w-2xl mx-auto text-center mb-10">
-            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#10B981] bg-[#10B981]/10 px-3 py-1 rounded">
-              Data Quality Standards
+      {/* Services Grid */}
+      <section id="capabilities" className="py-20 md:py-24 scroll-mt-24">
+        <div className="site-container">
+          <div className="max-w-2xl mb-12">
+            <span className="agency-eyebrow agency-eyebrow-emerald mb-3">
+              Capabilities
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mt-3 mb-2">
-              Built for Deliverability &amp; CRM Readiness
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mt-3 mb-2 tracking-tight">
+              Lead generation &amp; data research services
             </h2>
-            <p className="text-sm text-[#94A3B8]">
-              Every dataset goes through multi-step verification and normalization before handoff.
+            <p className="text-sm sm:text-base text-[#94A3B8]">
+              Project-based or recurring B2B research tailored to your target industries, seniority levels, and CRM schema.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
-            <div className="bg-[#111827] p-5 rounded-xl border border-[#1F2937]">
-              <div className="text-xl font-bold text-[#10B981] mb-2 font-mono">ICP Fit</div>
-              <h4 className="font-bold text-white mb-1">Targeted Decision-Makers</h4>
-              <p className="text-xs text-[#94A3B8]">
-                Founders, CEOs, VPs, and department heads matched strictly to your target industry, headcount, and geography.
-              </p>
-            </div>
-
-            <div className="bg-[#111827] p-5 rounded-xl border border-[#1F2937]">
-              <div className="text-xl font-bold text-[#06B6D4] mb-2 font-mono">SMTP QA</div>
-              <h4 className="font-bold text-white mb-1">Verified Work Emails</h4>
-              <p className="text-xs text-[#94A3B8]">
-                Syntax, MX, and deliverability checks minimize hard bounces and protect your sending domain reputation.
-              </p>
-            </div>
-
-            <div className="bg-[#111827] p-5 rounded-xl border border-[#1F2937]">
-              <div className="text-xl font-bold text-[#0EA5E9] mb-2 font-mono">0 Dupes</div>
-              <h4 className="font-bold text-white mb-1">Cleaned &amp; Deduplicated</h4>
-              <p className="text-xs text-[#94A3B8]">
-                Standardized columns, consistent casing, and duplicate removal ensure frictionless HubSpot, Salesforce, or Pipedrive imports.
-              </p>
-            </div>
-
-            <div className="bg-[#111827] p-5 rounded-xl border border-[#1F2937]">
-              <div className="text-xl font-bold text-white mb-2 font-mono">Custom</div>
-              <h4 className="font-bold text-white mb-1">Project-Based Scope</h4>
-              <p className="text-xs text-[#94A3B8]">
-                No rigid packages or lock-ins. Every list and enrichment project is scoped to your exact volume and fields.
-              </p>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {leadGenServices.map((service) => (
+              <ServiceCard key={service.id} service={service} />
+            ))}
           </div>
         </div>
+      </section>
 
-        {/* Standard Deliverable Fields */}
-        <div className="bg-[#111827] border border-[#1F2937] rounded-2xl p-8 sm:p-10 mb-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-5">
-              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#06B6D4] bg-[#06B6D4]/10 px-3 py-1 rounded">
-                Deliverable Schema
-              </span>
-              <h2 className="text-2xl font-bold text-white mt-3 mb-3">
-                Clean, Structured Columns Ready for Outreach
-              </h2>
-              <p className="text-sm text-[#94A3B8] leading-relaxed">
-                Delivered in Google Sheets, Excel (.xlsx), or clean CSV—formatted to match your CRM import schema or outbound sequencing tool.
-              </p>
-            </div>
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#E2E8F0]">
-              {[
-                'First & Last Name',
-                'Verified Job Title / Role',
-                'Verified Work Email Address',
-                'Contact LinkedIn Profile URL',
-                'Company Name & Website Domain',
-                'Industry & Niche Category',
-                'Company Headcount / Size Range',
-                'HQ City, State & Country',
-              ].map((field, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-center gap-2.5 bg-[#0B0F19] border border-[#1F2937] rounded-lg px-4 py-3"
-                >
-                  <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0" />
-                  <span className="text-xs sm:text-sm font-medium">{field}</span>
+      {/* 4-Step Verification Workflow */}
+      <section className="section-band py-20 md:py-24">
+        <div className="site-container">
+          <div className="max-w-2xl mb-12">
+            <span className="agency-eyebrow agency-eyebrow-emerald mb-3">
+              Verification Workflow
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mt-3 mb-2 tracking-tight">
+              How every prospect list is verified
+            </h2>
+            <p className="text-sm sm:text-base text-[#94A3B8]">
+              Four structured QA stages protect your sender domain and eliminate manual spreadsheet cleanup.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {SITE_CONFIG.leadGenProcess.map((step) => (
+              <div key={step.step} className="card-studio flex flex-col justify-between">
+                <div>
+                  <span className="font-mono text-xs font-bold text-[#34D399] bg-[#10B981]/10 border border-[#10B981]/25 px-2.5 py-1 rounded">
+                    STEP {step.number}
+                  </span>
+                  <h3 className="text-lg font-bold text-white mt-4 mb-2">{step.title}</h3>
+                  <p className="text-xs text-[#94A3B8] leading-relaxed mb-5">
+                    {step.description}
+                  </p>
                 </div>
-              ))}
+                <div className="pt-4 border-t border-white/[0.06] space-y-2">
+                  {step.deliverables.map((d) => (
+                    <div key={d} className="flex items-start gap-2 text-[11px] text-[#CBD5E1]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981] shrink-0 mt-0.5" />
+                      <span>{d}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Quality Standards */}
+      <section className="py-20">
+        <div className="site-container">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="bg-[#0B1120] p-6 rounded-2xl border border-white/[0.08]">
+              <div className="font-mono text-base font-bold text-[#34D399] mb-2">ICP Fit</div>
+              <h3 className="text-sm font-bold text-white mb-1.5">Targeted Decision-Makers</h3>
+              <p className="text-xs text-[#94A3B8] leading-relaxed">
+                Founders, CEOs, VPs, and department heads matched strictly to your industry, headcount, and region.
+              </p>
+            </div>
+            <div className="bg-[#0B1120] p-6 rounded-2xl border border-white/[0.08]">
+              <div className="font-mono text-base font-bold text-[#22D3EE] mb-2">SMTP QA</div>
+              <h3 className="text-sm font-bold text-white mb-1.5">Verified Work Emails</h3>
+              <p className="text-xs text-[#94A3B8] leading-relaxed">
+                Syntax, MX, and deliverability validation minimize hard bounces and safeguard domain reputation.
+              </p>
+            </div>
+            <div className="bg-[#0B1120] p-6 rounded-2xl border border-white/[0.08]">
+              <div className="inline-flex items-center gap-1.5 font-mono text-base font-bold text-[#38BDF8] mb-2">
+                <PhoneCall className="w-4 h-4" />
+                <span>Direct Dial</span>
+              </div>
+              <h3 className="text-sm font-bold text-white mb-1.5">Verified Phone Numbers</h3>
+              <p className="text-xs text-[#94A3B8] leading-relaxed">
+                Active, cross-checked business and direct-dial numbers included where available for multi-channel outreach.
+              </p>
+            </div>
+            <div className="bg-[#0B1120] p-6 rounded-2xl border border-white/[0.08]">
+              <div className="font-mono text-base font-bold text-white mb-2">0 Dupes</div>
+              <h3 className="text-sm font-bold text-white mb-1.5">Cleaned &amp; Deduplicated</h3>
+              <p className="text-xs text-[#94A3B8] leading-relaxed">
+                Standardized columns and deduplication ready for HubSpot, Salesforce, Pipedrive, or Airtable.
+              </p>
             </div>
           </div>
         </div>
+      </section>
 
-        {/* Bottom CTA */}
-        <div className="text-center">
-          <h3 className="text-2xl font-bold text-white mb-3">
-            Need a custom B2B prospect list or data cleanup?
-          </h3>
-          <p className="text-sm text-[#94A3B8] max-w-lg mx-auto mb-6">
-            Share your Ideal Customer Profile, target roles, or existing spreadsheet requirements via our contact form or email.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="/contact?service=B2B%20Lead%20Generation"
-              className="btn-primary"
-            >
-              <span>Request Custom Lead Research</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <a
-              href={`mailto:${SITE_CONFIG.contact.email}`}
-              className="btn-secondary"
-            >
-              <Mail className="w-4 h-4" />
-              <span>Email {SITE_CONFIG.contact.email}</span>
-            </a>
+      {/* Bottom CTA */}
+      <section className="pb-24">
+        <div className="site-container">
+          <div className="agency-cta-panel p-8 sm:p-14 text-center">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white mb-4 tracking-tight">
+              Need a verified B2B prospect list or data cleanup?
+            </h2>
+            <p className="text-sm sm:text-base text-[#94A3B8] max-w-xl mx-auto mb-8">
+              Share your Ideal Customer Profile, target roles, or spreadsheet cleanup brief via our contact form or email.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link
+                href="/contact?service=B2B%20Lead%20Generation"
+                className="btn-primary w-full sm:w-auto"
+              >
+                <span>Request Custom Lead Research</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <a
+                href={`mailto:${SITE_CONFIG.contact.email}`}
+                className="btn-secondary w-full sm:w-auto"
+              >
+                <Mail className="w-4 h-4" />
+                <span>{SITE_CONFIG.contact.email}</span>
+              </a>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

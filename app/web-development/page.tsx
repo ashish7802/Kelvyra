@@ -1,125 +1,245 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Code2, Mail, ShieldCheck, Zap } from 'lucide-react';
 import ServiceCard from '@/components/ServiceCard';
 import { SITE_CONFIG } from '@/lib/config/site';
 
 export const metadata: Metadata = {
-  title: 'Web Development & Custom Web Applications',
+  title: 'Web Development & Custom Web Applications Agency',
   description:
-    'Custom Next.js websites, conversion-focused business sites, web applications, eCommerce stores, and speed optimization built by Kelvyra.',
+    'Custom Next.js websites, conversion-focused B2B sites, client portals, eCommerce stores, and speed optimization engineered by Kelvyra.',
+  keywords: [
+    'Next.js web development agency',
+    'custom web applications',
+    'B2B website development',
+    'conversion-focused web design',
+    'eCommerce development',
+    'website redesign and speed optimization',
+  ],
+  alternates: {
+    canonical: '/web-development',
+  },
   openGraph: {
-    title: 'Web Development & Custom Web Applications — Kelvyra',
+    title: 'Web Development & Custom Web Applications | Kelvyra',
     description:
       'Fast, SEO-ready websites, custom web applications, eCommerce builds, and ongoing technical maintenance.',
+    url: '/web-development',
+    siteName: 'Kelvyra',
     type: 'website',
+    images: [{ url: '/logo.png', width: 512, height: 512, alt: 'Kelvyra Web Development' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Web Development & Custom Web Applications | Kelvyra',
+    description:
+      'Fast, SEO-ready Next.js websites and bespoke web applications engineered for B2B conversion.',
+    images: ['/logo.png'],
   },
 };
 
+const CORE_STACK = [
+  { layer: 'Frontend', value: 'Next.js (App Router), React, TypeScript' },
+  { layer: 'Styling', value: 'Tailwind CSS & Responsive Design Systems' },
+  { layer: 'Database & Auth', value: 'Supabase (PostgreSQL) with RLS' },
+  { layer: 'APIs & Email', value: 'Node.js, Server Actions, Resend' },
+  { layer: 'Deployment', value: 'Vercel Edge Network & SSL/TLS' },
+];
+
 export default function WebDevelopmentPage() {
   const webServices = SITE_CONFIG.services.filter(
-    s => s.pillar === 'web-development'
+    (s) => s.pillar === 'web-development'
   );
 
   return (
-    <div className="pt-32 pb-24 min-h-screen bg-[#0B0F19]">
-      <div className="site-container">
-        {/* Header */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#06B6D4] bg-[#06B6D4]/10 px-3 py-1 rounded">
-            Web Development
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-4 mb-4">
-            Custom Websites &amp; Web Applications Built for Conversion
-          </h1>
-          <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed">
-            We engineer fast, SEO-ready Next.js websites, bespoke client portals, and eCommerce platforms tailored to your exact business workflows—with zero bloated page builders.
-          </p>
-        </div>
+    <div className="min-h-screen bg-[#070B14]">
+      {/* Split Hero */}
+      <section className="agency-hero pt-32 pb-20 md:pt-40 md:pb-24">
+        <div className="site-container relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-7">
+              <span className="agency-eyebrow mb-5">
+                <Code2 className="w-3.5 h-3.5" />
+                Practice 01 &bull; Web Development
+              </span>
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-white tracking-tight leading-[1.08] mt-4 mb-5">
+                Custom websites &amp; web applications{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#22D3EE] to-[#38BDF8]">
+                  built to convert.
+                </span>
+              </h1>
+              <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed max-w-2xl mb-8">
+                We engineer fast, SEO-ready Next.js platforms, bespoke client portals, and eCommerce systems tailored to your operational workflows—with zero bloated page builders.
+              </p>
+              <div className="flex flex-wrap items-center gap-3.5">
+                <Link
+                  href="/contact?service=Web%20Development"
+                  className="btn-primary"
+                >
+                  <span>Request Web Development Scope</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <a href="#capabilities" className="btn-secondary">
+                  <span>View Capabilities</span>
+                </a>
+              </div>
+            </div>
 
-        {/* Web Development Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
-          {webServices.map(service => (
-            <ServiceCard key={service.id} service={service} />
-          ))}
+            {/* Architecture Stack Panel */}
+            <div className="lg:col-span-5">
+              <div className="card-studio p-0 overflow-hidden">
+                <div className="px-6 py-4 bg-[#070B14] border-b border-white/[0.07] flex items-center justify-between">
+                  <span className="text-[11px] font-mono uppercase tracking-widest text-[#22D3EE]">
+                    Verified Tech Stack
+                  </span>
+                  <span className="text-[11px] font-mono text-[#64748B]">Production Ready</span>
+                </div>
+                <div className="divide-y divide-white/[0.06]">
+                  {CORE_STACK.map((row) => (
+                    <div
+                      key={row.layer}
+                      className="px-6 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1"
+                    >
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-[#64748B]">
+                        {row.layer}
+                      </span>
+                      <span className="text-xs sm:text-sm font-medium text-white sm:text-right">
+                        {row.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+      </section>
 
-        {/* Engineering Standards */}
-        <div className="bg-[#0D1322] border border-[#1E293B] rounded-2xl p-8 sm:p-12 mb-20">
-          <div className="max-w-2xl mx-auto text-center mb-10">
-            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#06B6D4] bg-[#06B6D4]/10 px-3 py-1 rounded">
-              Engineering Standards
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mt-3 mb-2">
-              Built for Speed, Security &amp; Maintainability
+      {/* Capabilities Grid */}
+      <section id="capabilities" className="py-20 md:py-24 scroll-mt-24">
+        <div className="site-container">
+          <div className="max-w-2xl mb-12">
+            <span className="agency-eyebrow mb-3">Capabilities</span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mt-3 mb-2 tracking-tight">
+              Web engineering services
             </h2>
-            <p className="text-sm text-[#94A3B8]">
-              Every web platform is written in clean, modern code with strict performance and security baselines.
+            <p className="text-sm sm:text-base text-[#94A3B8]">
+              Every build is scoped cleanly around deliverables, performance baselines, and maintainable source code.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
-            <div className="bg-[#111827] p-5 rounded-xl border border-[#1F2937]">
-              <div className="text-xl font-bold text-[#06B6D4] mb-2 font-mono">&lt; 1.0s</div>
-              <h3 className="font-bold text-white mb-1">Core Web Vitals</h3>
-              <p className="text-xs text-[#94A3B8]">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {webServices.map((service) => (
+              <ServiceCard key={service.id} service={service} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4-Step Delivery Process */}
+      <section className="section-band py-20 md:py-24">
+        <div className="site-container">
+          <div className="max-w-2xl mb-12">
+            <span className="agency-eyebrow mb-3">Execution Workflow</span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mt-3 mb-2 tracking-tight">
+              Four-phase engineering delivery
+            </h2>
+            <p className="text-sm sm:text-base text-[#94A3B8]">
+              Clear milestones from initial discovery through production deployment and handoff.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {SITE_CONFIG.webProcess.map((step) => (
+              <div key={step.step} className="card-studio flex flex-col justify-between">
+                <div>
+                  <span className="font-mono text-xs font-bold text-[#22D3EE] bg-[#06B6D4]/10 border border-[#06B6D4]/20 px-2.5 py-1 rounded">
+                    STEP {step.number}
+                  </span>
+                  <h3 className="text-lg font-bold text-white mt-4 mb-2">{step.title}</h3>
+                  <p className="text-xs text-[#94A3B8] leading-relaxed mb-5">
+                    {step.description}
+                  </p>
+                </div>
+                <div className="pt-4 border-t border-white/[0.06] space-y-2">
+                  {step.deliverables.map((d) => (
+                    <div key={d} className="flex items-start gap-2 text-[11px] text-[#CBD5E1]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#06B6D4] shrink-0 mt-0.5" />
+                      <span>{d}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Standards Strip */}
+      <section className="py-20">
+        <div className="site-container">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="bg-[#0B1120] p-6 rounded-2xl border border-white/[0.08]">
+              <Zap className="w-5 h-5 text-[#22D3EE] mb-4" />
+              <h3 className="text-sm font-bold text-white mb-1.5">Core Web Vitals</h3>
+              <p className="text-xs text-[#94A3B8] leading-relaxed">
                 Lightweight bundles and edge rendering ensure fast load times on mobile and desktop.
               </p>
             </div>
-
-            <div className="bg-[#111827] p-5 rounded-xl border border-[#1F2937]">
-              <div className="text-xl font-bold text-[#10B981] mb-2 font-mono">100%</div>
-              <h3 className="font-bold text-white mb-1">Type Safety</h3>
-              <p className="text-xs text-[#94A3B8]">
+            <div className="bg-[#0B1120] p-6 rounded-2xl border border-white/[0.08]">
+              <Code2 className="w-5 h-5 text-[#34D399] mb-4" />
+              <h3 className="text-sm font-bold text-white mb-1.5">Strict Type Safety</h3>
+              <p className="text-xs text-[#94A3B8] leading-relaxed">
                 Strict TypeScript and Zod schema validation prevent runtime errors across forms and APIs.
               </p>
             </div>
-
-            <div className="bg-[#111827] p-5 rounded-xl border border-[#1F2937]">
-              <div className="text-xl font-bold text-[#0EA5E9] mb-2 font-mono">SEO</div>
-              <h3 className="font-bold text-white mb-1">Semantic Structure</h3>
-              <p className="text-xs text-[#94A3B8]">
-                Clean HTML hierarchy, OpenGraph metadata, and sitemaps built in from day one.
+            <div className="bg-[#0B1120] p-6 rounded-2xl border border-white/[0.08]">
+              <ShieldCheck className="w-5 h-5 text-[#38BDF8] mb-4" />
+              <h3 className="text-sm font-bold text-white mb-1.5">Technical SEO Built-In</h3>
+              <p className="text-xs text-[#94A3B8] leading-relaxed">
+                Clean semantic HTML, canonical URLs, OpenGraph metadata, JSON-LD, and XML sitemaps.
               </p>
             </div>
-
-            <div className="bg-[#111827] p-5 rounded-xl border border-[#1F2937]">
-              <div className="text-xl font-bold text-white mb-2 font-mono">Custom</div>
-              <h3 className="font-bold text-white mb-1">Project-Based Scope</h3>
-              <p className="text-xs text-[#94A3B8]">
-                No cookie-cutter templates or rigid pricing tiers—every build is scoped to your requirements.
+            <div className="bg-[#0B1120] p-6 rounded-2xl border border-white/[0.08]">
+              <CheckCircle2 className="w-5 h-5 text-white mb-4" />
+              <h3 className="text-sm font-bold text-white mb-1.5">Custom-Scoped Delivery</h3>
+              <p className="text-xs text-[#94A3B8] leading-relaxed">
+                No cookie-cutter templates or rigid tiers—every build is scoped to your requirements.
               </p>
             </div>
           </div>
         </div>
+      </section>
 
-        {/* Bottom CTA */}
-        <div className="text-center">
-          <h3 className="text-2xl font-bold text-white mb-3">
-            Planning a website or custom web application?
-          </h3>
-          <p className="text-sm text-[#94A3B8] max-w-lg mx-auto mb-6">
-            Share your project requirements via our contact form or email and we will reply within 24 business hours.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="/contact?service=Web%20Development"
-              className="btn-primary"
-            >
-              <span>Request Web Development</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <a
-              href={`mailto:${SITE_CONFIG.contact.email}`}
-              className="btn-secondary"
-            >
-              <Mail className="w-4 h-4" />
-              <span>Email {SITE_CONFIG.contact.email}</span>
-            </a>
+      {/* Bottom CTA */}
+      <section className="pb-24">
+        <div className="site-container">
+          <div className="agency-cta-panel p-8 sm:p-14 text-center">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white mb-4 tracking-tight">
+              Planning a website or custom web application?
+            </h2>
+            <p className="text-sm sm:text-base text-[#94A3B8] max-w-xl mx-auto mb-8">
+              Share your requirements via our contact form or direct email and receive a scoped reply within 24 business hours.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link
+                href="/contact?service=Web%20Development"
+                className="btn-primary w-full sm:w-auto"
+              >
+                <span>Request Web Development</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <a
+                href={`mailto:${SITE_CONFIG.contact.email}`}
+                className="btn-secondary w-full sm:w-auto"
+              >
+                <Mail className="w-4 h-4" />
+                <span>{SITE_CONFIG.contact.email}</span>
+              </a>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import { Plus_Jakarta_Sans, Manrope } from 'next/font/google';
 import './globals.css';
@@ -20,31 +20,46 @@ const manrope = Manrope({
   display: 'swap',
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.vercel.app';
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.com').replace(/\/$/, '');
+
+export const viewport: Viewport = {
+  themeColor: '#0B0F19',
+  colorScheme: 'dark',
+  width: 'device-width',
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  applicationName: 'Kelvyra',
+  category: 'Digital Agency',
+  referrer: 'origin-when-cross-origin',
   title: {
     default: 'Kelvyra — Web Development & B2B Lead Generation Agency',
     template: '%s | Kelvyra',
   },
   description:
-    'Kelvyra is a digital growth agency offering custom Web Development and B2B Lead Generation & Data Research. We build high-converting websites and deliver verified decision-maker lists, CRM-ready data, and custom ICP research.',
+    'Kelvyra is a digital growth agency specializing in custom Next.js Web Development and verified B2B Lead Generation & Data Research. We build high-converting web platforms and deliver CRM-ready decision-maker data for global businesses.',
   keywords: [
+    'Kelvyra',
     'web development agency',
-    'B2B lead generation',
+    'B2B lead generation agency',
     'B2B data research',
     'verified prospect lists',
     'Next.js web development',
     'custom web applications',
-    'data enrichment',
+    'B2B data enrichment',
     'ICP lead research',
-    'conversion websites',
-    'Kelvyra',
+    'conversion-focused websites',
+    'CRM data cleaning',
+    'digital agency India',
   ],
   authors: [{ name: 'Kelvyra', url: siteUrl }],
   creator: 'Kelvyra',
   publisher: 'Kelvyra',
+  alternates: {
+    canonical: '/',
+  },
   formatDetection: {
     email: false,
     address: false,
@@ -53,7 +68,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Kelvyra — Web Development & B2B Lead Generation Agency',
     description:
-      'High-converting websites and verified B2B lead generation & data research that power predictable business growth.',
+      'High-converting websites, custom web applications, and verified B2B lead generation & data research built for predictable revenue growth.',
     url: siteUrl,
     siteName: 'Kelvyra',
     locale: 'en_US',
@@ -63,7 +78,7 @@ export const metadata: Metadata = {
         url: '/logo.png',
         width: 512,
         height: 512,
-        alt: 'Kelvyra Logo',
+        alt: 'Kelvyra — Web Development & B2B Lead Generation Agency',
       },
     ],
   },
@@ -71,7 +86,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Kelvyra — Web Development & B2B Lead Generation Agency',
     description:
-      'Digital growth partner building high-converting websites and supplying verified B2B prospect lists and CRM-ready data.',
+      'Digital agency building high-converting web platforms and delivering verified B2B prospect lists and CRM-ready data.',
     images: ['/logo.png'],
   },
   robots: {
@@ -96,11 +111,25 @@ export default function RootLayout({
     '@context': 'https://schema.org',
     '@graph': [
       {
+        '@type': 'WebSite',
+        '@id': `${siteUrl}/#website`,
+        url: siteUrl,
+        name: SITE_CONFIG.name,
+        description: SITE_CONFIG.description,
+        publisher: {
+          '@id': `${siteUrl}/#organization`,
+        },
+        inLanguage: 'en-US',
+      },
+      {
         '@type': 'Organization',
         '@id': `${siteUrl}/#organization`,
         name: SITE_CONFIG.name,
         url: siteUrl,
-        logo: `${siteUrl}/logo.png`,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${siteUrl}/logo.png`,
+        },
         description: SITE_CONFIG.description,
         email: SITE_CONFIG.contact.email,
         sameAs: [SITE_CONFIG.contact.linkedin],
@@ -111,6 +140,13 @@ export default function RootLayout({
           addressRegion: SITE_CONFIG.headquarters.state,
           addressCountry: SITE_CONFIG.headquarters.country,
         },
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'sales',
+          email: SITE_CONFIG.contact.email,
+          areaServed: 'Worldwide',
+          availableLanguage: ['English', 'Hindi'],
+        },
       },
       {
         '@type': 'ProfessionalService',
@@ -118,8 +154,24 @@ export default function RootLayout({
         name: SITE_CONFIG.name,
         url: siteUrl,
         image: `${siteUrl}/logo.png`,
+        description: SITE_CONFIG.description,
+        serviceType: [
+          'Web Development',
+          'Custom Web Applications',
+          'B2B Lead Generation',
+          'B2B Data Research & Enrichment',
+        ],
+        areaServed: 'Worldwide',
+        knowsAbout: [
+          'Next.js',
+          'React',
+          'TypeScript',
+          'Conversion Optimization',
+          'B2B Prospecting',
+          'Lead Enrichment',
+          'CRM Data Hygiene',
+        ],
         priceRange: '$$$',
-        telephone: '',
         email: SITE_CONFIG.contact.email,
         address: {
           '@type': 'PostalAddress',
