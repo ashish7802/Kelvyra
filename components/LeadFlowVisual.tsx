@@ -92,11 +92,11 @@ export default function LeadFlowVisual() {
   const stages = isWeb ? WEB_STAGES : LEAD_STAGES;
 
   return (
-    <div className="w-full bg-[#0D1322] border border-[#1E293B] rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+    <div className="w-full rounded-2xl border border-white/[0.1] bg-gradient-to-b from-[#0E1628]/95 to-[#090F1D]/98 p-6 sm:p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_28px_64px_-24px_rgba(0,0,0,0.85)] relative overflow-hidden">
       <div
-        className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent ${
-          isWeb ? 'via-[#06B6D4]' : 'via-[#10B981]'
-        } to-transparent opacity-60`}
+        className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent ${
+          isWeb ? 'via-[#22D3EE]' : 'via-[#34D399]'
+        } to-transparent opacity-80`}
       />
 
       {/* Header + Independent Vertical Toggle */}

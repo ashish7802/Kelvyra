@@ -3,22 +3,48 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Mail, MapPin, ShieldCheck, Clock, Globe } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, ShieldCheck, Clock, Globe } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/config/site';
 
 export default function Footer() {
   const pathname = usePathname();
 
-  // Don't render public footer on admin screens
   if (pathname.startsWith('/admin')) {
     return null;
   }
 
   return (
-    <footer className="bg-[#070A11] border-t border-[#1F2937] pt-16 pb-12 text-[#94A3B8]">
-      <div className="site-container">
-        {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-14 border-b border-[#1F2937]">
+    <footer className="bg-[#05080F] border-t border-white/[0.08] text-[#94A3B8]">
+      {/* Top Quick Inquiry Strip */}
+      <div className="border-b border-white/[0.06]">
+        <div className="site-container py-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold text-white">
+              Have a project scope or B2B prospect list in mind?
+            </p>
+            <p className="text-xs text-[#64748B] mt-0.5">
+              Direct response within 24 business hours. Remote worldwide delivery.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href="/start-a-project" className="btn-primary text-xs py-2.5 px-5 rounded-full">
+              <span>Start a Project</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <a
+              href={`mailto:${SITE_CONFIG.contact.email}`}
+              className="btn-secondary text-xs py-2.5 px-4 rounded-full"
+            >
+              <Mail className="w-3.5 h-3.5" />
+              <span>{SITE_CONFIG.contact.email}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Footer Grid */}
+      <div className="site-container pt-14 pb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-12 border-b border-white/[0.07]">
           {/* Brand Column (Span 2) */}
           <div className="lg:col-span-2 flex flex-col gap-4">
             <Link
@@ -27,7 +53,7 @@ export default function Footer() {
               aria-label="Kelvyra Home"
             >
               <span className="flex flex-col leading-none select-none">
-                <span className="font-[family-name:var(--font-display)] font-extrabold text-[1.4rem] tracking-[-0.04em] bg-gradient-to-b from-white via-[#F1F5F9] to-[#CBD5E1] bg-clip-text text-transparent transition-opacity group-hover:opacity-95">
+                <span className="font-[family-name:var(--font-display)] font-extrabold text-[1.45rem] tracking-[-0.04em] bg-gradient-to-b from-white via-[#F1F5F9] to-[#CBD5E1] bg-clip-text text-transparent transition-opacity group-hover:opacity-95">
                   Kelvyra
                   <span className="inline-block ml-[1px] bg-gradient-to-tr from-[#06B6D4] to-[#22D3EE] bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(6,182,212,0.55)]">
                     .
@@ -38,23 +64,26 @@ export default function Footer() {
                 </span>
               </span>
             </Link>
+
             <p className="text-sm text-[#94A3B8] max-w-sm leading-relaxed mt-1">
               {SITE_CONFIG.tagline}
             </p>
-            <div className="flex flex-col gap-2 mt-2 text-xs text-[#64748B]">
+
+            <div className="flex flex-col gap-2 mt-1 text-xs text-[#64748B]">
               <div className="flex items-center gap-2">
-                <MapPin className="w-3.5 h-3.5 text-[#06B6D4] shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-[#22D3EE] shrink-0" />
                 <span>{SITE_CONFIG.headquarters.formatted}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Clock className="w-3.5 h-3.5 text-[#06B6D4] shrink-0" />
-                <span>Working remotely across India & worldwide</span>
+                <Clock className="w-3.5 h-3.5 text-[#22D3EE] shrink-0" />
+                <span>Working remotely across India &amp; worldwide</span>
               </div>
             </div>
-            <div className="flex items-center gap-3 mt-3">
+
+            <div className="flex items-center gap-2.5 mt-2">
               <a
                 href={`mailto:${SITE_CONFIG.contact.email}`}
-                className="w-9 h-9 rounded-md bg-[#111827] border border-[#1F2937] flex items-center justify-center text-[#94A3B8] hover:text-white hover:border-[#06B6D4] transition-colors"
+                className="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.09] flex items-center justify-center text-[#94A3B8] hover:text-white hover:border-[#06B6D4]/50 transition-colors"
                 aria-label="Email Kelvyra"
               >
                 <Mail className="w-4 h-4" />
@@ -63,7 +92,7 @@ export default function Footer() {
                 href={SITE_CONFIG.contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-md bg-[#111827] border border-[#1F2937] flex items-center justify-center text-[#94A3B8] hover:text-white hover:border-[#06B6D4] transition-colors"
+                className="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.09] flex items-center justify-center text-[#94A3B8] hover:text-white hover:border-[#06B6D4]/50 transition-colors"
                 aria-label="Kelvyra on LinkedIn"
               >
                 <Globe className="w-4 h-4" />
@@ -71,38 +100,40 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Capabilities & Services */}
+          {/* Column 2: Capabilities */}
           <div>
-            <h4 className="text-sm font-semibold text-white tracking-wider uppercase mb-4">Services</h4>
+            <h4 className="text-[11px] font-mono font-semibold text-white tracking-[0.14em] uppercase mb-4">
+              Capabilities
+            </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/web-development#conversion-focused-websites" className="hover:text-white transition-colors">
+                <Link href="/services/conversion-focused-websites" className="hover:text-white transition-colors">
                   Conversion Websites
                 </Link>
               </li>
               <li>
-                <Link href="/web-development#custom-web-applications" className="hover:text-white transition-colors">
+                <Link href="/services/custom-web-applications" className="hover:text-white transition-colors">
                   Custom Web Apps
                 </Link>
               </li>
               <li>
-                <Link href="/web-development#ecommerce-development" className="hover:text-white transition-colors">
+                <Link href="/services/ecommerce-development" className="hover:text-white transition-colors">
                   eCommerce Platforms
                 </Link>
               </li>
               <li>
-                <Link href="/lead-generation#verified-b2b-prospect-lists" className="hover:text-white transition-colors">
-                  Verified B2B Prospect Lists
+                <Link href="/services/verified-b2b-prospect-lists" className="hover:text-white transition-colors">
+                  Verified Prospect Lists
                 </Link>
               </li>
               <li>
-                <Link href="/lead-generation#b2b-data-entry-cleaning" className="hover:text-white transition-colors">
+                <Link href="/services/b2b-data-entry-cleaning" className="hover:text-white transition-colors">
                   Data Cleaning &amp; CRM Prep
                 </Link>
               </li>
               <li>
-                <Link href="/lead-generation#custom-icp-lead-research" className="hover:text-white transition-colors">
-                  Custom ICP Lead Research
+                <Link href="/services/custom-icp-lead-research" className="hover:text-white transition-colors">
+                  Custom ICP Research
                 </Link>
               </li>
             </ul>
@@ -110,7 +141,9 @@ export default function Footer() {
 
           {/* Column 3: Agency */}
           <div>
-            <h4 className="text-sm font-semibold text-white tracking-wider uppercase mb-4">Agency</h4>
+            <h4 className="text-[11px] font-mono font-semibold text-white tracking-[0.14em] uppercase mb-4">
+              Agency
+            </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link href="/about" className="hover:text-white transition-colors">
@@ -140,9 +173,11 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 4: Legal & Standards */}
+          {/* Column 4: Commitment */}
           <div>
-            <h4 className="text-sm font-semibold text-white tracking-wider uppercase mb-4">Commitment</h4>
+            <h4 className="text-[11px] font-mono font-semibold text-white tracking-[0.14em] uppercase mb-4">
+              Standards
+            </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link href="/privacy" className="hover:text-white transition-colors">
@@ -154,9 +189,9 @@ export default function Footer() {
                   Terms of Service
                 </Link>
               </li>
-              <li className="pt-2 text-xs text-[#64748B] flex items-start gap-1.5 leading-relaxed">
+              <li className="pt-2 text-xs text-[#64748B] flex items-start gap-2 leading-relaxed">
                 <ShieldCheck className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                <span>Zero spam, zero fake reviews, enterprise privacy standards.</span>
+                <span>Zero fake proof, verified data standards, strict confidentiality.</span>
               </li>
             </ul>
           </div>
@@ -165,16 +200,16 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#64748B]">
           <p>
-            &copy; {SITE_CONFIG.founded} Kelvyra. All rights reserved. Web Development &amp; B2B Lead Generation agency headquartered in Lucknow, Uttar Pradesh, India.
+            &copy; {SITE_CONFIG.founded} Kelvyra. All rights reserved. Web Development &amp; B2B Lead Generation agency headquartered in Lucknow, India.
           </p>
           <div className="flex items-center gap-6">
-            <Link href="/privacy" className="hover:text-[#94A3B8] transition-colors">
+            <Link href="/privacy" className="hover:text-[#CBD5E1] transition-colors">
               Privacy
             </Link>
-            <Link href="/terms" className="hover:text-[#94A3B8] transition-colors">
+            <Link href="/terms" className="hover:text-[#CBD5E1] transition-colors">
               Terms
             </Link>
-            <a href={`mailto:${SITE_CONFIG.contact.email}`} className="hover:text-[#94A3B8] transition-colors">
+            <a href={`mailto:${SITE_CONFIG.contact.email}`} className="hover:text-[#CBD5E1] transition-colors">
               {SITE_CONFIG.contact.email}
             </a>
           </div>

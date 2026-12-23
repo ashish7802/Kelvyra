@@ -21,12 +21,19 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="pt-32 pb-24 min-h-screen bg-[#0B0F19]">
-      <div className="site-container max-w-3xl">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-2">Privacy Policy</h1>
-        <p className="text-xs font-mono text-[#64748B] mb-10">
-          Effective Date: December 2026 &bull; Kelvyra, Lucknow, Uttar Pradesh, India
-        </p>
+    <div className="min-h-screen bg-[#070B14]">
+      <section className="agency-hero pt-32 pb-14 md:pt-40 md:pb-16">
+        <div className="site-container relative z-10 max-w-3xl">
+          <span className="agency-eyebrow mb-4">Legal</span>
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-white mt-3 mb-2 tracking-tight">
+            Privacy Policy
+          </h1>
+          <p className="text-xs font-mono text-[#64748B]">
+            Effective Date: December 2026 &bull; Kelvyra, Lucknow, Uttar Pradesh, India
+          </p>
+        </div>
+      </section>
+      <div className="site-container max-w-3xl py-14 pb-24">
 
         <div className="space-y-8 text-sm text-[#94A3B8] leading-relaxed">
           <section className="bg-[#111827] p-6 rounded-xl border border-[#1F2937]">

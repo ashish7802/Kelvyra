@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X, ArrowRight, Mail } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/config/site';
 
 export default function Navbar() {
@@ -11,21 +11,18 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  // Handle scroll detection for background blur adjustment
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 18);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu on route change
   useEffect(() => {
     setIsMobileMenuOpen(false);
   }, [pathname]);
 
-  // Don't render public navbar on dedicated admin screens
   if (pathname.startsWith('/admin')) {
     return null;
   }
@@ -34,15 +31,15 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         isScrolled
-          ? 'bg-[#0B0F19]/90 backdrop-blur-md border-b border-[#1F2937] shadow-lg shadow-black/20 py-3.5'
-          : 'bg-[#0B0F19]/60 backdrop-blur-sm border-b border-transparent py-5'
+          ? 'bg-[#070B14]/88 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_12px_40px_-20px_rgba(0,0,0,0.85)] py-3'
+          : 'bg-[#070B14]/55 backdrop-blur-md border-b border-transparent py-4'
       }`}
     >
-      <div className="site-container flex items-center justify-between">
-        {/* Brand Wordmark */}
+      <div className="site-container flex items-center justify-between gap-4">
+        {/* Pure Typographic Wordmark */}
         <Link
           href="/"
-          className="inline-flex items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] rounded-lg px-1 py-0.5"
+          className="inline-flex items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] rounded-lg px-1 py-0.5 shrink-0"
           aria-label="Kelvyra Home"
         >
           <span className="flex flex-col leading-none select-none">
@@ -58,18 +55,23 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-7" aria-label="Main Navigation">
-          {SITE_CONFIG.nav.map(item => {
-            const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
+        {/* Floating Pill Desktop Navigation */}
+        <nav
+          className="hidden md:flex items-center gap-1 p-1 rounded-full bg-white/[0.03] border border-white/[0.08] backdrop-blur-md"
+          aria-label="Main Navigation"
+        >
+          {SITE_CONFIG.nav.map((item) => {
+            const isActive =
+              pathname === item.href ||
+              (item.href !== '/' && pathname.startsWith(item.href));
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-sm font-medium transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] rounded ${
+                className={`text-[13px] font-medium px-3.5 py-1.5 rounded-full transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] ${
                   isActive
-                    ? 'text-[#06B6D4] font-semibold'
-                    : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                    ? 'bg-white/[0.1] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
+                    : 'text-[#94A3B8] hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
                 {item.label}
@@ -78,50 +80,63 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Primary Action Button */}
-        <div className="hidden md:flex items-center gap-4">
-          <Link
-            href="/start-a-project"
-            className="btn-primary"
-          >
+        {/* Primary Action */}
+        <div className="hidden md:flex items-center gap-3 shrink-0">
+          <Link href="/start-a-project" className="btn-primary text-xs sm:text-sm py-2.5 px-5 rounded-full">
             <span>Start a Project</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        {/* Mobile Hamburger Toggle */}
+        {/* Mobile Hamburger */}
         <button
           type="button"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden p-2 text-[#94A3B8] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] rounded-md"
+          className="md:hidden p-2 text-[#CBD5E1] hover:text-white bg-white/[0.04] border border-white/[0.1] rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4]"
           aria-expanded={isMobileMenuOpen}
           aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
         >
-          {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
       {/* Mobile Drawer */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-[#0B0F19] border-b border-[#1F2937] px-6 py-6 shadow-2xl">
-          <nav className="flex flex-col gap-4" aria-label="Mobile Navigation">
-            {SITE_CONFIG.nav.map(item => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-base font-medium text-[#F8FAFC] hover:text-[#06B6D4] py-2 border-b border-[#1F2937]/50"
-              >
-                {item.label}
-              </Link>
-            ))}
-            <div className="pt-3">
+        <div className="md:hidden bg-[#070B14]/98 backdrop-blur-xl border-b border-white/[0.08] px-6 py-6 shadow-2xl">
+          <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
+            {SITE_CONFIG.nav.map((item) => {
+              const isActive =
+                pathname === item.href ||
+                (item.href !== '/' && pathname.startsWith(item.href));
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`text-base font-medium px-3 py-3 rounded-xl transition-colors ${
+                    isActive
+                      ? 'bg-white/[0.08] text-white'
+                      : 'text-[#CBD5E1] hover:bg-white/[0.04] hover:text-white'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <div className="pt-4 mt-3 border-t border-white/[0.08] flex flex-col gap-2.5">
               <Link
                 href="/start-a-project"
-                className="btn-primary w-full justify-center py-3"
+                className="btn-primary w-full justify-center py-3 rounded-xl"
               >
                 <span>Start a Project</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
+              <a
+                href={`mailto:${SITE_CONFIG.contact.email}`}
+                className="btn-secondary w-full justify-center py-2.5 text-xs rounded-xl"
+              >
+                <Mail className="w-3.5 h-3.5" />
+                <span>{SITE_CONFIG.contact.email}</span>
+              </a>
             </div>
           </nav>
         </div>
