@@ -17,6 +17,14 @@ export const metadata: Metadata = {
     url: '/terms',
     siteName: 'Kelvyra',
     type: 'website',
+    images: [{ url: '/logo.png', width: 512, height: 512, alt: 'Kelvyra' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Terms of Service | Kelvyra',
+    description:
+      'Engagement terms, intellectual property rights, and delivery standards for Kelvyra.',
+    images: ['/logo.png'],
   },
 };
 

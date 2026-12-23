@@ -74,8 +74,35 @@ const PRINCIPLES = [
 ];
 
 export default function AboutPage() {
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
+  const aboutJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'AboutPage',
+        '@id': `${siteUrl}/about#webpage`,
+        url: `${siteUrl}/about`,
+        name: 'About Kelvyra — Web Development & B2B Lead Generation Agency',
+        description: SITE_CONFIG.description,
+        isPartOf: { '@id': `${siteUrl}/#website` },
+        about: { '@id': `${siteUrl}/#organization` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: 'About', item: `${siteUrl}/about` },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#070B14]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
+      />
       {/* 1. Asymmetric Agency Hero */}
       <section className="agency-hero pt-32 pb-20 md:pt-40 md:pb-24">
         <div className="site-container relative z-10">

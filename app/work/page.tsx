@@ -38,10 +38,43 @@ export const metadata: Metadata = {
 };
 
 export default async function WorkPage() {
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
   const projects = await getPortfolioProjects();
+  const workJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${siteUrl}/work#webpage`,
+        url: `${siteUrl}/work`,
+        name: 'Kelvyra Selected Work & Reference Architectures',
+        isPartOf: { '@id': `${siteUrl}/#website` },
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: projects.map((p, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: p.title,
+            url: `${siteUrl}/work#${p.slug}`,
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: 'Work', item: `${siteUrl}/work` },
+        ],
+      },
+    ],
+  };
 
   return (
     <div className="min-h-screen bg-[#070B14]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(workJsonLd) }}
+      />
       {/* Hero */}
       <section className="agency-hero pt-32 pb-20 md:pt-40 md:pb-24">
         <div className="site-container relative z-10">

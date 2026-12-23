@@ -74,15 +74,49 @@ const STANDARDS = [
 ];
 
 export default function ServicesPage() {
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
   const webServices = SITE_CONFIG.services.filter(
     (s) => s.pillar === 'web-development'
   );
   const leadGenServices = SITE_CONFIG.services.filter(
     (s) => s.pillar === 'lead-generation'
   );
+  const servicesJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${siteUrl}/services#webpage`,
+        url: `${siteUrl}/services`,
+        name: 'Kelvyra Services — Web Development & B2B Lead Generation',
+        description: SITE_CONFIG.description,
+        isPartOf: { '@id': `${siteUrl}/#website` },
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: SITE_CONFIG.services.map((s, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: s.title,
+            url: `${siteUrl}/services/${s.slug}`,
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: `${siteUrl}/services` },
+        ],
+      },
+    ],
+  };
 
   return (
     <div className="min-h-screen bg-[#070B14]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
+      />
       {/* Hero */}
       <section className="agency-hero pt-32 pb-20 md:pt-40 md:pb-24">
         <div className="site-container relative z-10">

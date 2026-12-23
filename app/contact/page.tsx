@@ -37,8 +37,34 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
+  const contactJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ContactPage',
+        '@id': `${siteUrl}/contact#webpage`,
+        url: `${siteUrl}/contact`,
+        name: 'Contact Kelvyra',
+        isPartOf: { '@id': `${siteUrl}/#website` },
+        about: { '@id': `${siteUrl}/#organization` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: 'Contact', item: `${siteUrl}/contact` },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#070B14]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
+      />
       {/* Hero */}
       <section className="agency-hero pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="site-container relative z-10">

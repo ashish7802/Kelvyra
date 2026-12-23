@@ -16,6 +16,13 @@ export const metadata: Metadata = {
     url: '/privacy',
     siteName: 'Kelvyra',
     type: 'website',
+    images: [{ url: '/logo.png', width: 512, height: 512, alt: 'Kelvyra' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Privacy Policy | Kelvyra',
+    description: 'Data collection, security standards, and privacy commitments of Kelvyra.',
+    images: ['/logo.png'],
   },
 };
 

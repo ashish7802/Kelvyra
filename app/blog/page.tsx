@@ -80,8 +80,42 @@ export default async function BlogPage() {
     console.warn('Supabase blog fetch failed, using fallback:', error);
   }
 
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
+  const blogJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${siteUrl}/blog#webpage`,
+        url: `${siteUrl}/blog`,
+        name: 'Kelvyra Insights — Web Engineering & B2B Lead Generation',
+        isPartOf: { '@id': `${siteUrl}/#website` },
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: posts.map((post, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: post.title,
+            url: `${siteUrl}/blog/${post.slug}`,
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: 'Insights', item: `${siteUrl}/blog` },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#070B14]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
+      />
       <section className="agency-hero pt-32 pb-20 md:pt-40 md:pb-24">
         <div className="site-container relative z-10">
           <div className="max-w-2xl">

@@ -102,9 +102,9 @@ export default function Footer() {
 
           {/* Column 2: Capabilities */}
           <div>
-            <h4 className="text-[11px] font-mono font-semibold text-white tracking-[0.14em] uppercase mb-4">
+            <p className="text-[11px] font-mono font-semibold text-white tracking-[0.14em] uppercase mb-4">
               Capabilities
-            </h4>
+            </p>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link href="/services/conversion-focused-websites" className="hover:text-white transition-colors">
@@ -141,9 +141,9 @@ export default function Footer() {
 
           {/* Column 3: Agency */}
           <div>
-            <h4 className="text-[11px] font-mono font-semibold text-white tracking-[0.14em] uppercase mb-4">
+            <p className="text-[11px] font-mono font-semibold text-white tracking-[0.14em] uppercase mb-4">
               Agency
-            </h4>
+            </p>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link href="/about" className="hover:text-white transition-colors">
@@ -175,9 +175,9 @@ export default function Footer() {
 
           {/* Column 4: Commitment */}
           <div>
-            <h4 className="text-[11px] font-mono font-semibold text-white tracking-[0.14em] uppercase mb-4">
+            <p className="text-[11px] font-mono font-semibold text-white tracking-[0.14em] uppercase mb-4">
               Standards
-            </h4>
+            </p>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link href="/privacy" className="hover:text-white transition-colors">
