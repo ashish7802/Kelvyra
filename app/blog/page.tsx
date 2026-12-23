@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import BlogCard from '@/components/BlogCard';
+import { FALLBACK_BLOG_POSTS } from '@/lib/content/blog-posts';
 
 export const metadata: Metadata = {
   title: 'Insights — Web Engineering & B2B Lead Generation',
@@ -39,31 +40,8 @@ export const metadata: Metadata = {
   },
 };
 
-const fallbackPosts = [
-  {
-    id: 'b1',
-    slug: 'nextjs-conversion-architecture-b2b',
-    title: 'Architecting High-Converting B2B Websites with Next.js',
-    excerpt:
-      'How structured page hierarchy, sub-second rendering, and deterministic intake forms turn corporate websites into reliable inbound acquisition channels.',
-    category: 'Web Engineering',
-    reading_time_mins: 6,
-    published_at: new Date().toISOString(),
-  },
-  {
-    id: 'b2',
-    slug: 'verified-b2b-data-hygiene-outbound',
-    title: 'Why Verified B2B Data Matters More Than Outbound Volume',
-    excerpt:
-      'A practical breakdown of ICP filtering, multi-step email verification, and CRM-ready deduplication to protect sender reputation and improve reply rates.',
-    category: 'Lead Generation',
-    reading_time_mins: 7,
-    published_at: new Date().toISOString(),
-  },
-];
-
 export default async function BlogPage() {
-  let posts = fallbackPosts;
+  let posts = FALLBACK_BLOG_POSTS;
 
   try {
     const supabase = await createClient();

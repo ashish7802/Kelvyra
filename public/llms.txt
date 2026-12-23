@@ -32,6 +32,10 @@
 ## Insights
 - [Architecting High-Converting B2B Websites with Next.js](https://kelvyra.in/blog/nextjs-conversion-architecture-b2b)
 - [Why Verified B2B Data Matters More Than Outbound Volume](https://kelvyra.in/blog/verified-b2b-data-hygiene-outbound)
+- [How to Hire a Next.js Web Development Agency in India (2026 Checklist)](https://kelvyra.in/blog/hire-nextjs-web-development-agency-india)
+- [Verified B2B Prospect Lists vs Bulk Scraping Tools: A Practical Comparison](https://kelvyra.in/blog/verified-b2b-prospect-lists-vs-bulk-scraping)
+- [SMTP, MX & Syntax Email Verification Explained for B2B Outbound](https://kelvyra.in/blog/smtp-mx-syntax-email-verification-explained)
+- [B2B Website Redesign Checklist: Speed, Technical SEO & Conversion UX](https://kelvyra.in/blog/b2b-website-redesign-checklist-core-web-vitals)
 
 ## Entity Facts
 - Legal/Brand Name: Kelvyra

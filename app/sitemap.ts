@@ -2,6 +2,7 @@ export const dynamic = 'force-dynamic';
 
 import { MetadataRoute } from 'next';
 import { SITE_CONFIG } from '@/lib/config/site';
+import { FALLBACK_BLOG_POSTS } from '@/lib/content/blog-posts';
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
 
@@ -31,12 +32,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   // Canonical blog post routes
-  const blogRoutes: MetadataRoute.Sitemap = [
-    'nextjs-conversion-architecture-b2b',
-    'verified-b2b-data-hygiene-outbound',
-  ].map((slug) => ({
-    url: `${siteUrl}/blog/${slug}`,
-    lastModified: currentDate,
+  const blogRoutes: MetadataRoute.Sitemap = FALLBACK_BLOG_POSTS.map((post) => ({
+    url: `${siteUrl}/blog/${post.slug}`,
+    lastModified: new Date(post.updated_at || post.published_at),
     changeFrequency: 'monthly',
     priority: 0.7,
   }));
