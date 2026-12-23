@@ -47,12 +47,85 @@ const CORE_STACK = [
 ];
 
 export default function WebDevelopmentPage() {
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
   const webServices = SITE_CONFIG.services.filter(
     (s) => s.pillar === 'web-development'
   );
 
+  const webFaqs = [
+    {
+      question: 'Which technologies does Kelvyra use for web development?',
+      answer:
+        'Kelvyra builds custom websites and web applications with Next.js (App Router), React, TypeScript, Tailwind CSS, Supabase (PostgreSQL), Node.js, and Resend—deployed on Vercel with strict security headers and technical SEO built in.',
+    },
+    {
+      question: 'Does Kelvyra include technical SEO, AEO, and GEO in website builds?',
+      answer:
+        'Yes. Every website is architected with semantic HTML, canonical URLs, Open Graph metadata, XML sitemaps, robots.txt, llms.txt readiness, and structured JSON-LD schema for Google Search and AI answer engines.',
+    },
+    {
+      question: 'Does Kelvyra work with clients outside Lucknow and India?',
+      answer:
+        'Yes. Kelvyra is headquartered in Lucknow, Uttar Pradesh, India, and operates remotely with businesses across India and worldwide.',
+    },
+  ];
+
+  const webJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        '@id': `${siteUrl}/web-development#service`,
+        name: 'Custom Web Development & Web Applications',
+        serviceType: 'Web Development',
+        description:
+          'Custom Next.js websites, conversion-focused B2B sites, client portals, eCommerce stores, and speed optimization engineered by Kelvyra.',
+        url: `${siteUrl}/web-development`,
+        provider: {
+          '@type': 'Organization',
+          '@id': `${siteUrl}/#organization`,
+          name: SITE_CONFIG.name,
+          url: siteUrl,
+        },
+        areaServed: ['India', 'Worldwide'],
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Web Development Services',
+          itemListElement: webServices.map((s) => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: s.title,
+              url: `${siteUrl}/services/${s.slug}`,
+              description: s.shortDescription,
+            },
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: 'Web Development', item: `${siteUrl}/web-development` },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: webFaqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#070B14]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webJsonLd) }}
+      />
       {/* Split Hero */}
       <section className="agency-hero pt-32 pb-20 md:pt-40 md:pb-24">
         <div className="site-container relative z-10">
@@ -207,6 +280,25 @@ export default function WebDevelopmentPage() {
                 No cookie-cutter templates or rigid tiers—every build is scoped to your requirements.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Service FAQs (Visible + JSON-LD parity) */}
+      <section className="pb-20">
+        <div className="site-container">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6 tracking-tight">
+            Web Development FAQs
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {webFaqs.map((faq) => (
+              <div key={faq.question} className="card-studio">
+                <h3 className="text-sm font-bold text-white mb-2 leading-snug">
+                  {faq.question}
+                </h3>
+                <p className="text-xs text-[#94A3B8] leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

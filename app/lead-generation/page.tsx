@@ -50,12 +50,85 @@ const SCHEMA_FIELDS = [
 ];
 
 export default function LeadGenerationPage() {
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
   const leadGenServices = SITE_CONFIG.services.filter(
     (s) => s.pillar === 'lead-generation'
   );
 
+  const leadFaqs = [
+    {
+      question: 'What information is included in Kelvyra B2B prospect lists?',
+      answer:
+        'Standard CRM-ready deliveries include First & Last Name, Verified Job Title, Syntax/MX/SMTP-verified Work Email, LinkedIn Profile URL, Company Name & Domain, Industry Category, Company Headcount, and HQ Location.',
+    },
+    {
+      question: 'How does Kelvyra verify B2B leads and avoid bounces?',
+      answer:
+        'Every prospect list goes through four structured QA steps: ICP Definition, Manual Research & Extraction, Multi-Step Email & Role Verification (syntax, MX, SMTP), and Deduplicated CRM-Ready Formatting.',
+    },
+    {
+      question: 'Which CRM formats do you support for delivery?',
+      answer:
+        'Data is delivered in clean, standardized CSV, XLSX, or Google Sheets formatted for direct import into HubSpot, Salesforce, Pipedrive, or Airtable.',
+    },
+  ];
+
+  const leadJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        '@id': `${siteUrl}/lead-generation#service`,
+        name: 'B2B Lead Generation & Data Research',
+        serviceType: 'B2B Lead Generation',
+        description:
+          'Verified B2B prospect lists, decision-maker contact research, data enrichment, and CRM-ready data cleaning & formatting delivered by Kelvyra.',
+        url: `${siteUrl}/lead-generation`,
+        provider: {
+          '@type': 'Organization',
+          '@id': `${siteUrl}/#organization`,
+          name: SITE_CONFIG.name,
+          url: siteUrl,
+        },
+        areaServed: ['India', 'Worldwide'],
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'B2B Lead Generation Services',
+          itemListElement: leadGenServices.map((s) => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: s.title,
+              url: `${siteUrl}/services/${s.slug}`,
+              description: s.shortDescription,
+            },
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: 'Lead Generation', item: `${siteUrl}/lead-generation` },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: leadFaqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#070B14]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(leadJsonLd) }}
+      />
       {/* Split Hero */}
       <section className="agency-hero pt-32 pb-20 md:pt-40 md:pb-24">
         <div className="site-container relative z-10">
@@ -216,6 +289,25 @@ export default function LeadGenerationPage() {
                 Standardized columns and deduplication ready for HubSpot, Salesforce, Pipedrive, or Airtable.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Service FAQs (Visible + JSON-LD parity) */}
+      <section className="pb-20">
+        <div className="site-container">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6 tracking-tight">
+            B2B Lead Generation FAQs
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {leadFaqs.map((faq) => (
+              <div key={faq.question} className="card-studio">
+                <h3 className="text-sm font-bold text-white mb-2 leading-snug">
+                  {faq.question}
+                </h3>
+                <p className="text-xs text-[#94A3B8] leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

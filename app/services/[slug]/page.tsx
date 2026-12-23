@@ -111,9 +111,96 @@ export default async function ServiceDetailsPage({ params }: ServicePageProps) {
 
   const isLeadGen = service.pillar === 'lead-generation';
   const contactServiceParam = isLeadGen ? 'B2B Lead Generation' : 'Web Development';
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
+  const canonicalUrl = `${siteUrl}/services/${service.slug}`;
+  const pillarPath = isLeadGen ? '/lead-generation' : '/web-development';
+  const pillarName = isLeadGen ? 'B2B Lead Generation' : 'Web Development';
+  const relatedServices = SITE_CONFIG.services
+    .filter((s) => s.pillar === service.pillar && s.slug !== service.slug)
+    .slice(0, 3);
+
+  const serviceFaqs = [
+    {
+      question: `What does Kelvyra include in ${service.title}?`,
+      answer: `${service.description} Key deliverables include: ${service.benefits.join(', ')}.`,
+    },
+    {
+      question: `Who is ${service.title} best suited for?`,
+      answer: service.targetAudience
+        ? `${service.targetAudience} All work is custom-scoped remotely for clients in India and worldwide.`
+        : 'Growing B2B teams, founders, and service businesses seeking reliable, custom-scoped execution.',
+    },
+    {
+      question: `How do I get started with Kelvyra for ${service.title}?`,
+      answer: `Share your project scope or requirements through kelvyra.in/contact or email ${SITE_CONFIG.contact.email}. Every inquiry is acknowledged within 24 business hours.`,
+    },
+  ];
+
+  const serviceJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        '@id': `${canonicalUrl}#service`,
+        name: service.title,
+        serviceType: service.title,
+        description: service.description,
+        url: canonicalUrl,
+        category: pillarName,
+        provider: {
+          '@type': 'Organization',
+          '@id': `${siteUrl}/#organization`,
+          name: SITE_CONFIG.name,
+          url: siteUrl,
+          email: SITE_CONFIG.contact.email,
+        },
+        areaServed: ['India', 'Worldwide'],
+        audience: service.targetAudience
+          ? {
+              '@type': 'BusinessAudience',
+              audienceType: service.targetAudience,
+            }
+          : undefined,
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: `${service.title} Deliverables`,
+          itemListElement: service.benefits.map((b) => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: b,
+            },
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: pillarName, item: `${siteUrl}${pillarPath}` },
+          { '@type': 'ListItem', position: 3, name: service.title, item: canonicalUrl },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: serviceFaqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  };
 
   return (
     <div className="min-h-screen bg-[#070B14]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
       {/* Hero */}
       <section className="agency-hero pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="site-container relative z-10 max-w-5xl">
@@ -223,6 +310,48 @@ export default async function ServiceDetailsPage({ params }: ServicePageProps) {
               )}
             </div>
           </div>
+
+          {/* Service FAQ (AEO / GEO answer-ready) */}
+          <div className="mb-14">
+            <h2 className="text-xl sm:text-2xl font-bold text-white mb-5 tracking-tight">
+              Frequently Asked Questions
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {serviceFaqs.map((faq) => (
+                <div key={faq.question} className="card-studio">
+                  <h3 className="text-sm font-bold text-white mb-2 leading-snug">
+                    {faq.question}
+                  </h3>
+                  <p className="text-xs text-[#94A3B8] leading-relaxed">{faq.answer}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Related Services (Topical Cluster Internal Linking) */}
+          {relatedServices.length > 0 && (
+            <div className="mb-14">
+              <h2 className="text-sm font-mono uppercase tracking-widest text-[#94A3B8] mb-4">
+                Related {pillarName} Services
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {relatedServices.map((rel) => (
+                  <Link
+                    key={rel.slug}
+                    href={`/services/${rel.slug}`}
+                    className="card-studio group hover:border-[#06B6D4]/40 transition-colors"
+                  >
+                    <h3 className="text-sm font-bold text-white group-hover:text-[#38BDF8] transition-colors mb-1.5">
+                      {rel.title}
+                    </h3>
+                    <p className="text-xs text-[#94A3B8] leading-relaxed">
+                      {rel.shortDescription}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* CTA */}
           <div className="agency-cta-panel p-8 sm:p-14 text-center">
