@@ -59,6 +59,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
+  icons: {
+    icon: [
+      { url: '/icon', sizes: '192x192', type: 'image/png' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+    ],
+    shortcut: [{ url: '/icon', sizes: '192x192', type: 'image/png' }],
+    apple: [{ url: '/apple-icon', sizes: '180x180', type: 'image/png' }],
+  },
   formatDetection: {
     email: false,
     address: false,
@@ -138,7 +146,7 @@ export default function RootLayout({
           '@type': 'PostalAddress',
           addressLocality: SITE_CONFIG.headquarters.city,
           addressRegion: SITE_CONFIG.headquarters.state,
-          addressCountry: SITE_CONFIG.headquarters.country,
+          addressCountry: 'IN',
         },
         contactPoint: {
           '@type': 'ContactPoint',
@@ -177,7 +185,7 @@ export default function RootLayout({
           '@type': 'PostalAddress',
           addressLocality: SITE_CONFIG.headquarters.city,
           addressRegion: SITE_CONFIG.headquarters.state,
-          addressCountry: SITE_CONFIG.headquarters.country,
+          addressCountry: 'IN',
         },
         geo: {
           '@type': 'GeoCoordinates',
