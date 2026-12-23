@@ -119,6 +119,7 @@ export default function RootLayout({
           '@id': `${siteUrl}/#organization`,
         },
         inLanguage: 'en-US',
+        dateModified: '2026-12-23',
       },
       {
         '@type': 'Organization',

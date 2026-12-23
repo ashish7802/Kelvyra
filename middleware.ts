@@ -26,9 +26,16 @@ export async function middleware(request: NextRequest) {
       !supabaseUrl.includes('placeholder')
   );
 
-  // If Supabase is not configured, permit preview access with demo indicator in admin
+  // Fail closed in production when Supabase is not configured.
+  // Demo admin access is only permitted in local development when explicitly opted in.
   if (!isConfigured) {
-    return response;
+    if (process.env.NODE_ENV === 'development' && process.env.ALLOW_DEMO_ADMIN === 'true') {
+      return response;
+    }
+    const url = request.nextUrl.clone();
+    url.pathname = '/admin/login';
+    url.searchParams.set('error', 'auth_unconfigured');
+    return NextResponse.redirect(url);
   }
 
   const supabase = createServerClient(supabaseUrl!, supabaseKey!, {

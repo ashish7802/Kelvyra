@@ -8,9 +8,15 @@ import { createClient as createSupabaseJsClient, type SupabaseClient } from '@su
  */
 export function createAdminClient(): SupabaseClient<any> | null {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-  if (!supabaseUrl || !serviceRoleKey) {
+  if (
+    !supabaseUrl ||
+    !serviceRoleKey ||
+    supabaseUrl.trim() === '' ||
+    serviceRoleKey.trim() === '' ||
+    supabaseUrl.includes('placeholder')
+  ) {
     return null;
   }
 

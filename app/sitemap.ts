@@ -30,5 +30,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  return [...coreRoutes, ...serviceRoutes];
+  // Canonical blog post routes
+  const blogRoutes: MetadataRoute.Sitemap = [
+    'nextjs-conversion-architecture-b2b',
+    'verified-b2b-data-hygiene-outbound',
+  ].map((slug) => ({
+    url: `${siteUrl}/blog/${slug}`,
+    lastModified: currentDate,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }));
+
+  return [...coreRoutes, ...serviceRoutes, ...blogRoutes];
 }

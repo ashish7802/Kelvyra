@@ -11,8 +11,25 @@ export default function FaqAccordion() {
     setOpenIndex(openIndex === idx ? null : idx);
   };
 
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: SITE_CONFIG.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  };
+
   return (
     <div className="space-y-3.5 max-w-3xl mx-auto">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       {SITE_CONFIG.faqs.map((faq, idx) => {
         const isOpen = openIndex === idx;
         return (
