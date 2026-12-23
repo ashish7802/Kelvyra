@@ -163,12 +163,22 @@ export default function RootLayout({
         url: siteUrl,
         image: `${siteUrl}/logo.png`,
         description: SITE_CONFIG.description,
-        serviceType: [
-          'Web Development',
-          'Custom Web Applications',
-          'B2B Lead Generation',
-          'B2B Data Research & Enrichment',
-        ],
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Kelvyra Core Services',
+          itemListElement: [
+            'Web Development',
+            'Custom Web Applications',
+            'B2B Lead Generation',
+            'B2B Data Research & Enrichment',
+          ].map((serviceName) => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: serviceName,
+            },
+          })),
+        },
         areaServed: 'Worldwide',
         knowsAbout: [
           'Next.js',
