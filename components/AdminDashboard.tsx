@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useTransition } from 'react';
+import React, { useState, useEffect, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -27,6 +27,9 @@ import {
   CheckCircle2,
   Mail,
   Globe,
+  Phone,
+  Calendar,
+  RotateCcw,
 } from 'lucide-react';
 import { createClientBrowser } from '@/lib/supabase/client';
 import { updateLeadStatusAction, addLeadNoteAction } from '@/actions/admin-leads';
@@ -123,6 +126,24 @@ const PRIORITY_BADGE: Record<string, string> = {
   low: 'bg-slate-500/15 text-slate-400 border-slate-500/30',
 };
 
+const formatDateTime = (iso?: string) => {
+  if (!iso) return '';
+  try {
+    return new Date(iso).toLocaleString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  } catch {
+    return '';
+  }
+};
+
+const LABEL_CLS =
+  'block text-[10px] font-mono font-semibold uppercase tracking-wider text-[#94A3B8] mb-1.5';
+
 export default function AdminDashboard({
   initialLeads,
   initialProjects,
@@ -165,6 +186,51 @@ export default function AdminDashboard({
   const [portfolio, setPortfolio] = useState<VerifiedProject[]>(initialProjects);
   const [portfolioModalOpen, setPortfolioModalOpen] = useState(false);
   const [portfolioForm, setPortfolioForm] = useState<Partial<VerifiedProject>>({});
+  const [deliverablesInput, setDeliverablesInput] = useState('');
+  const [techInput, setTechInput] = useState('');
+
+  const anyOverlayOpen = Boolean(
+    mobileNavOpen || selectedLead || clientModalOpen || crmProjectModalOpen || portfolioModalOpen
+  );
+
+  // Close modals/drawer with Escape key + lock background scroll
+  useEffect(() => {
+    if (!anyOverlayOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileNavOpen(false);
+        setSelectedLead(null);
+        setClientModalOpen(false);
+        setCrmProjectModalOpen(false);
+        setPortfolioModalOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [anyOverlayOpen]);
+
+  const hasActiveFilters =
+    searchTerm.trim() !== '' || statusFilter !== 'all' || priorityFilter !== 'all';
+
+  const openPortfolioModal = (item?: VerifiedProject) => {
+    const base: Partial<VerifiedProject> = item || {
+      published: true,
+      featured: false,
+      projectType: 'Reference Architecture',
+    };
+    setPortfolioForm(base);
+    setDeliverablesInput((base.deliverables || []).join('\n'));
+    setTechInput((base.technologies || []).join(', '));
+    setPortfolioModalOpen(true);
+  };
 
   const notify = (type: 'ok' | 'err', text: string) => {
     setToast({ type, text });
@@ -385,8 +451,14 @@ export default function AdminDashboard({
         summary: portfolioForm.summary || '',
         challenge: portfolioForm.challenge || '',
         solution: portfolioForm.solution || '',
-        deliverables: portfolioForm.deliverables || [],
-        technologies: portfolioForm.technologies || [],
+        deliverables: deliverablesInput
+          .split('\n')
+          .map((s) => s.trim())
+          .filter(Boolean),
+        technologies: techInput
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean),
         featured: Boolean(portfolioForm.featured),
         published: portfolioForm.published ?? true,
         live_url: portfolioForm.liveUrl || undefined,
@@ -450,7 +522,7 @@ export default function AdminDashboard({
 
   const renderSidebar = () => (
     <div className="flex flex-col h-full">
-      <div className="px-5 py-6 border-b border-white/[0.07]">
+      <div className="px-5 py-5 border-b border-white/[0.07] flex items-center justify-between gap-2">
         <Link href="/" className="inline-flex flex-col leading-none">
           <span className="font-[family-name:var(--font-display)] font-extrabold text-xl tracking-[-0.04em] bg-gradient-to-b from-white to-[#CBD5E1] bg-clip-text text-transparent">
             Kelvyra<span className="text-[#22D3EE]">.</span>
@@ -459,6 +531,14 @@ export default function AdminDashboard({
             Admin Console
           </span>
         </Link>
+        <button
+          type="button"
+          onClick={() => setMobileNavOpen(false)}
+          aria-label="Close navigation"
+          className="lg:hidden p-1.5 rounded-lg text-[#94A3B8] hover:text-white hover:bg-white/[0.06] cursor-pointer"
+        >
+          <X className="w-5 h-5" />
+        </button>
       </div>
 
       <nav className="flex-1 px-3 py-5 space-y-1">
@@ -600,10 +680,7 @@ export default function AdminDashboard({
             {activeTab === 'portfolio' && (
               <button
                 type="button"
-                onClick={() => {
-                  setPortfolioForm({ published: true, featured: false });
-                  setPortfolioModalOpen(true);
-                }}
+                onClick={() => openPortfolioModal()}
                 className="btn-primary text-xs py-2 px-3.5"
               >
                 <Plus className="w-3.5 h-3.5" />
@@ -618,13 +695,22 @@ export default function AdminDashboard({
           {/* Toast */}
           {toast && (
             <div
-              className={`fixed bottom-5 right-5 z-[60] px-4 py-3 rounded-xl text-xs font-medium border shadow-2xl ${
+              role="status"
+              className={`fixed bottom-5 right-5 z-[80] px-4 py-3 rounded-xl text-xs font-medium border shadow-2xl flex items-center gap-3 max-w-sm ${
                 toast.type === 'ok'
                   ? 'bg-emerald-950/95 border-emerald-500/40 text-emerald-200'
                   : 'bg-rose-950/95 border-rose-500/40 text-rose-200'
               }`}
             >
-              {toast.text}
+              <span>{toast.text}</span>
+              <button
+                type="button"
+                onClick={() => setToast(null)}
+                aria-label="Dismiss notification"
+                className="opacity-70 hover:opacity-100 cursor-pointer shrink-0"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
             </div>
           )}
 
@@ -795,6 +881,20 @@ export default function AdminDashboard({
                   <option value="medium">Medium</option>
                   <option value="low">Low</option>
                 </select>
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchTerm('');
+                      setStatusFilter('all');
+                      setPriorityFilter('all');
+                    }}
+                    className="btn-secondary py-2 px-3 text-xs shrink-0"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>Reset</span>
+                  </button>
+                )}
               </div>
 
               <div className="card-studio p-0 overflow-hidden">
@@ -1071,10 +1171,7 @@ export default function AdminDashboard({
                   <div className="flex items-center justify-end gap-2 pt-3 border-t border-white/[0.06]">
                     <button
                       type="button"
-                      onClick={() => {
-                        setPortfolioForm(item);
-                        setPortfolioModalOpen(true);
-                      }}
+                      onClick={() => openPortfolioModal(item)}
                       className="btn-secondary text-xs py-1.5 px-3"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
@@ -1148,39 +1245,90 @@ export default function AdminDashboard({
 
       {/* MODAL: LEAD DETAIL */}
       {selectedLead && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0B1120] border border-white/[0.12] rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 space-y-5">
+        <div
+          className="fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelectedLead(null);
+          }}
+        >
+          <div className="bg-[#0B1120] border border-white/[0.12] rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 space-y-5 shadow-2xl">
             <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] pb-4">
-              <div>
-                <h2 className="text-xl font-bold text-white">{selectedLead.full_name}</h2>
-                <p className="text-xs text-[#94A3B8]">
-                  {selectedLead.email} {selectedLead.company_name ? `• ${selectedLead.company_name}` : ''}
-                </p>
+              <div className="min-w-0">
+                <h2 className="text-xl font-bold text-white truncate">{selectedLead.full_name}</h2>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5 text-xs text-[#94A3B8]">
+                  <a
+                    href={`mailto:${selectedLead.email}`}
+                    className="inline-flex items-center gap-1.5 hover:text-[#22D3EE]"
+                  >
+                    <Mail className="w-3.5 h-3.5" />
+                    <span>{selectedLead.email}</span>
+                  </a>
+                  {selectedLead.phone && (
+                    <a
+                      href={`tel:${selectedLead.phone}`}
+                      className="inline-flex items-center gap-1.5 hover:text-[#22D3EE]"
+                    >
+                      <Phone className="w-3.5 h-3.5" />
+                      <span>{selectedLead.phone}</span>
+                    </a>
+                  )}
+                  {selectedLead.website_url && (
+                    <a
+                      href={selectedLead.website_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 hover:text-[#22D3EE]"
+                    >
+                      <Globe className="w-3.5 h-3.5" />
+                      <span className="truncate max-w-[180px]">{selectedLead.website_url}</span>
+                    </a>
+                  )}
+                </div>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedLead(null)}
-                className="p-1.5 rounded-lg text-[#94A3B8] hover:text-white cursor-pointer"
+                aria-label="Close modal"
+                className="p-1.5 rounded-lg text-[#94A3B8] hover:text-white hover:bg-white/[0.06] cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className={`text-[11px] font-mono uppercase px-2.5 py-1 rounded-full border ${STATUS_BADGE[selectedLead.status] || STATUS_BADGE.new}`}>
                 {selectedLead.status.replace('_', ' ')}
               </span>
               <span className={`text-[11px] font-mono uppercase px-2.5 py-1 rounded-full border ${PRIORITY_BADGE[selectedLead.priority] || PRIORITY_BADGE.medium}`}>
                 {selectedLead.priority} priority &bull; {selectedLead.score}/100
               </span>
+              <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#94A3B8] px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08]">
+                <Calendar className="w-3 h-3" />
+                {formatDateTime(selectedLead.created_at)}
+              </span>
               <button
                 type="button"
                 onClick={() => handleConvertLead(selectedLead)}
-                className="ml-auto inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 cursor-pointer hover:bg-emerald-500/25"
+                className="sm:ml-auto inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 cursor-pointer hover:bg-emerald-500/25"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 <span>Convert to Client</span>
               </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div className="bg-[#070B14] border border-white/[0.06] rounded-xl p-3">
+                <span className="text-[10px] font-mono uppercase text-[#64748B] block mb-0.5">Company</span>
+                <span className="text-white font-medium">{selectedLead.company_name || '—'}</span>
+              </div>
+              <div className="bg-[#070B14] border border-white/[0.06] rounded-xl p-3">
+                <span className="text-[10px] font-mono uppercase text-[#64748B] block mb-0.5">Budget</span>
+                <span className="text-white font-medium">{selectedLead.budget_range || 'Custom'}</span>
+              </div>
+              <div className="bg-[#070B14] border border-white/[0.06] rounded-xl p-3">
+                <span className="text-[10px] font-mono uppercase text-[#64748B] block mb-0.5">Timeline</span>
+                <span className="text-white font-medium">{selectedLead.timeline || 'Flexible'}</span>
+              </div>
             </div>
 
             <div className="bg-[#070B14] border border-white/[0.07] rounded-xl p-4 text-sm text-[#CBD5E1] leading-relaxed">
@@ -1227,7 +1375,10 @@ export default function AdminDashboard({
                       className="bg-[#070B14] border border-white/[0.06] rounded-lg px-3.5 py-2.5 text-xs"
                     >
                       <p className="text-[#E2E8F0]">{note.note}</p>
-                      <p className="text-[10px] text-[#64748B] mt-1">{note.created_by}</p>
+                      <div className="flex items-center justify-between gap-2 text-[10px] text-[#64748B] mt-1.5 font-mono">
+                        <span>{note.created_by}</span>
+                        <span>{formatDateTime(note.created_at)}</span>
+                      </div>
                     </div>
                   ))}
               </div>
@@ -1238,12 +1389,15 @@ export default function AdminDashboard({
               <h3 className="text-xs font-mono uppercase tracking-wider text-[#94A3B8]">
                 Activity Log
               </h3>
-              <div className="space-y-1.5 max-h-36 overflow-y-auto text-xs text-[#94A3B8]">
+              <div className="space-y-2 max-h-40 overflow-y-auto text-xs text-[#94A3B8]">
                 {activities
                   .filter((a) => a.lead_id === selectedLead.id)
                   .map((act) => (
-                    <div key={act.id} className="flex justify-between gap-2">
+                    <div key={act.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 pb-1.5 border-b border-white/[0.04]">
                       <span>{act.description}</span>
+                      <span className="text-[10px] font-mono text-[#64748B] shrink-0">
+                        {formatDateTime(act.created_at)}
+                      </span>
                     </div>
                   ))}
               </div>
@@ -1254,10 +1408,15 @@ export default function AdminDashboard({
 
       {/* MODAL: CLIENT */}
       {clientModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div
+          className="fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setClientModalOpen(false);
+          }}
+        >
           <form
             onSubmit={handleSaveClient}
-            className="bg-[#0B1120] border border-white/[0.12] rounded-2xl w-full max-w-lg p-6 space-y-4"
+            className="bg-[#0B1120] border border-white/[0.12] rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
               <h2 className="text-lg font-bold text-white">
@@ -1266,65 +1425,87 @@ export default function AdminDashboard({
               <button
                 type="button"
                 onClick={() => setClientModalOpen(false)}
-                className="text-[#94A3B8] hover:text-white cursor-pointer"
+                aria-label="Close modal"
+                className="p-1.5 rounded-lg text-[#94A3B8] hover:text-white hover:bg-white/[0.06] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input
-                required
-                placeholder="Full Name"
-                value={clientForm.full_name || ''}
-                onChange={(e) => setClientForm({ ...clientForm, full_name: e.target.value })}
-                className="form-input-custom text-sm py-2"
-              />
-              <input
-                required
-                type="email"
-                placeholder="Email Address"
-                value={clientForm.email || ''}
-                onChange={(e) => setClientForm({ ...clientForm, email: e.target.value })}
-                className="form-input-custom text-sm py-2"
-              />
-              <input
-                placeholder="Company Name"
-                value={clientForm.company_name || ''}
-                onChange={(e) => setClientForm({ ...clientForm, company_name: e.target.value })}
-                className="form-input-custom text-sm py-2"
-              />
-              <input
-                placeholder="Phone"
-                value={clientForm.phone || ''}
-                onChange={(e) => setClientForm({ ...clientForm, phone: e.target.value })}
-                className="form-input-custom text-sm py-2"
-              />
-              <input
-                placeholder="Website URL"
-                value={clientForm.website_url || ''}
-                onChange={(e) => setClientForm({ ...clientForm, website_url: e.target.value })}
-                className="form-input-custom text-sm py-2"
-              />
-              <select
-                value={clientForm.status || 'active'}
-                onChange={(e) =>
-                  setClientForm({ ...clientForm, status: e.target.value as ClientStatus })
-                }
-                className="form-input-custom text-sm py-2"
-              >
-                <option value="active">Active</option>
-                <option value="paused">Paused</option>
-                <option value="completed">Completed</option>
-                <option value="archived">Archived</option>
-              </select>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label className={LABEL_CLS}>Full Name *</label>
+                <input
+                  required
+                  placeholder="Client full name"
+                  value={clientForm.full_name || ''}
+                  onChange={(e) => setClientForm({ ...clientForm, full_name: e.target.value })}
+                  className="form-input-custom text-sm py-2"
+                />
+              </div>
+              <div>
+                <label className={LABEL_CLS}>Email Address *</label>
+                <input
+                  required
+                  type="email"
+                  placeholder="client@company.com"
+                  value={clientForm.email || ''}
+                  onChange={(e) => setClientForm({ ...clientForm, email: e.target.value })}
+                  className="form-input-custom text-sm py-2"
+                />
+              </div>
+              <div>
+                <label className={LABEL_CLS}>Company</label>
+                <input
+                  placeholder="Company name"
+                  value={clientForm.company_name || ''}
+                  onChange={(e) => setClientForm({ ...clientForm, company_name: e.target.value })}
+                  className="form-input-custom text-sm py-2"
+                />
+              </div>
+              <div>
+                <label className={LABEL_CLS}>Phone</label>
+                <input
+                  placeholder="+91 ..."
+                  value={clientForm.phone || ''}
+                  onChange={(e) => setClientForm({ ...clientForm, phone: e.target.value })}
+                  className="form-input-custom text-sm py-2"
+                />
+              </div>
+              <div>
+                <label className={LABEL_CLS}>Website URL</label>
+                <input
+                  placeholder="https://..."
+                  value={clientForm.website_url || ''}
+                  onChange={(e) => setClientForm({ ...clientForm, website_url: e.target.value })}
+                  className="form-input-custom text-sm py-2"
+                />
+              </div>
+              <div>
+                <label className={LABEL_CLS}>Status</label>
+                <select
+                  value={clientForm.status || 'active'}
+                  onChange={(e) =>
+                    setClientForm({ ...clientForm, status: e.target.value as ClientStatus })
+                  }
+                  className="form-input-custom text-sm py-2"
+                >
+                  <option value="active">Active</option>
+                  <option value="paused">Paused</option>
+                  <option value="completed">Completed</option>
+                  <option value="archived">Archived</option>
+                </select>
+              </div>
             </div>
-            <textarea
-              rows={3}
-              placeholder="Client notes..."
-              value={clientForm.notes || ''}
-              onChange={(e) => setClientForm({ ...clientForm, notes: e.target.value })}
-              className="form-input-custom text-sm py-2"
-            />
+            <div>
+              <label className={LABEL_CLS}>Notes</label>
+              <textarea
+                rows={3}
+                placeholder="Account notes, preferences, or contract summary..."
+                value={clientForm.notes || ''}
+                onChange={(e) => setClientForm({ ...clientForm, notes: e.target.value })}
+                className="form-input-custom text-sm py-2"
+              />
+            </div>
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
@@ -1334,7 +1515,7 @@ export default function AdminDashboard({
                 Cancel
               </button>
               <button type="submit" disabled={isPending} className="btn-primary text-xs py-2 px-5">
-                Save Client
+                {isPending ? 'Saving...' : 'Save Client'}
               </button>
             </div>
           </form>
@@ -1343,10 +1524,15 @@ export default function AdminDashboard({
 
       {/* MODAL: CRM PROJECT */}
       {crmProjectModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div
+          className="fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setCrmProjectModalOpen(false);
+          }}
+        >
           <form
             onSubmit={handleSaveCrmProject}
-            className="bg-[#0B1120] border border-white/[0.12] rounded-2xl w-full max-w-lg p-6 space-y-4"
+            className="bg-[#0B1120] border border-white/[0.12] rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
               <h2 className="text-lg font-bold text-white">
@@ -1355,96 +1541,120 @@ export default function AdminDashboard({
               <button
                 type="button"
                 onClick={() => setCrmProjectModalOpen(false)}
-                className="text-[#94A3B8] hover:text-white cursor-pointer"
+                aria-label="Close modal"
+                className="p-1.5 rounded-lg text-[#94A3B8] hover:text-white hover:bg-white/[0.06] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <input
-              required
-              placeholder="Project Title"
-              value={crmProjectForm.title || ''}
-              onChange={(e) => setCrmProjectForm({ ...crmProjectForm, title: e.target.value })}
-              className="form-input-custom text-sm py-2"
-            />
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <select
-                value={crmProjectForm.client_id || ''}
-                onChange={(e) =>
-                  setCrmProjectForm({ ...crmProjectForm, client_id: e.target.value || null })
-                }
-                className="form-input-custom text-sm py-2"
-              >
-                <option value="">No Client Linked</option>
-                {clients.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.full_name}
-                  </option>
-                ))}
-              </select>
-              <select
-                value={crmProjectForm.category || 'web-development'}
-                onChange={(e) =>
-                  setCrmProjectForm({
-                    ...crmProjectForm,
-                    category: e.target.value as ClientProjectCategory,
-                  })
-                }
-                className="form-input-custom text-sm py-2"
-              >
-                <option value="web-development">Web Development</option>
-                <option value="lead-generation">Lead Generation</option>
-                <option value="data-research">Data Research</option>
-                <option value="maintenance">Maintenance</option>
-                <option value="custom">Custom</option>
-              </select>
-              <select
-                value={crmProjectForm.status || 'planned'}
-                onChange={(e) =>
-                  setCrmProjectForm({
-                    ...crmProjectForm,
-                    status: e.target.value as ClientProjectStatus,
-                  })
-                }
-                className="form-input-custom text-sm py-2"
-              >
-                <option value="planned">Planned</option>
-                <option value="in_progress">In Progress</option>
-                <option value="review">In Review</option>
-                <option value="completed">Completed</option>
-                <option value="on_hold">On Hold</option>
-              </select>
+            <div>
+              <label className={LABEL_CLS}>Project Title *</label>
               <input
-                placeholder="Budget (e.g. $2,500)"
-                value={crmProjectForm.budget || ''}
-                onChange={(e) => setCrmProjectForm({ ...crmProjectForm, budget: e.target.value })}
-                className="form-input-custom text-sm py-2"
-              />
-              <input
-                type="date"
-                value={crmProjectForm.deadline || ''}
-                onChange={(e) => setCrmProjectForm({ ...crmProjectForm, deadline: e.target.value })}
-                className="form-input-custom text-sm py-2"
-              />
-              <input
-                type="number"
-                min={0}
-                max={100}
-                placeholder="Progress %"
-                value={crmProjectForm.progress ?? 0}
-                onChange={(e) =>
-                  setCrmProjectForm({ ...crmProjectForm, progress: Number(e.target.value) })
-                }
+                required
+                placeholder="e.g. Acme B2B Website Redesign"
+                value={crmProjectForm.title || ''}
+                onChange={(e) => setCrmProjectForm({ ...crmProjectForm, title: e.target.value })}
                 className="form-input-custom text-sm py-2"
               />
             </div>
-            <textarea
-              rows={3}
-              placeholder="Project summary & scope..."
-              value={crmProjectForm.summary || ''}
-              onChange={(e) => setCrmProjectForm({ ...crmProjectForm, summary: e.target.value })}
-              className="form-input-custom text-sm py-2"
-            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label className={LABEL_CLS}>Linked Client</label>
+                <select
+                  value={crmProjectForm.client_id || ''}
+                  onChange={(e) =>
+                    setCrmProjectForm({ ...crmProjectForm, client_id: e.target.value || null })
+                  }
+                  className="form-input-custom text-sm py-2"
+                >
+                  <option value="">No Client Linked</option>
+                  {clients.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.full_name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className={LABEL_CLS}>Category</label>
+                <select
+                  value={crmProjectForm.category || 'web-development'}
+                  onChange={(e) =>
+                    setCrmProjectForm({
+                      ...crmProjectForm,
+                      category: e.target.value as ClientProjectCategory,
+                    })
+                  }
+                  className="form-input-custom text-sm py-2"
+                >
+                  <option value="web-development">Web Development</option>
+                  <option value="lead-generation">Lead Generation</option>
+                  <option value="data-research">Data Research</option>
+                  <option value="maintenance">Maintenance</option>
+                  <option value="custom">Custom</option>
+                </select>
+              </div>
+              <div>
+                <label className={LABEL_CLS}>Status</label>
+                <select
+                  value={crmProjectForm.status || 'planned'}
+                  onChange={(e) =>
+                    setCrmProjectForm({
+                      ...crmProjectForm,
+                      status: e.target.value as ClientProjectStatus,
+                    })
+                  }
+                  className="form-input-custom text-sm py-2"
+                >
+                  <option value="planned">Planned</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="review">In Review</option>
+                  <option value="completed">Completed</option>
+                  <option value="on_hold">On Hold</option>
+                </select>
+              </div>
+              <div>
+                <label className={LABEL_CLS}>Budget</label>
+                <input
+                  placeholder="e.g. ₹45,000 / $1,200"
+                  value={crmProjectForm.budget || ''}
+                  onChange={(e) => setCrmProjectForm({ ...crmProjectForm, budget: e.target.value })}
+                  className="form-input-custom text-sm py-2"
+                />
+              </div>
+              <div>
+                <label className={LABEL_CLS}>Deadline</label>
+                <input
+                  type="date"
+                  value={crmProjectForm.deadline || ''}
+                  onChange={(e) => setCrmProjectForm({ ...crmProjectForm, deadline: e.target.value })}
+                  className="form-input-custom text-sm py-2"
+                />
+              </div>
+              <div>
+                <label className={LABEL_CLS}>Progress (%)</label>
+                <input
+                  type="number"
+                  min={0}
+                  max={100}
+                  value={crmProjectForm.progress ?? 0}
+                  onChange={(e) =>
+                    setCrmProjectForm({ ...crmProjectForm, progress: Number(e.target.value) })
+                  }
+                  className="form-input-custom text-sm py-2"
+                />
+              </div>
+            </div>
+            <div>
+              <label className={LABEL_CLS}>Summary &amp; Scope</label>
+              <textarea
+                rows={3}
+                placeholder="Deliverables, milestones, and technical scope..."
+                value={crmProjectForm.summary || ''}
+                onChange={(e) => setCrmProjectForm({ ...crmProjectForm, summary: e.target.value })}
+                className="form-input-custom text-sm py-2"
+              />
+            </div>
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
@@ -1454,7 +1664,7 @@ export default function AdminDashboard({
                 Cancel
               </button>
               <button type="submit" disabled={isPending} className="btn-primary text-xs py-2 px-5">
-                Save Project
+                {isPending ? 'Saving...' : 'Save Project'}
               </button>
             </div>
           </form>
@@ -1463,10 +1673,15 @@ export default function AdminDashboard({
 
       {/* MODAL: PORTFOLIO */}
       {portfolioModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div
+          className="fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setPortfolioModalOpen(false);
+          }}
+        >
           <form
             onSubmit={handleSavePortfolio}
-            className="bg-[#0B1120] border border-white/[0.12] rounded-2xl w-full max-w-lg p-6 space-y-4"
+            className="bg-[#0B1120] border border-white/[0.12] rounded-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
               <h2 className="text-lg font-bold text-white">
@@ -1475,31 +1690,102 @@ export default function AdminDashboard({
               <button
                 type="button"
                 onClick={() => setPortfolioModalOpen(false)}
-                className="text-[#94A3B8] hover:text-white cursor-pointer"
+                aria-label="Close modal"
+                className="p-1.5 rounded-lg text-[#94A3B8] hover:text-white hover:bg-white/[0.06] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <input
-              required
-              placeholder="Title"
-              value={portfolioForm.title || ''}
-              onChange={(e) => setPortfolioForm({ ...portfolioForm, title: e.target.value })}
-              className="form-input-custom text-sm py-2"
-            />
-            <input
-              placeholder="Category"
-              value={portfolioForm.category || ''}
-              onChange={(e) => setPortfolioForm({ ...portfolioForm, category: e.target.value })}
-              className="form-input-custom text-sm py-2"
-            />
-            <textarea
-              rows={3}
-              placeholder="Summary"
-              value={portfolioForm.summary || ''}
-              onChange={(e) => setPortfolioForm({ ...portfolioForm, summary: e.target.value })}
-              className="form-input-custom text-sm py-2"
-            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label className={LABEL_CLS}>Title *</label>
+                <input
+                  required
+                  placeholder="Project title"
+                  value={portfolioForm.title || ''}
+                  onChange={(e) => setPortfolioForm({ ...portfolioForm, title: e.target.value })}
+                  className="form-input-custom text-sm py-2"
+                />
+              </div>
+              <div>
+                <label className={LABEL_CLS}>Category</label>
+                <input
+                  placeholder="Web Engineering"
+                  value={portfolioForm.category || ''}
+                  onChange={(e) => setPortfolioForm({ ...portfolioForm, category: e.target.value })}
+                  className="form-input-custom text-sm py-2"
+                />
+              </div>
+            </div>
+            <div>
+              <label className={LABEL_CLS}>Summary</label>
+              <textarea
+                rows={2}
+                placeholder="Short overview shown on /work..."
+                value={portfolioForm.summary || ''}
+                onChange={(e) => setPortfolioForm({ ...portfolioForm, summary: e.target.value })}
+                className="form-input-custom text-sm py-2"
+              />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label className={LABEL_CLS}>Challenge</label>
+                <textarea
+                  rows={2}
+                  value={portfolioForm.challenge || ''}
+                  onChange={(e) => setPortfolioForm({ ...portfolioForm, challenge: e.target.value })}
+                  className="form-input-custom text-sm py-2"
+                />
+              </div>
+              <div>
+                <label className={LABEL_CLS}>Solution</label>
+                <textarea
+                  rows={2}
+                  value={portfolioForm.solution || ''}
+                  onChange={(e) => setPortfolioForm({ ...portfolioForm, solution: e.target.value })}
+                  className="form-input-custom text-sm py-2"
+                />
+              </div>
+            </div>
+            <div>
+              <label className={LABEL_CLS}>Deliverables (one per line)</label>
+              <textarea
+                rows={3}
+                value={deliverablesInput}
+                onChange={(e) => setDeliverablesInput(e.target.value)}
+                className="form-input-custom text-sm py-2 font-mono"
+                placeholder="Custom Next.js architecture&#10;Lead capture integration"
+              />
+            </div>
+            <div>
+              <label className={LABEL_CLS}>Technologies (comma separated)</label>
+              <input
+                value={techInput}
+                onChange={(e) => setTechInput(e.target.value)}
+                className="form-input-custom text-sm py-2 font-mono"
+                placeholder="Next.js, TypeScript, Tailwind CSS"
+              />
+            </div>
+            <div className="flex flex-wrap items-center gap-6 pt-1 text-xs text-[#CBD5E1]">
+              <label className="inline-flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={portfolioForm.published ?? true}
+                  onChange={(e) => setPortfolioForm({ ...portfolioForm, published: e.target.checked })}
+                  className="accent-[#06B6D4]"
+                />
+                <span>Published on /work</span>
+              </label>
+              <label className="inline-flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={Boolean(portfolioForm.featured)}
+                  onChange={(e) => setPortfolioForm({ ...portfolioForm, featured: e.target.checked })}
+                  className="accent-[#10B981]"
+                />
+                <span>Featured</span>
+              </label>
+            </div>
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
@@ -1509,7 +1795,7 @@ export default function AdminDashboard({
                 Cancel
               </button>
               <button type="submit" disabled={isPending} className="btn-primary text-xs py-2 px-5">
-                Save Showcase
+                {isPending ? 'Saving...' : 'Save Showcase'}
               </button>
             </div>
           </form>

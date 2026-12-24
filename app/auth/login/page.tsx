@@ -181,7 +181,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <section className="agency-hero min-h-screen flex items-center justify-center pt-28 pb-16 px-4">
+    <section className="agency-hero min-h-screen flex items-center justify-center py-12 px-4">
       <div className="relative z-10 w-full flex justify-center">
         <Suspense
           fallback={

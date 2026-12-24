@@ -157,7 +157,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </div>
 
         {/* Markdown Render Body */}
-        <div className="prose prose-invert prose-cyan max-w-none text-[#CBD5E1] space-y-6 text-sm sm:text-base leading-relaxed border-t border-white/10 pt-8">
+        <div className="max-w-none text-[#CBD5E1] text-sm sm:text-base leading-relaxed border-t border-white/10 pt-8 space-y-5 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-white [&_h2]:mt-8 [&_h2]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-white [&_h3]:mt-6 [&_h3]:mb-2 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2 [&_a]:text-[#22D3EE] [&_a]:underline [&_strong]:text-white [&_code]:font-mono [&_code]:text-xs [&_code]:bg-white/[0.06] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_blockquote]:border-l-2 [&_blockquote]:border-[#06B6D4] [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-[#94A3B8]">
           <ReactMarkdown>{post.content}</ReactMarkdown>
         </div>
       </article>

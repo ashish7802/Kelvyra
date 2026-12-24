@@ -80,7 +80,7 @@ export default function UpdatePasswordPage() {
   };
 
   return (
-    <section className="agency-hero min-h-screen flex items-center justify-center pt-28 pb-16 px-4">
+    <section className="agency-hero min-h-screen flex items-center justify-center py-12 px-4">
       <div className="relative z-10 w-full max-w-md card-studio p-8 sm:p-10 overflow-hidden">
         <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#10B981] to-transparent" />
 

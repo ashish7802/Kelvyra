@@ -5,7 +5,6 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { isSupabaseConfigured } from '@/lib/supabase/client';
 import { LeadStatus } from '@/lib/supabase/types';
 import { generateSanitizedCsv } from '@/lib/security/csv';
-import { SITE_CONFIG } from '@/lib/config/site';
 import {
   getMockLeads,
   updateMockLeadStatus,
@@ -20,7 +19,7 @@ import {
 export async function verifyAdminSession(): Promise<{ authorized: boolean; email?: string; error?: string }> {
   if (!isSupabaseConfigured()) {
     // When Supabase is not configured, permit preview/demo access
-    return { authorized: true, email: process.env.ADMIN_EMAIL || SITE_CONFIG.contact.email };
+    return { authorized: true, email: process.env.ADMIN_EMAIL || 'ashish@kelvyra.in' };
   }
 
   const supabase = await createClient();

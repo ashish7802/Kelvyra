@@ -46,6 +46,36 @@
     background-color: var(--bg-page);
     color: var(--text-primary);
     font-family: var(--font-body);
+    color-scheme: dark;
+  }
+
+  /* Ensure native dropdown menus & date pickers stay dark on Windows/Chrome */
+  select,
+  input,
+  textarea {
+    color-scheme: dark;
+  }
+
+  select option,
+  select optgroup {
+    background-color: #0B1120;
+    color: #F8FAFC;
+  }
+
+  /* Sleek dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070B14;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.22);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.38);
   }
 
   body {

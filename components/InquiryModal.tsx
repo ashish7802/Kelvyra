@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { X, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
 import { submitInquiry } from '@/actions/contact';
 
 export default function InquiryModal() {
@@ -9,23 +10,29 @@ export default function InquiryModal() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  useEffect(() => {
-    const handleOpen = () => {
-      setIsOpen(true);
-      document.body.style.overflow = 'hidden';
-    };
-    
-    window.addEventListener('open-inquiry-modal', handleOpen);
-    return () => {
-      window.removeEventListener('open-inquiry-modal', handleOpen);
-    };
-  }, []);
-
   const handleClose = () => {
     setIsOpen(false);
     document.body.style.overflow = '';
     setErrorMessage(null);
   };
+
+  useEffect(() => {
+    const handleOpen = () => {
+      setIsOpen(true);
+      document.body.style.overflow = 'hidden';
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') handleClose();
+    };
+
+    window.addEventListener('open-inquiry-modal', handleOpen);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('open-inquiry-modal', handleOpen);
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -38,13 +45,13 @@ export default function InquiryModal() {
       const result = await submitInquiry(null, formData);
       if (result.success) {
         setToastMessage(result.message || 'Inquiry submitted successfully.');
-        setTimeout(() => setToastMessage(null), 7000);
+        setTimeout(() => setToastMessage(null), 6000);
         handleClose();
       } else {
-        setErrorMessage(result.message || 'Validation failed. Check inputs.');
+        setErrorMessage(result.message || 'Please check your input fields.');
       }
     } catch {
-      setErrorMessage('Critical transmission failure.');
+      setErrorMessage('Network error. Please email contact@kelvyra.in directly.');
     } finally {
       setIsSubmitting(false);
     }
@@ -55,67 +62,122 @@ export default function InquiryModal() {
   return (
     <>
       {isOpen && (
-        <div className="inquiry-overlay open" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
-          <div className="inquiry-modal">
-            <button className="modal-close-btn" onClick={handleClose} aria-label="Close modal">×</button>
-            <h2 id="modal-heading" className="modal-title gradient-text">Start Your Project</h2>
-            <p className="modal-desc">Provide your technical specifications below and our lead developer will contact you within 24 hours.</p>
-            
+        <div
+          className="fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-heading"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) handleClose();
+          }}
+        >
+          <div className="bg-[#0B1120] border border-white/[0.12] rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label="Close modal"
+              className="absolute top-5 right-5 p-1.5 rounded-lg text-[#94A3B8] hover:text-white hover:bg-white/[0.06] cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <h2 id="modal-heading" className="text-2xl font-bold text-white tracking-tight pr-8">
+              Start Your Project
+            </h2>
+            <p className="text-sm text-[#94A3B8] mt-1.5 mb-6 leading-relaxed">
+              Share your requirements below and we will respond within 24 business hours.
+            </p>
+
             {errorMessage && (
-              <div className="bg-red-950/50 border border-red-500/30 text-red-300 p-3 rounded-lg text-sm mb-4">
-                {errorMessage}
+              <div className="bg-red-950/40 border border-red-500/30 text-red-300 px-4 py-3 rounded-xl text-xs mb-5 flex items-start gap-2.5">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{errorMessage}</span>
               </div>
             )}
 
-            <form onSubmit={handleSubmit} id="project-inquiry-form">
-              <div className="form-group-grid">
-                <div className="form-group">
-                  <label htmlFor="user-name" className="form-label">Full Name</label>
-                  <input type="text" id="user-name" name="name" className="form-input" placeholder="Your full name" required />
+            <form onSubmit={handleSubmit} id="project-inquiry-form" className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="user-name" className="block text-[11px] font-mono uppercase tracking-wider text-[#94A3B8] mb-1.5">
+                    Full Name *
+                  </label>
+                  <input
+                    type="text"
+                    id="user-name"
+                    name="name"
+                    className="form-input-custom text-sm py-2.5"
+                    placeholder="Your full name"
+                    required
+                  />
                 </div>
-                <div className="form-group">
-                  <label htmlFor="user-email" className="form-label">Corporate Email</label>
-                  <input type="email" id="user-email" name="email" className="form-input" placeholder="you@company.com" required />
+                <div>
+                  <label htmlFor="user-email" className="block text-[11px] font-mono uppercase tracking-wider text-[#94A3B8] mb-1.5">
+                    Work Email *
+                  </label>
+                  <input
+                    type="email"
+                    id="user-email"
+                    name="email"
+                    className="form-input-custom text-sm py-2.5"
+                    placeholder="you@company.com"
+                    required
+                  />
                 </div>
               </div>
 
-              <div className="form-group">
-                <label htmlFor="project-type" className="form-label">Target Capability</label>
-                <select id="project-type" name="serviceType" className="form-select" defaultValue="" required>
-                  <option value="" disabled>Select service vertical...</option>
-                  <option value="custom-web-development">Custom Web Development (React / Next.js)</option>
-                  <option value="webgl-3d-experiences">3D Immersive Experience (WebGL)</option>
-                  <option value="backend-architecture">Backend & Database Architecture</option>
-                  <option value="infrastructure-devops">Core Web Vitals & Performance Audit</option>
+              <div>
+                <label htmlFor="project-type" className="block text-[11px] font-mono uppercase tracking-wider text-[#94A3B8] mb-1.5">
+                  Service Interest *
+                </label>
+                <select
+                  id="project-type"
+                  name="serviceType"
+                  className="form-input-custom text-sm py-2.5 cursor-pointer"
+                  defaultValue="Web Development"
+                  required
+                >
+                  <option value="Web Development">Web Development</option>
+                  <option value="B2B Lead Generation">B2B Lead Generation</option>
+                  <option value="Both">Both (Web + Lead Gen)</option>
                 </select>
               </div>
 
-              <div className="form-group">
-                <label htmlFor="project-details" className="form-label">Specifications Details</label>
-                <textarea id="project-details" name="details" className="form-textarea" placeholder="Detail any specific rendering protocols, database sizes, or target page load times..." required></textarea>
+              <div>
+                <label htmlFor="project-details" className="block text-[11px] font-mono uppercase tracking-wider text-[#94A3B8] mb-1.5">
+                  Project Details *
+                </label>
+                <textarea
+                  id="project-details"
+                  name="details"
+                  rows={4}
+                  className="form-input-custom text-sm py-2.5"
+                  placeholder="Briefly describe your goals, deliverables, or target ICP..."
+                  required
+                />
               </div>
 
-              <div className="form-submit-row">
-                <button type="submit" disabled={isSubmitting} className="btn btn-accent">
-                  {isSubmitting ? 'TRANSMITTING PROTOCOLS...' : 'Transmit Protocols'}
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </button>
-              </div>
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="btn-primary w-full justify-center py-3 text-sm"
+              >
+                <span>{isSubmitting ? 'Sending...' : 'Send Inquiry'}</span>
+                {!isSubmitting && <ArrowRight className="w-4 h-4" />}
+              </button>
             </form>
           </div>
         </div>
       )}
 
-      {/* Success Toast Alert */}
       {toastMessage && (
-        <div 
-          className="success-toast show cursor-pointer" 
+        <div
+          className="fixed bottom-5 right-5 z-[80] bg-emerald-950/95 border border-emerald-500/40 text-emerald-200 px-4 py-3 rounded-xl text-xs font-medium shadow-2xl flex items-center gap-2.5 cursor-pointer max-w-sm"
           role="alert"
           onClick={() => setToastMessage(null)}
           title="Click to dismiss"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="shrink-0"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span className="toast-message text-sm leading-relaxed">{toastMessage}</span>
+          <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+          <span className="leading-relaxed">{toastMessage}</span>
         </div>
       )}
     </>
