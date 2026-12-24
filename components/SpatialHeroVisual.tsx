@@ -18,6 +18,10 @@ export default function SpatialHeroVisual() {
   const [hovered, setHovered] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    // Disable continuous tilt on touch devices for smooth scrolling & clean layout
+    if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      return;
+    }
     const el = stageRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -41,7 +45,7 @@ export default function SpatialHeroVisual() {
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full min-h-[430px] sm:min-h-[470px] flex items-center justify-center select-none"
+      className="relative w-full min-h-[380px] sm:min-h-[450px] lg:min-h-[470px] flex items-center justify-center select-none overflow-visible px-1 sm:px-0"
       style={{ perspective: '1300px' }}
     >
       {/* Back ambient volumetric glow */}
@@ -188,7 +192,7 @@ export default function SpatialHeroVisual() {
         {/* FLOATING 3D CORNER BADGE */}
         <div
           aria-hidden="true"
-          className="hidden sm:flex absolute -right-5 top-1/2 -translate-y-1/2 items-center gap-2 px-3 py-1.5 rounded-full bg-[#070B14]/95 border border-[#06B6D4]/35 shadow-xl text-[10px] font-mono text-[#CBD5E1] pointer-events-none"
+          className="hidden xl:flex absolute -right-5 top-1/2 -translate-y-1/2 items-center gap-2 px-3 py-1.5 rounded-full bg-[#070B14]/95 border border-[#06B6D4]/35 shadow-xl text-[10px] font-mono text-[#CBD5E1] pointer-events-none"
           style={{
             transform: hovered
               ? 'translateZ(84px) translateY(-50%)'

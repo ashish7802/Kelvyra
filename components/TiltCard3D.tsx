@@ -20,6 +20,10 @@ export default function TiltCard3D({
   const [glow, setGlow] = useState({ x: 50, y: 50, opacity: 0 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    // Only apply 3D tilt on precise pointer devices (desktop/laptop mice)
+    if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      return;
+    }
     const el = ref.current;
     if (!el) return;
 

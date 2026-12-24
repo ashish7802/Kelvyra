@@ -40,7 +40,6 @@ export default function Navbar() {
         <Link
           href="/"
           className="inline-flex items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] rounded-lg px-1 py-0.5 shrink-0"
-          aria-label="Kelvyra Home"
         >
           <span className="flex flex-col leading-none select-none">
             <span className="font-[family-name:var(--font-display)] font-extrabold text-[1.35rem] tracking-[-0.04em] bg-gradient-to-b from-white via-[#F1F5F9] to-[#CBD5E1] bg-clip-text text-transparent transition-opacity group-hover:opacity-95">
@@ -49,15 +48,16 @@ export default function Navbar() {
                 .
               </span>
             </span>
-            <span className="font-mono text-[8px] font-semibold tracking-[0.38em] uppercase text-[#64748B] group-hover:text-[#94A3B8] transition-colors mt-[3px] pl-[1px]">
+            <span className="font-mono text-[8px] font-semibold tracking-[0.38em] uppercase text-[#94A3B8] group-hover:text-white transition-colors mt-[3px] pl-[1px]">
               Agency
             </span>
           </span>
+          <span className="sr-only"> — Home</span>
         </Link>
 
-        {/* Floating Pill Desktop Navigation */}
+        {/* Floating Pill Desktop Navigation (lg+ so tablets never crowd) */}
         <nav
-          className="hidden md:flex items-center gap-1 p-1 rounded-full bg-white/[0.03] border border-white/[0.08] backdrop-blur-md"
+          className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-white/[0.03] border border-white/[0.08] backdrop-blur-md"
           aria-label="Main Navigation"
         >
           {SITE_CONFIG.nav.map((item) => {
@@ -68,7 +68,7 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-[13px] font-medium px-3.5 py-1.5 rounded-full transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] ${
+                className={`text-[13px] font-medium px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] ${
                   isActive
                     ? 'bg-white/[0.1] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
                     : 'text-[#94A3B8] hover:text-white hover:bg-white/[0.04]'
@@ -81,18 +81,18 @@ export default function Navbar() {
         </nav>
 
         {/* Primary Action */}
-        <div className="hidden md:flex items-center gap-3 shrink-0">
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
           <Link href="/start-a-project" className="btn-primary text-xs sm:text-sm py-2.5 px-5 rounded-full">
             <span>Start a Project</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        {/* Mobile Hamburger */}
+        {/* Mobile & Tablet Hamburger */}
         <button
           type="button"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden p-2 text-[#CBD5E1] hover:text-white bg-white/[0.04] border border-white/[0.1] rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4]"
+          className="lg:hidden p-2.5 text-[#CBD5E1] hover:text-white bg-white/[0.04] border border-white/[0.1] rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] min-h-[44px] min-w-[44px] flex items-center justify-center"
           aria-expanded={isMobileMenuOpen}
           aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
         >
@@ -100,9 +100,9 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile & Tablet Drawer */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-[#070B14]/98 backdrop-blur-xl border-b border-white/[0.08] px-6 py-6 shadow-2xl">
+        <div className="lg:hidden bg-[#070B14]/98 backdrop-blur-xl border-b border-white/[0.08] px-5 sm:px-8 py-6 shadow-2xl max-h-[calc(100vh-72px)] overflow-y-auto">
           <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
             {SITE_CONFIG.nav.map((item) => {
               const isActive =

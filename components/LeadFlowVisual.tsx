@@ -114,9 +114,9 @@ export default function LeadFlowVisual() {
             />
             Independent Service Workflow
           </div>
-          <h4 className="text-base sm:text-lg font-bold text-white mt-1">
+          <p className="text-base sm:text-lg font-bold text-white mt-1">
             {isWeb ? 'Web Development Pipeline' : 'B2B Lead Generation & Data Pipeline'}
-          </h4>
+          </p>
         </div>
 
         <div className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-[#0B0F19] border border-[#1F2937] self-start md:self-auto">
@@ -148,7 +148,7 @@ export default function LeadFlowVisual() {
       </div>
 
       {/* 4-Stage Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
         {stages.map((stage, idx) => {
           const Icon = stage.icon;
           const isActive = activeStep === idx;
@@ -190,7 +190,7 @@ export default function LeadFlowVisual() {
                 </span>
               </div>
 
-              <h5 className="text-sm font-semibold text-white mb-1">{stage.title}</h5>
+              <p className="text-sm font-semibold text-white mb-1">{stage.title}</p>
               <p className="text-xs text-[#94A3B8] leading-relaxed">{stage.desc}</p>
 
               {isActive && (

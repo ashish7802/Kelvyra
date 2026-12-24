@@ -77,7 +77,7 @@ export default function HomePage() {
                 <span>Lucknow, IN &middot; Working Worldwide</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[4.15rem] font-extrabold tracking-[-0.038em] text-white leading-[1.04] mb-6">
+              <h1 className="text-[2.15rem] sm:text-5xl lg:text-[4.15rem] font-extrabold tracking-[-0.038em] text-white leading-[1.06] mb-6">
                 Web systems &amp;{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#22D3EE] via-[#38BDF8] to-[#34D399]">
                   verified B2B data
@@ -445,7 +445,7 @@ export default function HomePage() {
       {/* 8. CLOSING CTA */}
       <section className="pb-24 pt-4 bg-[#070B14]">
         <div className="site-container">
-          <div className="agency-cta-panel p-9 sm:p-16 text-center">
+          <div className="agency-cta-panel p-7 sm:p-14 lg:p-16 text-center">
             <span className="agency-eyebrow">Start an Engagement</span>
             <h2 className="text-3xl sm:text-5xl font-extrabold text-white mt-5 mb-4 tracking-tight leading-[1.08] max-w-3xl mx-auto">
               Ready to build something serious with Kelvyra?
