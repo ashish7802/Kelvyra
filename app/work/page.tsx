@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowRight, ShieldCheck, Layers, Workflow, CheckCircle2 } from 'lucide-react';
 import ProjectCard from '@/components/ProjectCard';
 import { getPortfolioProjects } from '@/actions/portfolio';
+import { SITE_URL } from '@/lib/config/site';
 
 export const metadata: Metadata = {
   title: 'Capabilities & Reference Architectures',
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
 };
 
 export default async function WorkPage() {
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
+  const siteUrl = SITE_URL;
   const projects = await getPortfolioProjects();
   const workJsonLd = {
     '@context': 'https://schema.org',

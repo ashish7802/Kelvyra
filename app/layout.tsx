@@ -3,7 +3,8 @@ import { Plus_Jakarta_Sans, Manrope } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { SITE_CONFIG } from '@/lib/config/site';
+import AnalyticsLoader from '@/components/AnalyticsLoader';
+import { SITE_CONFIG, SITE_URL } from '@/lib/config/site';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: '--font-display',
@@ -19,7 +20,7 @@ const manrope = Manrope({
   display: 'swap',
 });
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
+const siteUrl = SITE_URL;
 
 export const viewport: Viewport = {
   themeColor: '#0B0F19',
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
     template: '%s | Kelvyra',
   },
   description:
-    'Kelvyra is a digital growth agency specializing in custom Next.js Web Development and verified B2B Lead Generation & Data Research. We build high-converting web platforms and deliver CRM-ready decision-maker data for global businesses.',
+    'Kelvyra builds custom Next.js websites and delivers verified B2B lead research, enrichment and CRM-ready prospect data.',
   keywords: [
     'Kelvyra',
     'web development agency',
@@ -218,19 +219,8 @@ export default function RootLayout({
       className={`${plusJakartaSans.variable} ${manrope.variable}`}
       data-scroll-behavior="smooth"
     >
-      <head>
-        <script
-          async
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-TPL9RRGP"
-        />
-        <script
-          id="google-tag-init"
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`,
-          }}
-        />
-      </head>
       <body className="antialiased min-h-screen flex flex-col bg-[#0B0F19] text-[#F8FAFC]">
+        <AnalyticsLoader />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -147,7 +147,7 @@ export default function LeadIntakeForm() {
       }
     } catch (err) {
       console.error('Submission failed:', err);
-      setSubmitError('Unable to submit inquiry at this moment. Please email kelvyra@outlook.com directly.');
+      setSubmitError('Unable to submit inquiry at this moment. Please email contact@kelvyra.in directly.');
     } finally {
       setIsSubmitting(false);
     }
@@ -161,9 +161,9 @@ export default function LeadIntakeForm() {
           <CheckCircle2 className="w-10 h-10" />
         </div>
 
-        <h3 className="text-2xl sm:text-3xl font-bold text-white mb-3">
+        <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">
           Inquiry Successfully Dispatched
-        </h3>
+        </h2>
 
         <p className="text-sm sm:text-base text-[#94A3B8] max-w-lg mx-auto leading-relaxed mb-6">
           {submitResult.message}
@@ -239,9 +239,9 @@ export default function LeadIntakeForm() {
         {step === 1 && (
           <div className="space-y-6">
             <div>
-              <h3 className="text-xl sm:text-2xl font-bold text-white mb-1.5">
+              <h2 className="text-xl sm:text-2xl font-bold text-white mb-1.5">
                 What capabilities do you require?
-              </h3>
+              </h2>
               <p className="text-sm text-[#94A3B8]">
                 Select all service areas relevant to your project.
               </p>
@@ -293,9 +293,9 @@ export default function LeadIntakeForm() {
           <div className="space-y-8">
             {/* Engagement Scope */}
             <div>
-              <h3 className="text-xl sm:text-2xl font-bold text-white mb-1.5">
+              <h2 className="text-xl sm:text-2xl font-bold text-white mb-1.5">
                 Which engagement scope fits your project?
-              </h3>
+              </h2>
               <p className="text-sm text-[#94A3B8] mb-4">
                 All engagements are custom-scoped around your deliverables—no fixed packages.
               </p>
@@ -337,9 +337,9 @@ export default function LeadIntakeForm() {
 
             {/* Target Timeline */}
             <div>
-              <h4 className="text-base font-bold text-white mb-1.5">
+              <h3 className="text-base font-bold text-white mb-1.5">
                 Target Delivery Timeline
-              </h4>
+              </h3>
               <p className="text-xs text-[#94A3B8] mb-3">
                 When do you need the platform or system deployed?
               </p>

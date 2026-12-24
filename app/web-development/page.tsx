@@ -3,12 +3,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Code2, Mail, ShieldCheck, Zap } from 'lucide-react';
 import ServiceCard from '@/components/ServiceCard';
-import { SITE_CONFIG } from '@/lib/config/site';
+import { SITE_CONFIG, SITE_URL } from '@/lib/config/site';
 
 export const metadata: Metadata = {
-  title: 'Web Development & Custom Web Applications Agency',
+  title: 'Web Development & Custom Web Apps',
   description:
-    'Custom Next.js websites, conversion-focused B2B sites, client portals, eCommerce stores, and speed optimization engineered by Kelvyra.',
+    'Custom Next.js websites, client portals, eCommerce stores and speed optimization built by Kelvyra for B2B growth.',
   keywords: [
     'Next.js web development agency',
     'custom web applications',
@@ -47,26 +47,36 @@ const CORE_STACK = [
 ];
 
 export default function WebDevelopmentPage() {
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
+  const siteUrl = SITE_URL;
   const webServices = SITE_CONFIG.services.filter(
     (s) => s.pillar === 'web-development'
   );
 
   const webFaqs = [
     {
-      question: 'Which technologies does Kelvyra use for web development?',
+      question: 'What does custom Next.js development include?',
       answer:
-        'Kelvyra builds custom websites and web applications with Next.js (App Router), React, TypeScript, Tailwind CSS, Supabase (PostgreSQL), Node.js, and Resend—deployed on Vercel with strict security headers and technical SEO built in.',
+        'Custom Next.js development includes responsive App Router UI engineering in React, TypeScript, and Tailwind CSS, server-side form validation, database integration (Supabase/PostgreSQL), security headers, technical SEO metadata, and structured JSON-LD schema.',
     },
     {
-      question: 'Does Kelvyra include technical SEO, AEO, and GEO in website builds?',
+      question: 'How much does business website development cost?',
       answer:
-        'Yes. Every website is architected with semantic HTML, canonical URLs, Open Graph metadata, XML sitemaps, robots.txt, llms.txt readiness, and structured JSON-LD schema for Google Search and AI answer engines.',
+        'Every engagement is custom-scoped based on page count, integrations, database complexity, and timeline. Share your requirements through www.kelvyra.in/start-a-project or email contact@kelvyra.in for a written proposal within 24 business hours.',
     },
     {
-      question: 'Does Kelvyra work with clients outside Lucknow and India?',
+      question: 'How do you preserve SEO during a website redesign?',
       answer:
-        'Yes. Kelvyra is headquartered in Lucknow, Uttar Pradesh, India, and operates remotely with businesses across India and worldwide.',
+        'We map existing URLs to preserve slugs or configure 301/308 permanent redirects, keep canonical tags aligned to one preferred host, maintain semantic heading hierarchy, optimize Core Web Vitals, and validate sitemaps and structured data before launch.',
+    },
+    {
+      question: 'Who owns the source code after delivery?',
+      answer:
+        'Clients receive ownership of custom project source code and deliverables as governed by the project Statement of Work (SOW) upon completion.',
+    },
+    {
+      question: 'What is included in a custom web application?',
+      answer:
+        'Custom web applications include user authentication, role-based access control, PostgreSQL/Supabase schema with Row-Level Security (RLS), searchable operational dashboards, and CSV export functionality.',
     },
   ];
 

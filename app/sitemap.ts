@@ -1,12 +1,11 @@
 export const dynamic = 'force-dynamic';
 
 import { MetadataRoute } from 'next';
-import { SITE_CONFIG } from '@/lib/config/site';
+import { SITE_CONFIG, SITE_URL } from '@/lib/config/site';
 import { FALLBACK_BLOG_POSTS } from '@/lib/content/blog-posts';
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const siteUrl = SITE_URL;
   const currentDate = new Date();
 
   const coreRoutes: MetadataRoute.Sitemap = [

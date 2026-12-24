@@ -141,7 +141,7 @@ export async function submitProjectInquiry(
     if (!supabase) {
       return {
         success: false,
-        message: 'Database service is currently initializing. Please contact us directly at kelvyra@outlook.com.',
+        message: 'Database service is currently initializing. Please contact us directly at contact@kelvyra.in.',
       };
     }
 
@@ -174,7 +174,7 @@ export async function submitProjectInquiry(
       console.error('Supabase lead insertion error:', insertError);
       return {
         success: false,
-        message: 'Unable to save inquiry to database. Please email us directly at kelvyra@outlook.com.',
+        message: 'Unable to save inquiry to database. Please email us directly at contact@kelvyra.in.',
       };
     }
 
@@ -234,7 +234,7 @@ export async function submitProjectInquiry(
     console.error('Unhandled submitProjectInquiry error:', error);
     return {
       success: false,
-      message: 'An unexpected error occurred while transmitting your inquiry. Please email us at kelvyra@outlook.com.',
+      message: 'An unexpected error occurred while transmitting your inquiry. Please email us at contact@kelvyra.in.',
     };
   }
 }

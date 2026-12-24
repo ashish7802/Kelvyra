@@ -58,7 +58,7 @@ export default function QuickContactForm() {
         }
       }
     } catch {
-      setErrorMessage('A network error occurred. Please reach out to kelvyra@outlook.com directly.');
+      setErrorMessage('A network error occurred. Please reach out to contact@kelvyra.in directly.');
     } finally {
       setIsSubmitting(false);
     }

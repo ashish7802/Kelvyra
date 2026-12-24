@@ -33,12 +33,23 @@ export async function verifyAdminSession(): Promise<{ authorized: boolean; email
     return { authorized: false, error: 'Unauthorized: Please sign in as an administrator.' };
   }
 
-  const configuredAdminEmail = (process.env.ADMIN_EMAIL || SITE_CONFIG.contact.email).toLowerCase();
-  if (user.email.toLowerCase() !== configuredAdminEmail) {
-    return { authorized: false, error: 'Access restricted to authorized Kelvyra administrator.' };
+  const configuredAdminEmail = (process.env.ADMIN_EMAIL || 'ashish@kelvyra.in').toLowerCase();
+  if (user.email.toLowerCase() === configuredAdminEmail) {
+    return { authorized: true, email: user.email };
   }
 
-  return { authorized: true, email: user.email };
+  // Fallback: check role-based admin_profiles table
+  const { data: profile } = await supabase
+    .from('admin_profiles')
+    .select('role, is_active')
+    .eq('id', user.id)
+    .maybeSingle();
+
+  if (profile && profile.is_active && ['owner', 'admin', 'manager'].includes(profile.role)) {
+    return { authorized: true, email: user.email };
+  }
+
+  return { authorized: false, error: 'Access restricted to authorized Kelvyra administrators.' };
 }
 
 /**

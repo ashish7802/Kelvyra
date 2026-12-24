@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { ShieldCheck, Clock, Lock } from 'lucide-react';
 import LeadIntakeForm from '@/components/LeadIntakeForm';
+import { SITE_URL } from '@/lib/config/site';
 
 export const metadata: Metadata = {
   title: 'Start a Project — Request a Custom Scope',
@@ -35,8 +36,32 @@ export const metadata: Metadata = {
 };
 
 export default function StartAProjectPage() {
+  const startJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE_URL}/start-a-project#webpage`,
+        url: `${SITE_URL}/start-a-project`,
+        name: 'Start a Project | Kelvyra',
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Start a Project', item: `${SITE_URL}/start-a-project` },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#070B14]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(startJsonLd) }}
+      />
       {/* Hero */}
       <section className="agency-hero pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="site-container relative z-10 text-center max-w-3xl mx-auto">

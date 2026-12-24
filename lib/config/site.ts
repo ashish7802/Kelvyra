@@ -75,6 +75,9 @@ export const TIMELINE_OPTIONS = [
   { id: 'planning', label: 'Planning Ahead (3+ Months)', note: 'Exploratory & architecture phase' },
 ];
 
+export const CANONICAL_HOST = 'www.kelvyra.in';
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || `https://${CANONICAL_HOST}`).replace(/\/$/, '');
+
 export const SITE_CONFIG = {
   name: 'Kelvyra',
   tagline: 'High-converting websites and verified B2B lead generation that power predictable growth.',
@@ -90,9 +93,9 @@ export const SITE_CONFIG = {
     workingModel: 'Based in Lucknow and working remotely with clients across India and worldwide.',
   },
   contact: {
-    email: 'kelvyra@outlook.com',
+    email: 'contact@kelvyra.in',
     linkedin: 'https://www.linkedin.com/company/kelvyra/',
-    liveUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in',
+    liveUrl: SITE_URL,
     responseSla: 'Inquiries acknowledged within 24 business hours.',
     operatingNote: 'Remote operations. Communications conducted via email and asynchronous project boards. All engagements are custom-scoped.',
   },

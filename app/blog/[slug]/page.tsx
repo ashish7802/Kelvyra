@@ -6,10 +6,10 @@ import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import ReactMarkdown from 'react-markdown';
 import type { Metadata } from 'next';
-import { SITE_CONFIG } from '@/lib/config/site';
+import { SITE_CONFIG, SITE_URL } from '@/lib/config/site';
 import { FALLBACK_BLOG_POSTS } from '@/lib/content/blog-posts';
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
+const siteUrl = SITE_URL;
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;

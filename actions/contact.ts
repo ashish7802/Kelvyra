@@ -89,7 +89,7 @@ export async function submitInquiry(prevState: unknown, formData: FormData) {
     if (!supabase) {
       return {
         success: false,
-        message: 'Database service is currently unavailable. Please contact us directly at kelvyra@outlook.com.',
+        message: 'Database service is currently unavailable. Please contact us directly at contact@kelvyra.in.',
       };
     }
 
@@ -115,7 +115,7 @@ export async function submitInquiry(prevState: unknown, formData: FormData) {
       console.error('Supabase contact submission error:', insertError);
       return {
         success: false,
-        message: 'Unable to save inquiry to database. Please email us directly at kelvyra@outlook.com.',
+        message: 'Unable to save inquiry to database. Please email us directly at contact@kelvyra.in.',
       };
     }
 
@@ -129,7 +129,7 @@ export async function submitInquiry(prevState: unknown, formData: FormData) {
     if (!isResendConfigured()) {
       return {
         success: true,
-        message: 'Inquiry recorded in database. Email service is being configured. Please contact us directly at kelvyra@outlook.com if urgent.',
+        message: 'Inquiry recorded in database. Email service is being configured. Please contact us directly at contact@kelvyra.in if urgent.',
       };
     }
 
@@ -145,7 +145,7 @@ export async function submitInquiry(prevState: unknown, formData: FormData) {
     console.error('Inquiry transmission failed:', err);
     return {
       success: false,
-      message: 'Transmission failure. Please email us directly at kelvyra@outlook.com.',
+      message: 'Transmission failure. Please email us directly at contact@kelvyra.in.',
     };
   }
 }

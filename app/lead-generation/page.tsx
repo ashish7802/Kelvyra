@@ -3,12 +3,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Database, Mail, PhoneCall, Table2 } from 'lucide-react';
 import ServiceCard from '@/components/ServiceCard';
-import { SITE_CONFIG } from '@/lib/config/site';
+import { SITE_CONFIG, SITE_URL } from '@/lib/config/site';
 
 export const metadata: Metadata = {
-  title: 'B2B Lead Generation & Data Research Agency',
+  title: 'B2B Lead Generation & Data Research',
   description:
-    'Verified B2B prospect lists, decision-maker contact research, data enrichment, and CRM-ready data cleaning & formatting delivered by Kelvyra.',
+    'Verified B2B prospect lists, decision-maker email research, data enrichment and CRM-ready spreadsheets delivered by Kelvyra.',
   keywords: [
     'B2B lead generation agency',
     'verified B2B prospect lists',
@@ -50,26 +50,36 @@ const SCHEMA_FIELDS = [
 ];
 
 export default function LeadGenerationPage() {
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
+  const siteUrl = SITE_URL;
   const leadGenServices = SITE_CONFIG.services.filter(
     (s) => s.pillar === 'lead-generation'
   );
 
   const leadFaqs = [
     {
-      question: 'What information is included in Kelvyra B2B prospect lists?',
+      question: 'How does Kelvyra verify business emails?',
       answer:
-        'Standard CRM-ready deliveries include First & Last Name, Verified Job Title, Syntax/MX/SMTP-verified Work Email, LinkedIn Profile URL, Company Name & Domain, Industry Category, Company Headcount, and HQ Location.',
+        'Every prospect email undergoes syntax validation, DNS and MX record lookups, SMTP deliverability checks, and active role verification against company websites and LinkedIn profiles to minimize hard bounces.',
     },
     {
-      question: 'How does Kelvyra verify B2B leads and avoid bounces?',
+      question: 'What information is included in a B2B prospect list?',
       answer:
-        'Every prospect list goes through four structured QA steps: ICP Definition, Manual Research & Extraction, Multi-Step Email & Role Verification (syntax, MX, SMTP), and Deduplicated CRM-Ready Formatting.',
+        'Standard deliveries include First & Last Name, Verified Job Title, Verified Work Email, LinkedIn Profile URL, Company Name & Domain, Industry Category, Company Headcount, and HQ Location.',
     },
     {
-      question: 'Which CRM formats do you support for delivery?',
+      question: 'What is ICP-based lead research?',
       answer:
-        'Data is delivered in clean, standardized CSV, XLSX, or Google Sheets formatted for direct import into HubSpot, Salesforce, Pipedrive, or Airtable.',
+        'ICP-based research builds targeted prospect lists strictly around your Ideal Customer Profile—filtering by niche industry vertical, employee headcount, geography, buying signals, and specific decision-maker roles rather than generic bulk directories.',
+    },
+    {
+      question: 'How is prospect data delivered?',
+      answer:
+        'Data is deduplicated, normalized, and delivered in clean CSV, XLSX, or Google Sheets formatted for direct import into HubSpot, Salesforce, Pipedrive, or Airtable.',
+    },
+    {
+      question: 'What is the difference between data enrichment and lead generation?',
+      answer:
+        'Lead generation sources brand-new accounts and decision-makers matching your ICP from scratch, whereas data enrichment appends missing emails, titles, headcount, and firmographics to an existing company or contact list you already have.',
     },
   ];
 

@@ -7,7 +7,7 @@ export function getAdminNotificationEmail(
   scoreResult: LeadScoreResult,
   leadId: string
 ) {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.vercel.app';
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.kelvyra.in').replace(/\/$/, '');
   const adminLeadUrl = `${siteUrl}/admin/leads/${leadId}`;
 
   const priorityColor =

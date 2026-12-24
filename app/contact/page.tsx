@@ -3,12 +3,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Mail, Globe, MapPin, Clock, ArrowRight, ShieldCheck } from 'lucide-react';
 import QuickContactForm from '@/components/QuickContactForm';
-import { SITE_CONFIG } from '@/lib/config/site';
+import { SITE_CONFIG, SITE_URL } from '@/lib/config/site';
 
 export const metadata: Metadata = {
-  title: 'Contact Our Agency — Web Development & B2B Lead Generation',
+  title: { absolute: 'Contact Kelvyra | Start a Project' },
   description:
-    'Contact Kelvyra for custom Web Development, B2B Lead Generation & Data Research, or ongoing agency retainers. Direct email and scoped proposals within 24 business hours.',
+    'Contact Kelvyra for custom web development or verified B2B lead research. Share your requirements and receive a response within 24 business hours.',
   keywords: [
     'contact Kelvyra',
     'hire web development agency',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
+  const siteUrl = SITE_URL;
   const contactJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [

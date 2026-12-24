@@ -7,6 +7,7 @@ import { ArrowRight, BookOpen } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import BlogCard from '@/components/BlogCard';
 import { FALLBACK_BLOG_POSTS } from '@/lib/content/blog-posts';
+import { SITE_URL } from '@/lib/config/site';
 
 export const metadata: Metadata = {
   title: 'Insights — Web Engineering & B2B Lead Generation',
@@ -58,7 +59,7 @@ export default async function BlogPage() {
     console.warn('Supabase blog fetch failed, using fallback:', error);
   }
 
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
+  const siteUrl = SITE_URL;
   const blogJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [

@@ -1,10 +1,17 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 
+function sanitizeNext(raw: string | null): string {
+  if (!raw || !raw.startsWith('/') || raw.startsWith('//') || raw.includes('\\')) {
+    return '/admin';
+  }
+  return raw;
+}
+
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get('code');
-  const next = searchParams.get('next') || '/admin';
+  const next = sanitizeNext(searchParams.get('next'));
 
   if (code) {
     const supabase = await createClient();
@@ -16,6 +23,5 @@ export async function GET(request: Request) {
     }
   }
 
-  // Redirect to error login page if code exchange fails
-  return NextResponse.redirect(`${origin}/auth/login?error=Exchange+code+failed`);
+  return NextResponse.redirect(`${origin}/auth/login?error=exchange_failed`);
 }

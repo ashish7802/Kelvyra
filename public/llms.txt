@@ -5,44 +5,44 @@
 ## Core Services
 
 ### Web Development
-- [Web Development Overview](https://kelvyra.in/web-development): Custom Next.js, React, TypeScript, and Tailwind CSS engineering for fast, conversion-focused websites and web apps.
-- [Conversion-Focused Business Websites](https://kelvyra.in/services/conversion-focused-websites): Corporate websites engineered for speed, technical SEO, accessibility, and inbound lead capture.
-- [AI Lead Intelligence & Scoring Systems](https://kelvyra.in/services/ai-lead-intelligence-systems): Multi-step intake forms with deterministic 0-100 lead scoring, AI summaries, and automated alerts.
-- [Custom Web Applications & Dashboards](https://kelvyra.in/services/custom-web-applications): Tailored client portals, operational dashboards, and PostgreSQL/Supabase backends with role-based access control.
-- [High-Performance eCommerce Stores](https://kelvyra.in/services/ecommerce-development): Fast online stores with Stripe and Razorpay integration.
-- [Website Redesign & Speed Optimization](https://kelvyra.in/services/website-redesign-optimization): Legacy codebase modernization and Core Web Vitals optimization.
-- [Website Maintenance & Post-Launch Support](https://kelvyra.in/services/maintenance-post-launch-support): Ongoing dependency updates, security reviews, and monitoring.
+- [Web Development Overview](https://www.kelvyra.in/web-development): Custom Next.js, React, TypeScript, and Tailwind CSS engineering for fast, conversion-focused websites and web apps.
+- [Conversion-Focused Business Websites](https://www.kelvyra.in/services/conversion-focused-websites): Corporate websites engineered for speed, technical SEO, accessibility, and inbound lead capture.
+- [AI Lead Intelligence & Scoring Systems](https://www.kelvyra.in/services/ai-lead-intelligence-systems): Multi-step intake forms with deterministic 0-100 lead scoring, AI summaries, and automated alerts.
+- [Custom Web Applications & Dashboards](https://www.kelvyra.in/services/custom-web-applications): Tailored client portals, operational dashboards, and PostgreSQL/Supabase backends with role-based access control.
+- [High-Performance eCommerce Stores](https://www.kelvyra.in/services/ecommerce-development): Fast online stores with Stripe and Razorpay integration.
+- [Website Redesign & Speed Optimization](https://www.kelvyra.in/services/website-redesign-optimization): Legacy codebase modernization and Core Web Vitals optimization.
+- [Website Maintenance & Post-Launch Support](https://www.kelvyra.in/services/maintenance-post-launch-support): Ongoing dependency updates, security reviews, and monitoring.
 
 ### B2B Lead Generation & Data Research
-- [Lead Generation Overview](https://kelvyra.in/lead-generation): Manually researched, multi-step verified B2B decision-maker data delivered in CRM-ready CSV, Excel, or Google Sheets.
-- [Verified B2B Prospect Lists](https://kelvyra.in/services/verified-b2b-prospect-lists): Decision-maker contacts (Founders, CEOs, VPs, Directors) with syntax, MX, and SMTP-verified work emails and LinkedIn profiles.
-- [B2B Data Entry, Cleaning & Formatting](https://kelvyra.in/services/b2b-data-entry-cleaning): Deduplicated, standardized, CRM-ready spreadsheets for HubSpot, Salesforce, Pipedrive, and Airtable.
-- [Contact & Company Data Enrichment](https://kelvyra.in/services/contact-company-enrichment): Appending verified emails, roles, headcount, industry tags, and firmographics to existing account lists.
-- [Custom ICP & Industry-Specific Lead Research](https://kelvyra.in/services/custom-icp-lead-research): Bespoke market and account research built around your Ideal Customer Profile.
+- [Lead Generation Overview](https://www.kelvyra.in/lead-generation): Manually researched, multi-step verified B2B decision-maker data delivered in CRM-ready CSV, Excel, or Google Sheets.
+- [Verified B2B Prospect Lists](https://www.kelvyra.in/services/verified-b2b-prospect-lists): Decision-maker contacts (Founders, CEOs, VPs, Directors) with syntax, MX, and SMTP-verified work emails and LinkedIn profiles.
+- [B2B Data Entry, Cleaning & Formatting](https://www.kelvyra.in/services/b2b-data-entry-cleaning): Deduplicated, standardized, CRM-ready spreadsheets for HubSpot, Salesforce, Pipedrive, and Airtable.
+- [Contact & Company Data Enrichment](https://www.kelvyra.in/services/contact-company-enrichment): Appending verified emails, roles, headcount, industry tags, and firmographics to existing account lists.
+- [Custom ICP & Industry-Specific Lead Research](https://www.kelvyra.in/services/custom-icp-lead-research): Bespoke market and account research built around your Ideal Customer Profile.
 
 ## Key Pages
-- [Home](https://kelvyra.in/)
-- [All Services](https://kelvyra.in/services)
-- [Reference Architectures & Demos](https://kelvyra.in/work)
-- [About Kelvyra](https://kelvyra.in/about)
-- [Insights & Blog](https://kelvyra.in/blog)
-- [Start a Project](https://kelvyra.in/start-a-project)
-- [Contact](https://kelvyra.in/contact)
+- [Home](https://www.kelvyra.in/)
+- [All Services](https://www.kelvyra.in/services)
+- [Reference Architectures & Demos](https://www.kelvyra.in/work)
+- [About Kelvyra](https://www.kelvyra.in/about)
+- [Insights & Blog](https://www.kelvyra.in/blog)
+- [Start a Project](https://www.kelvyra.in/start-a-project)
+- [Contact](https://www.kelvyra.in/contact)
 
 ## Insights
-- [Architecting High-Converting B2B Websites with Next.js](https://kelvyra.in/blog/nextjs-conversion-architecture-b2b)
-- [Why Verified B2B Data Matters More Than Outbound Volume](https://kelvyra.in/blog/verified-b2b-data-hygiene-outbound)
-- [How to Hire a Next.js Web Development Agency in India (2026 Checklist)](https://kelvyra.in/blog/hire-nextjs-web-development-agency-india)
-- [Verified B2B Prospect Lists vs Bulk Scraping Tools: A Practical Comparison](https://kelvyra.in/blog/verified-b2b-prospect-lists-vs-bulk-scraping)
-- [SMTP, MX & Syntax Email Verification Explained for B2B Outbound](https://kelvyra.in/blog/smtp-mx-syntax-email-verification-explained)
-- [B2B Website Redesign Checklist: Speed, Technical SEO & Conversion UX](https://kelvyra.in/blog/b2b-website-redesign-checklist-core-web-vitals)
+- [Architecting High-Converting B2B Websites with Next.js](https://www.kelvyra.in/blog/nextjs-conversion-architecture-b2b)
+- [Why Verified B2B Data Matters More Than Outbound Volume](https://www.kelvyra.in/blog/verified-b2b-data-hygiene-outbound)
+- [How to Hire a Next.js Web Development Agency in India (2026 Checklist)](https://www.kelvyra.in/blog/hire-nextjs-web-development-agency-india)
+- [Verified B2B Prospect Lists vs Bulk Scraping Tools: A Practical Comparison](https://www.kelvyra.in/blog/verified-b2b-prospect-lists-vs-bulk-scraping)
+- [SMTP, MX & Syntax Email Verification Explained for B2B Outbound](https://www.kelvyra.in/blog/smtp-mx-syntax-email-verification-explained)
+- [B2B Website Redesign Checklist: Speed, Technical SEO & Conversion UX](https://www.kelvyra.in/blog/b2b-website-redesign-checklist-core-web-vitals)
 
 ## Entity Facts
 - Legal/Brand Name: Kelvyra
 - Founded: 2026
 - Headquarters: Lucknow, Uttar Pradesh, India
 - Operating Model: Remote worldwide (India & international clients)
-- Contact Email: kelvyra@outlook.com
+- Contact Email: contact@kelvyra.in
 - LinkedIn: https://www.linkedin.com/company/kelvyra/
 - Response SLA: Inquiries acknowledged within 24 business hours
 - Core Stack: Next.js (App Router), React, TypeScript, Tailwind CSS, Supabase (PostgreSQL), Resend, Node.js, Python

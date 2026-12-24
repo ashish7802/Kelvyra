@@ -25,9 +25,9 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             {project.projectType || 'Reference Architecture'}
           </span>
         </div>
-        <h3 className="relative z-10 text-xl sm:text-2xl font-bold text-white mt-3 tracking-tight group-hover:text-[#F8FAFC]">
+        <h2 className="relative z-10 text-xl sm:text-2xl font-bold text-white mt-3 tracking-tight group-hover:text-[#F8FAFC]">
           {project.title}
-        </h3>
+        </h2>
       </div>
 
       {/* Body */}

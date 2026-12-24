@@ -22,7 +22,7 @@ export default function Footer() {
             <p className="text-sm font-semibold text-white">
               Have a project scope or B2B prospect list in mind?
             </p>
-            <p className="text-xs text-[#64748B] mt-0.5">
+            <p className="text-xs text-[#94A3B8] mt-0.5">
               Direct response within 24 business hours. Remote worldwide delivery.
             </p>
           </div>
@@ -50,7 +50,6 @@ export default function Footer() {
             <Link
               href="/"
               className="inline-flex items-center w-fit group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] rounded-lg"
-              aria-label="Kelvyra Home"
             >
               <span className="flex flex-col leading-none select-none">
                 <span className="font-[family-name:var(--font-display)] font-extrabold text-[1.45rem] tracking-[-0.04em] bg-gradient-to-b from-white via-[#F1F5F9] to-[#CBD5E1] bg-clip-text text-transparent transition-opacity group-hover:opacity-95">
@@ -59,17 +58,18 @@ export default function Footer() {
                     .
                   </span>
                 </span>
-                <span className="font-mono text-[8px] font-semibold tracking-[0.38em] uppercase text-[#64748B] group-hover:text-[#94A3B8] transition-colors mt-[3px] pl-[1px]">
+                <span className="font-mono text-[8px] font-semibold tracking-[0.38em] uppercase text-[#94A3B8] group-hover:text-white transition-colors mt-[3px] pl-[1px]">
                   Agency
                 </span>
               </span>
+              <span className="sr-only"> — Home</span>
             </Link>
 
             <p className="text-sm text-[#94A3B8] max-w-sm leading-relaxed mt-1">
               {SITE_CONFIG.tagline}
             </p>
 
-            <div className="flex flex-col gap-2 mt-1 text-xs text-[#64748B]">
+            <div className="flex flex-col gap-2 mt-1 text-xs text-[#94A3B8]">
               <div className="flex items-center gap-2">
                 <MapPin className="w-3.5 h-3.5 text-[#22D3EE] shrink-0" />
                 <span>{SITE_CONFIG.headquarters.formatted}</span>
@@ -189,7 +189,7 @@ export default function Footer() {
                   Terms of Service
                 </Link>
               </li>
-              <li className="pt-2 text-xs text-[#64748B] flex items-start gap-2 leading-relaxed">
+              <li className="pt-2 text-xs text-[#94A3B8] flex items-start gap-2 leading-relaxed">
                 <ShieldCheck className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
                 <span>Zero fake proof, verified data standards, strict confidentiality.</span>
               </li>
@@ -198,7 +198,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#64748B]">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#94A3B8]">
           <p>
             &copy; {SITE_CONFIG.founded} Kelvyra. All rights reserved. Web Development &amp; B2B Lead Generation agency headquartered in Lucknow, India.
           </p>

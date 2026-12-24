@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { ArrowLeft, ArrowRight, CheckCircle2, Mail } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
-import { SITE_CONFIG } from '@/lib/config/site';
+import { SITE_CONFIG, SITE_URL } from '@/lib/config/site';
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
@@ -111,7 +111,7 @@ export default async function ServiceDetailsPage({ params }: ServicePageProps) {
 
   const isLeadGen = service.pillar === 'lead-generation';
   const contactServiceParam = isLeadGen ? 'B2B Lead Generation' : 'Web Development';
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
+  const siteUrl = SITE_URL;
   const canonicalUrl = `${siteUrl}/services/${service.slug}`;
   const pillarPath = isLeadGen ? '/lead-generation' : '/web-development';
   const pillarName = isLeadGen ? 'B2B Lead Generation' : 'Web Development';

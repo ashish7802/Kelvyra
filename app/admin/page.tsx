@@ -6,19 +6,19 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import AdminDashboard from '@/components/AdminDashboard';
 import { getPortfolioProjects } from '@/actions/portfolio';
 import { getMockLeads, getMockActivities, getMockNotes } from '@/lib/storage/mock-leads';
+import type { CrmClient, CrmProject } from '@/actions/crm';
 
-export const revalidate = 0; // Fresh telemetry on every request
+export const revalidate = 0;
 
 export default async function AdminPage() {
   const isConfigured = isSupabaseConfigured();
-
-  // 1. If Supabase is configured, verify real authentication
-  let adminEmail = process.env.ADMIN_EMAIL || 'kelvyra@outlook.com';
+  let adminEmail = process.env.ADMIN_EMAIL || 'ashish@kelvyra.in';
+  let adminRole = 'owner';
 
   if (isConfigured) {
     const supabase = await createClient();
     if (!supabase) {
-      redirect('/auth/login');
+      redirect('/admin/login');
     }
 
     const {
@@ -26,53 +26,68 @@ export default async function AdminPage() {
       error: authError,
     } = await supabase.auth.getUser();
 
-    if (authError || !user) {
-      redirect('/auth/login');
+    if (authError || !user || !user.email) {
+      redirect('/admin/login');
     }
 
-    // Role / Admin Email verification
-    const allowedAdmin = (process.env.ADMIN_EMAIL || 'kelvyra@outlook.com').toLowerCase();
-    if (user.email && user.email.toLowerCase() !== allowedAdmin) {
-      redirect('/?unauthorized=admin_required');
+    const allowedAdmin = (process.env.ADMIN_EMAIL || 'ashish@kelvyra.in').toLowerCase();
+    const isOwnerEmail = user.email.toLowerCase() === allowedAdmin;
+
+    if (!isOwnerEmail) {
+      const { data: profile } = await supabase
+        .from('admin_profiles')
+        .select('role, is_active')
+        .eq('id', user.id)
+        .maybeSingle();
+
+      if (!profile || !profile.is_active || !['owner', 'admin', 'manager'].includes(profile.role)) {
+        redirect('/admin/login?error=unauthorized_email');
+      }
+      adminRole = profile.role;
     }
 
-    adminEmail = user.email || adminEmail;
+    adminEmail = user.email;
   }
 
-  // 2. Fetch leads, activities, and portfolio projects
   let leads: any[] = [];
   let activities: any[] = [];
   let notes: any[] = [];
+  let clients: CrmClient[] = [];
+  let crmProjects: CrmProject[] = [];
+  let serviceRoleMissing = false;
   const projects = await getPortfolioProjects();
 
   if (isConfigured) {
     const adminClient = createAdminClient();
-    if (adminClient) {
+    if (!adminClient) {
+      serviceRoleMissing = true;
+    } else {
       try {
-        const { data: dbLeads } = await adminClient
-          .from('leads')
-          .select('*')
-          .order('created_at', { ascending: false });
-        if (dbLeads) leads = dbLeads;
+        const [dbLeads, dbActivities, dbNotes, dbClients, dbProjects] = await Promise.all([
+          adminClient.from('leads').select('*').order('created_at', { ascending: false }),
+          adminClient
+            .from('lead_activities')
+            .select('*')
+            .order('created_at', { ascending: false })
+            .limit(100),
+          adminClient.from('lead_notes').select('*').order('created_at', { ascending: false }),
+          adminClient.from('clients').select('*').order('created_at', { ascending: false }),
+          adminClient
+            .from('client_projects')
+            .select('*')
+            .order('created_at', { ascending: false }),
+        ]);
 
-        const { data: dbActivities } = await adminClient
-          .from('lead_activities')
-          .select('*')
-          .order('created_at', { ascending: false })
-          .limit(100);
-        if (dbActivities) activities = dbActivities;
-
-        const { data: dbNotes } = await adminClient
-          .from('lead_notes')
-          .select('*')
-          .order('created_at', { ascending: false });
-        if (dbNotes) notes = dbNotes;
+        if (dbLeads.data) leads = dbLeads.data;
+        if (dbActivities.data) activities = dbActivities.data;
+        if (dbNotes.data) notes = dbNotes.data;
+        if (dbClients.data) clients = dbClients.data as CrmClient[];
+        if (dbProjects.data) crmProjects = dbProjects.data as CrmProject[];
       } catch (err) {
         console.error('Error fetching admin data from Supabase:', err);
       }
     }
   } else {
-    // Dynamic interactive fallback data from local memory store
     leads = getMockLeads();
     activities = getMockActivities();
     notes = getMockNotes();
@@ -82,8 +97,12 @@ export default async function AdminPage() {
     <AdminDashboard
       initialLeads={leads}
       initialProjects={projects}
+      initialClients={clients}
+      initialCrmProjects={crmProjects}
       adminEmail={adminEmail}
+      adminRole={adminRole}
       isDemoMode={!isConfigured}
+      serviceRoleMissing={serviceRoleMissing}
       initialActivities={activities}
       initialNotes={notes}
     />

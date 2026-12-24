@@ -26,8 +26,8 @@ This guide details the exact steps to configure, deploy, and verify the Kelvyra 
 1. Go to **Authentication** > **Providers** > **Email**.
 2. Ensure **Email provider** is enabled.
 3. In **Authentication** > **Users**, click **Add user** > **Create user**.
-4. Enter the email matching your admin address (e.g., `kelvyra@outlook.com`) and assign a secure password.
-5. In your environment variables, configure `ADMIN_EMAIL=kelvyra@outlook.com`.
+4. Enter the email matching your admin address (e.g., `contact@kelvyra.in`) and assign a secure password.
+5. In your environment variables, configure `ADMIN_EMAIL=contact@kelvyra.in`.
 
 ---
 
@@ -64,7 +64,7 @@ The app is designed with a resilient fallback system: it will build and run imme
 | `SUPABASE_SERVICE_ROLE_KEY` | Production, Preview, Dev | Server-only admin key (never prefix with NEXT_PUBLIC) | `eyJhbGci...` (Server Secret) |
 | `RESEND_API_KEY` | Production, Preview, Dev | Resend transactional email key | `re_xxxxxxxxxxxx` |
 | `RESEND_FROM_EMAIL` | Production, Preview, Dev | Sender email address | `Kelvyra Studio <notifications@kelvyra.com>` |
-| `ADMIN_EMAIL` | Production, Preview, Dev | Authorized administrator login address | `kelvyra@outlook.com` |
+| `ADMIN_EMAIL` | Production, Preview, Dev | Authorized administrator login address | `contact@kelvyra.in` |
 | `GEMINI_API_KEY` | Optional (Production) | Server-side Gemini API key for automated lead briefing | Server Secret |
 | `NEXT_PUBLIC_SITE_URL` | Production | Canonical site URL | `https://kelvyra.vercel.app` |
 

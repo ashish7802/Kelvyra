@@ -3,12 +3,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Code2, Database, ShieldCheck, Zap, Mail } from 'lucide-react';
 import ServiceCard from '@/components/ServiceCard';
-import { SITE_CONFIG } from '@/lib/config/site';
+import { SITE_CONFIG, SITE_URL } from '@/lib/config/site';
 
 export const metadata: Metadata = {
-  title: 'Services — Web Development & B2B Lead Generation Agency',
+  title: { absolute: 'Web & B2B Data Services | Kelvyra' },
   description:
-    'Explore Kelvyra’s dual-vertical agency services: custom Next.js Web Development, full-stack web applications, and verified B2B Lead Generation & Data Research (prospect lists, enrichment, and CRM-ready formatting).',
+    "Explore Kelvyra's custom Next.js websites, web applications, eCommerce development and verified B2B lead research services.",
   keywords: [
     'web development services',
     'B2B lead generation services',
@@ -74,7 +74,7 @@ const STANDARDS = [
 ];
 
 export default function ServicesPage() {
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
+  const siteUrl = SITE_URL;
   const webServices = SITE_CONFIG.services.filter(
     (s) => s.pillar === 'web-development'
   );

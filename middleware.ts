@@ -63,8 +63,20 @@ export async function middleware(request: NextRequest) {
     // Supabase unreachable or invalid credentials
   }
 
-  const adminEmail = (process.env.ADMIN_EMAIL || 'kelvyra@outlook.com').toLowerCase();
-  const isAuthorized = user && user.email && user.email.toLowerCase() === adminEmail;
+  const adminEmail = (process.env.ADMIN_EMAIL || 'ashish@kelvyra.in').toLowerCase();
+  const isOwnerEmail = Boolean(user?.email && user.email.toLowerCase() === adminEmail);
+
+  let isAuthorized = isOwnerEmail;
+  if (!isAuthorized && user) {
+    const { data: profile } = await supabase
+      .from('admin_profiles')
+      .select('role, is_active')
+      .eq('id', user.id)
+      .maybeSingle();
+    if (profile && profile.is_active && ['owner', 'admin', 'manager'].includes(profile.role)) {
+      isAuthorized = true;
+    }
+  }
 
   if (!user || !isAuthorized) {
     const url = request.nextUrl.clone();

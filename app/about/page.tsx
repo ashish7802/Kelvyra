@@ -12,12 +12,12 @@ import {
   Clock,
   Mail,
 } from 'lucide-react';
-import { SITE_CONFIG } from '@/lib/config/site';
+import { SITE_CONFIG, SITE_URL } from '@/lib/config/site';
 
 export const metadata: Metadata = {
-  title: 'About Our Agency — Web Development & B2B Lead Generation',
+  title: { absolute: 'About Kelvyra | Web & B2B Data Agency' },
   description:
-    'Kelvyra is an independent Web Development and B2B Lead Generation agency headquartered in Lucknow, Uttar Pradesh, India. We engineer high-converting web platforms and deliver verified decision-maker data for global B2B organizations.',
+    'Meet Kelvyra, a Lucknow-based agency building custom web platforms and delivering verified B2B data research for global businesses.',
   keywords: [
     'about Kelvyra',
     'digital growth agency',
@@ -74,7 +74,7 @@ const PRINCIPLES = [
 ];
 
 export default function AboutPage() {
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://kelvyra.in').replace(/\/$/, '');
+  const siteUrl = SITE_URL;
   const aboutJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
