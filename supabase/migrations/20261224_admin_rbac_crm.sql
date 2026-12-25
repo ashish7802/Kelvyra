@@ -57,17 +57,17 @@ CREATE INDEX IF NOT EXISTS idx_client_projects_client_id ON public.client_projec
 DROP TRIGGER IF EXISTS set_admin_profiles_updated_at ON public.admin_profiles;
 CREATE TRIGGER set_admin_profiles_updated_at
     BEFORE UPDATE ON public.admin_profiles
-    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+    FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
 DROP TRIGGER IF EXISTS set_clients_updated_at ON public.clients;
 CREATE TRIGGER set_clients_updated_at
     BEFORE UPDATE ON public.clients
-    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+    FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
 DROP TRIGGER IF EXISTS set_client_projects_updated_at ON public.client_projects;
 CREATE TRIGGER set_client_projects_updated_at
     BEFORE UPDATE ON public.client_projects
-    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+    FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
 -- 6. Strict RBAC Helper Function
 CREATE OR REPLACE FUNCTION public.is_kelvyra_admin()
