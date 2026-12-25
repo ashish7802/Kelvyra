@@ -13,7 +13,8 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import LeadFlowVisual from '@/components/LeadFlowVisual';
-import ProjectCard from '@/components/ProjectCard';
+import PortfolioShowcase from '@/components/PortfolioShowcase';
+import LeadIntelligenceShowcase from '@/components/LeadIntelligenceShowcase';
 import ProcessSection from '@/components/ProcessSection';
 import FaqAccordion from '@/components/FaqAccordion';
 import SpatialHeroVisual from '@/components/SpatialHeroVisual';
@@ -397,18 +398,14 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
-            {SITE_CONFIG.verifiedProjects.map((project, idx) => (
-              <TiltCard3D
-                key={project.id}
-                accent={idx % 2 === 0 ? 'cyan' : 'emerald'}
-                maxTilt={4}
-                className="rounded-2xl overflow-hidden"
-              >
-                <ProjectCard project={project} />
-              </TiltCard3D>
-            ))}
-          </div>
+          <PortfolioShowcase projects={SITE_CONFIG.verifiedProjects} />
+        </div>
+      </section>
+
+      {/* 5B. INTERACTIVE B2B LEAD INTELLIGENCE SHOWCASE (SYNTHETIC DEMO) */}
+      <section className="section-band py-24">
+        <div className="site-container">
+          <LeadIntelligenceShowcase />
         </div>
       </section>
 

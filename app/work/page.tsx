@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, ShieldCheck, Layers, Workflow, CheckCircle2 } from 'lucide-react';
-import ProjectCard from '@/components/ProjectCard';
+import PortfolioShowcase from '@/components/PortfolioShowcase';
 import { getPortfolioProjects } from '@/actions/portfolio';
 import { SITE_URL } from '@/lib/config/site';
 
@@ -107,14 +107,10 @@ export default async function WorkPage() {
         </div>
       </section>
 
-      {/* Projects Grid */}
+      {/* Projects Showcase */}
       <section className="py-20 md:py-24">
         <div className="site-container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
+          <PortfolioShowcase projects={projects} />
         </div>
       </section>
 

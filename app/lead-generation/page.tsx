@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Database, Mail, PhoneCall, Table2 } from 'lucide-react';
 import ServiceCard from '@/components/ServiceCard';
+import LeadIntelligenceShowcase from '@/components/LeadIntelligenceShowcase';
 import { SITE_CONFIG, SITE_URL } from '@/lib/config/site';
 
 export const metadata: Metadata = {
@@ -220,6 +221,13 @@ export default function LeadGenerationPage() {
               <ServiceCard key={service.id} service={service} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Interactive B2B Lead Intelligence Showcase (Synthetic Demo Data) */}
+      <section className="py-20 md:py-24 border-t border-white/[0.07]">
+        <div className="site-container">
+          <LeadIntelligenceShowcase />
         </div>
       </section>
 

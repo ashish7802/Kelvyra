@@ -46,6 +46,7 @@ export default function LeadIntakeForm() {
     website_confirm: '',
   });
 
+  const [customServiceText, setCustomServiceText] = useState('');
   const [formLoadedAt, setFormLoadedAt] = useState<number>(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -74,7 +75,17 @@ export default function LeadIntakeForm() {
 
     if (currentStep === 1) {
       if (formData.serviceInterests.length === 0) {
-        newErrors.serviceInterests = 'Please select at least one service category.';
+        newErrors.serviceInterests = 'Please select at least one service category or Custom Requirement.';
+      }
+      if (
+        formData.serviceInterests.includes('Custom Requirement') &&
+        customServiceText.trim().length > 0 &&
+        formData.projectDescription.trim().length === 0
+      ) {
+        setFormData(prev => ({
+          ...prev,
+          projectDescription: customServiceText.trim(),
+        }));
       }
     } else if (currentStep === 2) {
       if (!formData.budgetRange) {
@@ -268,10 +279,10 @@ export default function LeadIntakeForm() {
                         : 'bg-[#111827] border-[#1F2937] hover:border-[#374151]'
                     }`}
                   >
-                    <div className="flex items-center justify-between mb-1.5">
+                    <div className="flex items-center justify-between gap-3 mb-1.5">
                       <span className="text-sm font-bold text-white">{service.title}</span>
                       <div
-                        className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${
+                        className={`w-5 h-5 shrink-0 rounded-md border flex items-center justify-center transition-colors ${
                           isSelected
                             ? 'bg-[#06B6D4] border-[#06B6D4] text-white'
                             : 'border-[#374151] bg-[#0E1526]'
@@ -284,6 +295,59 @@ export default function LeadIntakeForm() {
                   </button>
                 );
               })}
+
+              {/* Custom Requirement Option */}
+              {(() => {
+                const isCustomSelected = formData.serviceInterests.includes('Custom Requirement');
+                return (
+                  <div
+                    className={`sm:col-span-2 rounded-xl border transition-all ${
+                      isCustomSelected
+                        ? 'bg-[#0D1E22] border-[#10B981] shadow-md shadow-[#10B981]/10'
+                        : 'bg-[#111827]/70 border-dashed border-[#334155] hover:border-[#06B6D4]/60'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => toggleService('Custom Requirement')}
+                      className="w-full text-left p-4 cursor-pointer"
+                    >
+                      <div className="flex items-center justify-between gap-3 mb-1">
+                        <span className="text-sm font-bold text-white">
+                          Other / Custom Project Requirement
+                        </span>
+                        <div
+                          className={`w-5 h-5 shrink-0 rounded-md border flex items-center justify-center transition-colors ${
+                            isCustomSelected
+                              ? 'bg-[#10B981] border-[#10B981] text-white'
+                              : 'border-[#374151] bg-[#0E1526]'
+                          }`}
+                        >
+                          {isCustomSelected && <CheckCircle2 className="w-3.5 h-3.5" />}
+                        </div>
+                      </div>
+                      <p className="text-xs text-[#94A3B8]">
+                        Have a unique idea or custom scope? Tell us directly in your own words.
+                      </p>
+                    </button>
+
+                    {isCustomSelected && (
+                      <div className="px-4 pb-4">
+                        <input
+                          type="text"
+                          value={customServiceText}
+                          onChange={e => setCustomServiceText(e.target.value)}
+                          placeholder="Briefly describe what you want to build or need..."
+                          className="form-input-custom text-sm py-2.5"
+                        />
+                        <p className="text-[11px] text-[#64748B] mt-1.5">
+                          We&apos;ll carry this straight into your project brief on Step 3.
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
             </div>
           </div>
         )}
