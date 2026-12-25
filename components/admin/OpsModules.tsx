@@ -57,6 +57,12 @@ export function AnalyticsModule({
   const paid = invoices.filter((i) => i.status === 'paid').reduce((s, i) => s + Number(i.total_amount || 0), 0);
   const exp = expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
 
+  const csvCell = (val: unknown) => {
+    let s = String(val ?? '');
+    if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+    return `"${s.replace(/"/g, '""')}"`;
+  };
+
   const exportReport = () => {
     const rows = [
       ['Metric', 'Value'],
@@ -69,7 +75,7 @@ export function AnalyticsModule({
       ['Total Expenses', `${currency} ${exp}`],
       ['Net Cashflow', `${currency} ${paid - exp}`],
     ]
-      .map((r) => r.join(','))
+      .map((r) => r.map(csvCell).join(','))
       .join('\n');
     const blob = new Blob([rows], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);

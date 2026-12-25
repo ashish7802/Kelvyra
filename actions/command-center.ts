@@ -44,7 +44,9 @@ const AdminCreateLeadSchema = z.object({
   referral_source: z.string().trim().optional().nullable(),
   location: z.string().trim().optional().nullable(),
   assigned_to: z.string().trim().optional().nullable(),
-  status: z.string().default('new'),
+  status: z
+    .enum(['new', 'contacted', 'qualified', 'proposal_sent', 'won', 'lost', 'disqualified'])
+    .default('new'),
 });
 
 export async function createLeadAdminAction(input: unknown) {
@@ -127,21 +129,36 @@ export async function createLeadAdminAction(input: unknown) {
   return { success: true, lead: data as LeadItem, message: 'Lead created.' };
 }
 
+const ALLOWED_LEAD_STATUSES = new Set([
+  'new',
+  'contacted',
+  'qualified',
+  'proposal_sent',
+  'won',
+  'lost',
+  'disqualified',
+]);
+
 export async function bulkUpdateLeadStatusAction(ids: string[], status: LeadStatus) {
   const auth = await verifyAdminSession();
   if (!auth.authorized) return { success: false, message: auth.error || 'Unauthorized' };
   if (!ids.length) return { success: false, message: 'No leads selected.' };
+  if (!ALLOWED_LEAD_STATUSES.has(status)) {
+    return { success: false, message: 'Invalid lead status.' };
+  }
+  const safeIds = ids.filter((id) => typeof id === 'string' && id.trim() !== '').slice(0, 200);
+  if (!safeIds.length) return { success: false, message: 'No valid lead IDs provided.' };
 
-  if (!isSupabaseConfigured()) return { success: true, message: `Updated ${ids.length} leads (preview).` };
+  if (!isSupabaseConfigured()) return { success: true, message: `Updated ${safeIds.length} leads (preview).` };
 
   const supabase = createAdminClient();
   if (!supabase) return { success: false, message: dbMissingError() };
 
-  const { error } = await supabase.from('leads').update({ status }).in('id', ids);
+  const { error } = await supabase.from('leads').update({ status }).in('id', safeIds);
   if (error) return { success: false, message: error.message };
 
   revalidatePath('/admin');
-  return { success: true, message: `Updated ${ids.length} leads to ${status.replace('_', ' ')}.` };
+  return { success: true, message: `Updated ${safeIds.length} leads to ${status.replace('_', ' ')}.` };
 }
 
 // ============================================================================

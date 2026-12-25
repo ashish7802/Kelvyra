@@ -48,42 +48,51 @@ export default function FinanceModule({
 
   const getClient = (id?: string | null) => clients.find((c) => c.id === id);
 
+  const escapeHtml = (value: unknown) =>
+    String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
   const handlePrintInvoice = (inv: InvoiceItem) => {
     const client = getClient(inv.client_id);
     const rows = (inv.line_items || [])
       .map(
         (li) =>
           `<tr>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0">${li.description}</td>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;text-align:right">${li.qty}</td>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;text-align:right">${formatMoney(li.rate, inv.currency)}</td>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;text-align:right">${formatMoney(li.qty * li.rate, inv.currency)}</td>
+            <td style="padding:10px;border-bottom:1px solid #e2e8f0">${escapeHtml(li.description)}</td>
+            <td style="padding:10px;border-bottom:1px solid #e2e8f0;text-align:right">${escapeHtml(li.qty)}</td>
+            <td style="padding:10px;border-bottom:1px solid #e2e8f0;text-align:right">${escapeHtml(formatMoney(li.rate, inv.currency))}</td>
+            <td style="padding:10px;border-bottom:1px solid #e2e8f0;text-align:right">${escapeHtml(formatMoney(li.qty * li.rate, inv.currency))}</td>
           </tr>`
       )
       .join('');
 
-    const win = window.open('', '_blank', 'width=820,height=900');
+    const win = window.open('', '_blank', 'width=820,height=900,noopener,noreferrer');
     if (!win) return;
-    win.document.write(`<!doctype html><html><head><title>Invoice ${inv.invoice_number}</title></head>
+    win.opener = null;
+    win.document.write(`<!doctype html><html><head><title>Invoice ${escapeHtml(inv.invoice_number)}</title></head>
       <body style="font-family:system-ui,-apple-system,sans-serif;padding:40px;color:#0f172a;max-width:760px;margin:auto">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:32px">
           <div>
-            <h1 style="margin:0;font-size:28px">${settings.company_name}.</h1>
-            <p style="margin:4px 0;color:#475569;font-size:13px">${settings.address}</p>
-            <p style="margin:0;color:#475569;font-size:13px">${settings.contact_email} &bull; ${settings.website_url}</p>
+            <h1 style="margin:0;font-size:28px">${escapeHtml(settings.company_name)}.</h1>
+            <p style="margin:4px 0;color:#475569;font-size:13px">${escapeHtml(settings.address)}</p>
+            <p style="margin:0;color:#475569;font-size:13px">${escapeHtml(settings.contact_email)} &bull; ${escapeHtml(settings.website_url)}</p>
           </div>
           <div style="text-align:right">
             <h2 style="margin:0;font-size:18px;letter-spacing:0.08em;color:#0284c7">INVOICE</h2>
-            <p style="margin:6px 0 0;font-family:monospace;font-size:14px">${inv.invoice_number}</p>
-            <p style="margin:4px 0 0;font-size:12px;color:#64748b">Issued: ${formatDate(inv.issue_date)}</p>
-            ${inv.due_date ? `<p style="margin:2px 0 0;font-size:12px;color:#64748b">Due: ${formatDate(inv.due_date)}</p>` : ''}
+            <p style="margin:6px 0 0;font-family:monospace;font-size:14px">${escapeHtml(inv.invoice_number)}</p>
+            <p style="margin:4px 0 0;font-size:12px;color:#64748b">Issued: ${escapeHtml(formatDate(inv.issue_date))}</p>
+            ${inv.due_date ? `<p style="margin:2px 0 0;font-size:12px;color:#64748b">Due: ${escapeHtml(formatDate(inv.due_date))}</p>` : ''}
           </div>
         </div>
         <div style="margin-bottom:28px;padding:16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px">
           <div style="font-size:11px;text-transform:uppercase;color:#64748b;margin-bottom:4px">Bill To</div>
-          <div style="font-weight:700">${client?.full_name || 'Client'}</div>
-          ${client?.company_name ? `<div style="font-size:13px">${client.company_name}</div>` : ''}
-          ${client?.email ? `<div style="font-size:13px;color:#475569">${client.email}</div>` : ''}
+          <div style="font-weight:700">${escapeHtml(client?.full_name || 'Client')}</div>
+          ${client?.company_name ? `<div style="font-size:13px">${escapeHtml(client.company_name)}</div>` : ''}
+          ${client?.email ? `<div style="font-size:13px;color:#475569">${escapeHtml(client.email)}</div>` : ''}
         </div>
         <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:24px">
           <thead>
@@ -97,11 +106,11 @@ export default function FinanceModule({
           <tbody>${rows}</tbody>
         </table>
         <div style="margin-left:auto;max-width:260px;font-size:14px">
-          <div style="display:flex;justify-content:space-between;padding:6px 0"><span>Subtotal</span><span>${formatMoney(inv.subtotal, inv.currency)}</span></div>
-          <div style="display:flex;justify-content:space-between;padding:6px 0"><span>Tax (${inv.tax_rate}%)</span><span>${formatMoney(inv.subtotal * (inv.tax_rate / 100), inv.currency)}</span></div>
-          <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:2px solid #0f172a;font-weight:800;font-size:16px"><span>Total</span><span>${formatMoney(inv.total_amount, inv.currency)}</span></div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0"><span>Subtotal</span><span>${escapeHtml(formatMoney(inv.subtotal, inv.currency))}</span></div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0"><span>Tax (${escapeHtml(inv.tax_rate)}%)</span><span>${escapeHtml(formatMoney(inv.subtotal * (inv.tax_rate / 100), inv.currency))}</span></div>
+          <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:2px solid #0f172a;font-weight:800;font-size:16px"><span>Total</span><span>${escapeHtml(formatMoney(inv.total_amount, inv.currency))}</span></div>
         </div>
-        ${inv.notes ? `<p style="margin-top:32px;font-size:12px;color:#475569;border-top:1px solid #e2e8f0;padding-top:12px">${inv.notes}</p>` : ''}
+        ${inv.notes ? `<p style="margin-top:32px;font-size:12px;color:#475569;border-top:1px solid #e2e8f0;padding-top:12px">${escapeHtml(inv.notes)}</p>` : ''}
         <script>window.print();</script>
       </body></html>`);
     win.document.close();
