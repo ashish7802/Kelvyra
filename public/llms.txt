@@ -1,6 +1,6 @@
 # Kelvyra
 
-> Kelvyra is a digital growth agency based in Lucknow, Uttar Pradesh, India, specializing in custom Next.js Web Development and verified B2B Lead Generation & Data Research for businesses worldwide.
+> Kelvyra is a remote Web Development & B2B Lead Generation team headquartered in Lucknow, Uttar Pradesh, India, building custom Next.js web platforms and delivering verified decision-maker prospect data for clients in India and worldwide.
 
 ## Core Services
 
@@ -20,6 +20,12 @@
 - [Contact & Company Data Enrichment](https://www.kelvyra.in/services/contact-company-enrichment): Appending verified emails, roles, headcount, industry tags, and firmographics to existing account lists.
 - [Custom ICP & Industry-Specific Lead Research](https://www.kelvyra.in/services/custom-icp-lead-research): Bespoke market and account research built around your Ideal Customer Profile.
 
+## Target Clients
+- B2B service firms, consultancies, agencies, and SaaS teams
+- Founders, sales operations teams, SDRs, and revenue teams needing verified outbound data
+- Operational teams requiring custom client portals, dashboards, or web applications
+- Product brands and specialized retailers launching or modernizing eCommerce platforms
+
 ## Key Pages
 - [Home](https://www.kelvyra.in/)
 - [All Services](https://www.kelvyra.in/services)
@@ -37,13 +43,16 @@
 - [SMTP, MX & Syntax Email Verification Explained for B2B Outbound](https://www.kelvyra.in/blog/smtp-mx-syntax-email-verification-explained)
 - [B2B Website Redesign Checklist: Speed, Technical SEO & Conversion UX](https://www.kelvyra.in/blog/b2b-website-redesign-checklist-core-web-vitals)
 
-## Entity Facts
-- Legal/Brand Name: Kelvyra
-- Founded: 2026
-- Headquarters: Lucknow, Uttar Pradesh, India
-- Operating Model: Remote worldwide (India & international clients)
+## Contact & Entity Facts
+- Brand Name: Kelvyra
+- Website: https://www.kelvyra.in
 - Contact Email: contact@kelvyra.in
+- Contact Page: https://www.kelvyra.in/contact
+- Project Intake: https://www.kelvyra.in/start-a-project
 - LinkedIn: https://www.linkedin.com/company/kelvyra/
+- Founded: 2026
+- Location: Lucknow, Uttar Pradesh, India
+- Operating Model: Remote worldwide (India & international clients)
 - Response SLA: Inquiries acknowledged within 24 business hours
 - Core Stack: Next.js (App Router), React, TypeScript, Tailwind CSS, Supabase (PostgreSQL), Resend, Node.js, Python
 - Languages: English, Hindi
