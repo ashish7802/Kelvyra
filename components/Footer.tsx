@@ -157,7 +157,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/blog" className="hover:text-white transition-colors">
-                  Insights
+                  Blog &amp; Insights
                 </Link>
               </li>
               <li>
