@@ -139,9 +139,13 @@ export async function submitProjectInquiry(
 
     const supabase = createAdminClient();
     if (!supabase) {
+      console.error(
+        'Supabase admin client unavailable. Check that SUPABASE_SERVICE_ROLE_KEY is set in the server environment.'
+      );
       return {
         success: false,
-        message: 'Database service is currently initializing. Please contact us directly at contact@kelvyra.in.',
+        message:
+          'Server database credentials are missing. Please configure SUPABASE_SERVICE_ROLE_KEY in .env.local and restart the development server, or contact contact@kelvyra.in.',
       };
     }
 
