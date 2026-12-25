@@ -146,6 +146,18 @@ export default function RootLayout({
         email: SITE_CONFIG.contact.email,
         sameAs: [SITE_CONFIG.contact.linkedin],
         foundingDate: SITE_CONFIG.founded,
+        founder: {
+          '@type': 'Person',
+          name: 'Ashish Yadav',
+          jobTitle: 'Founder, Kelvyra',
+          image: `${siteUrl}/founder-ashish-yadav.jpg`,
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: SITE_CONFIG.headquarters.city,
+            addressRegion: SITE_CONFIG.headquarters.state,
+            addressCountry: 'IN',
+          },
+        },
         knowsAbout: [
           'Web Development',
           'Custom Web Applications',
@@ -168,7 +180,7 @@ export default function RootLayout({
           contactType: 'sales',
           email: SITE_CONFIG.contact.email,
           url: `${siteUrl}/contact`,
-          areaServed: 'Worldwide',
+          areaServed: 'India',
           availableLanguage: ['English', 'Hindi'],
         },
       },
@@ -195,7 +207,7 @@ export default function RootLayout({
             },
           })),
         },
-        areaServed: 'Worldwide',
+        areaServed: 'India',
         knowsAbout: [
           'Next.js',
           'React',

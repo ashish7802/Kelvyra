@@ -251,3 +251,48 @@ ON CONFLICT (id) DO UPDATE SET
     technologies = EXCLUDED.technologies,
     featured = EXCLUDED.featured,
     published = EXCLUDED.published;
+
+
+-- ==============================================================================
+-- TABLE: blog
+-- CMS table for SEO/AEO blog articles managed via /admin -> Blog
+-- ==============================================================================
+CREATE TABLE IF NOT EXISTS blog (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    slug TEXT UNIQUE NOT NULL,
+    title TEXT NOT NULL,
+    excerpt TEXT NOT NULL DEFAULT '',
+    content TEXT NOT NULL DEFAULT '',
+    category TEXT NOT NULL DEFAULT 'Web Development',
+    author TEXT NOT NULL DEFAULT 'Ashish Yadav',
+    reading_time_mins INTEGER NOT NULL DEFAULT 5 CHECK (reading_time_mins >= 1),
+    featured BOOLEAN NOT NULL DEFAULT false,
+    published BOOLEAN NOT NULL DEFAULT true,
+    published_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_blog_published_at ON blog(published_at DESC);
+CREATE INDEX IF NOT EXISTS idx_blog_slug ON blog(slug);
+
+DROP TRIGGER IF EXISTS set_blog_updated_at ON blog;
+CREATE TRIGGER set_blog_updated_at
+    BEFORE UPDATE ON blog
+    FOR EACH ROW
+    EXECUTE FUNCTION update_updated_at_column();
+
+ALTER TABLE blog ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Allow public read on published blog posts" ON blog;
+CREATE POLICY "Allow public read on published blog posts"
+    ON blog
+    FOR SELECT
+    USING (published = true);
+
+DROP POLICY IF EXISTS "Allow authenticated admin full access on blog" ON blog;
+CREATE POLICY "Allow authenticated admin full access on blog"
+    ON blog
+    FOR ALL
+    TO authenticated
+    USING (true)
+    WITH CHECK (true);

@@ -75,7 +75,7 @@ export default function HomePage() {
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.1] text-[11px] font-mono uppercase tracking-[0.12em] text-[#CBD5E1] mb-7">
                 <span className="w-2 h-2 rounded-full bg-[#10B981] shadow-[0_0_8px_rgba(16,185,129,0.85)]" />
-                <span>Lucknow, IN &middot; Working Worldwide</span>
+                <span>Lucknow, UP &middot; India Only</span>
               </div>
 
               <h1 className="text-[2.15rem] sm:text-5xl lg:text-[4.15rem] font-extrabold tracking-[-0.038em] text-white leading-[1.06] mb-6">
@@ -114,7 +114,7 @@ export default function HomePage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Globe className="w-3.5 h-3.5 text-[#22D3EE] shrink-0" />
-                  <span>Remote Global Delivery</span>
+                  <span>India Only (No International Clients)</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#34D399] shrink-0" />

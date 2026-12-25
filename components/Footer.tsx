@@ -23,7 +23,7 @@ export default function Footer() {
               Have a project scope or B2B prospect list in mind?
             </p>
             <p className="text-xs text-[#94A3B8] mt-0.5">
-              Direct response within 24 business hours. Remote worldwide delivery.
+              Direct response within 24 business hours. Available exclusively for businesses in India (no international clients).
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -76,7 +76,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <Clock className="w-3.5 h-3.5 text-[#22D3EE] shrink-0" />
-                <span>Working remotely across India &amp; worldwide</span>
+                <span>Exclusively serving businesses in India (no international projects)</span>
               </div>
             </div>
 

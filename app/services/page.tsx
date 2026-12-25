@@ -254,6 +254,37 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* Flexible, Project-Based Pricing (no separate pricing page or fixed tiers) */}
+      <section id="pricing" className="section-band py-20 md:py-24 scroll-mt-24">
+        <div className="site-container">
+          <div className="card-studio p-8 sm:p-12 lg:p-14 border-[#06B6D4]/25">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-8">
+                <span className="agency-eyebrow mb-4">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
+                  Custom Quotations
+                </span>
+                <h2 className="text-2xl sm:text-4xl font-extrabold text-white mt-3 mb-4 tracking-tight">
+                  Flexible, Project-Based Pricing
+                </h2>
+                <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed max-w-2xl mb-4">
+                  Every business has unique requirements. At Kelvyra, project pricing is based on scope, complexity, features, integrations, and development requirements.
+                </p>
+                <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed max-w-2xl">
+                  Share your project details with us, and we will provide a customized quotation based on your specific needs. Available exclusively for businesses in India — we do not take on international projects.
+                </p>
+              </div>
+              <div className="lg:col-span-4 flex lg:justify-end">
+                <Link href="/contact" className="btn-primary px-7 py-3.5 text-sm sm:text-base w-full sm:w-auto justify-center">
+                  <span>Get a Custom Quote</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Closing CTA */}
       <section className="pb-24">
         <div className="site-container">

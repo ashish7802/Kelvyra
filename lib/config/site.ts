@@ -90,7 +90,7 @@ export const SITE_CONFIG = {
     state: 'Uttar Pradesh',
     country: 'India',
     formatted: 'Lucknow, Uttar Pradesh, India',
-    workingModel: 'Based in Lucknow and working remotely with clients across India and worldwide.',
+    workingModel: 'Based in Lucknow, Kelvyra serves businesses exclusively in India. We do not offer international or worldwide services.',
   },
   contact: {
     email: 'contact@kelvyra.in',
@@ -587,7 +587,7 @@ export const SITE_CONFIG = {
     {
       question: 'Where is Kelvyra based and how do you work with clients?',
       answer:
-        'Kelvyra is headquartered in Lucknow, Uttar Pradesh, India. We work remotely with businesses across India and internationally. Communication is conducted via email and asynchronous project boards, with all inquiries acknowledged within 24 business hours.',
+        'Kelvyra is headquartered in Lucknow, Uttar Pradesh, India, and works exclusively with businesses in India. We do not take on international or worldwide projects. Communication is conducted via email and asynchronous project boards, with all inquiries acknowledged within 24 business hours.',
       category: 'working-model',
     },
     {

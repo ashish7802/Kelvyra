@@ -127,7 +127,7 @@ export default async function ServiceDetailsPage({ params }: ServicePageProps) {
     {
       question: `Who is ${service.title} best suited for?`,
       answer: service.targetAudience
-        ? `${service.targetAudience} All work is custom-scoped remotely for clients in India and worldwide.`
+        ? `${service.targetAudience} All work is custom-scoped remotely for businesses across India.`
         : 'Growing B2B teams, founders, and service businesses seeking reliable, custom-scoped execution.',
     },
     {
@@ -154,7 +154,7 @@ export default async function ServiceDetailsPage({ params }: ServicePageProps) {
           url: siteUrl,
           email: SITE_CONFIG.contact.email,
         },
-        areaServed: ['India', 'Worldwide'],
+        areaServed: 'India',
         audience: service.targetAudience
           ? {
               '@type': 'BusinessAudience',

@@ -101,7 +101,7 @@ export default function LeadGenerationPage() {
           name: SITE_CONFIG.name,
           url: siteUrl,
         },
-        areaServed: ['India', 'Worldwide'],
+        areaServed: 'India',
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: 'B2B Lead Generation Services',

@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
-import BlogCard from '@/components/BlogCard';
+import BlogExplorer from '@/components/BlogExplorer';
 import { FALLBACK_BLOG_POSTS } from '@/lib/content/blog-posts';
 import { SITE_URL } from '@/lib/config/site';
 
@@ -114,11 +114,7 @@ export default async function BlogPage() {
 
       <section className="py-20">
         <div className="site-container">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
-            {posts.map((post) => (
-              <BlogCard key={post.id} post={post} />
-            ))}
-          </div>
+          <BlogExplorer posts={posts} />
 
           <div className="agency-cta-panel p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
             <div>

@@ -35,6 +35,7 @@ import {
   Globe,
   Calendar,
   Sparkles,
+  FileText,
 } from 'lucide-react';
 import { createClientBrowser } from '@/lib/supabase/client';
 import { updateLeadStatusAction, addLeadNoteAction } from '@/actions/admin-leads';
@@ -69,6 +70,8 @@ import {
   updateAgencySettingsAction,
 } from '@/actions/command-center';
 import { upsertPortfolioProject, deletePortfolioProject } from '@/actions/portfolio';
+import type { AdminBlogPost } from '@/actions/blog';
+import BlogModule from '@/components/admin/BlogModule';
 import type { LeadStatus } from '@/lib/supabase/types';
 import type { VerifiedProject } from '@/lib/config/site';
 import CommandPalette from './admin/CommandPalette';
@@ -127,6 +130,7 @@ interface AdminDashboardProps {
   migrationNeeded?: boolean;
   initialActivities?: ActivityItem[];
   initialNotes?: NoteItem[];
+  initialBlogPosts?: AdminBlogPost[];
 }
 
 const LABEL_CLS =
@@ -153,6 +157,7 @@ const NAV_GROUPS: {
       { key: 'analytics', label: 'Analytics', icon: BarChart3 },
       { key: 'communications', label: 'Communications', icon: MessageSquare },
       { key: 'portfolio', label: 'Portfolio', icon: Layers },
+      { key: 'blog', label: 'Blog', icon: FileText },
     ],
   },
   {
@@ -168,6 +173,7 @@ const NAV_GROUPS: {
 export default function AdminDashboard({
   initialLeads,
   initialProjects,
+  initialBlogPosts = [],
   initialClients = [],
   initialCrmProjects = [],
   initialTasks = [],
@@ -1183,6 +1189,10 @@ export default function AdminDashboard({
                 ))}
               </div>
             </div>
+          )}
+
+          {activeTab === 'blog' && (
+            <BlogModule initialPosts={initialBlogPosts} notify={notify} />
           )}
 
           {activeTab === 'team' && (

@@ -7,10 +7,120 @@ export interface BlogPostEntry {
   reading_time_mins: number;
   published_at: string;
   updated_at: string;
+  author?: string;
+  featured?: boolean;
   content: string;
 }
 
 export const FALLBACK_BLOG_POSTS: BlogPostEntry[] = [
+  {
+    id: 'b7',
+    slug: 'how-much-does-website-development-cost-in-india',
+    title: 'How Much Does Website Development Cost in India?',
+    excerpt:
+      'Understand what actually drives website development pricing in India—scope, architecture, custom features, integrations, and ongoing maintenance—without misleading fixed packages.',
+    category: 'Web Development',
+    reading_time_mins: 6,
+    published_at: '2026-12-25T09:00:00.000Z',
+    updated_at: '2026-12-25T09:00:00.000Z',
+    author: 'Ashish Yadav',
+    featured: true,
+    content: `**Short Answer:** There is no single fixed price for website development in India. Final project cost depends on the scope of pages, design customization, backend functionality, third-party integrations, performance requirements, and timeline.
+
+*Editorial note: This guide intentionally avoids invented market averages or fixed price brackets so you can evaluate real project quotations accurately.*
+
+## Core Factors That Determine Website Cost
+
+### 1. Project Scope & Page Architecture
+A focused corporate website with core service pages requires far less engineering time than a multi-section platform with dynamic content, client portals, or custom dashboards.
+
+### 2. Custom Engineering vs Template Builders
+Custom Next.js, React, and TypeScript builds require upfront engineering effort, but deliver stronger speed, security, maintainability, and technical SEO foundations than heavy plugin-based templates.
+
+### 3. Integrations & Functional Complexity
+Costs scale when a project needs:
+- Structured lead capture forms with validation and CRM exports
+- Database architecture and authentication (such as PostgreSQL / Supabase with Row-Level Security)
+- Payment gateway integrations (such as Stripe or Razorpay)
+- Automated email workflows or AI-assisted lead qualification
+
+### 4. Technical SEO, Accessibility & Security
+Building semantic HTML, canonical URLs, XML sitemaps, structured JSON-LD data, mobile responsiveness, and HTTP security headers during initial development is more reliable than retrofitting them after launch.
+
+### 5. Ongoing Maintenance & Support
+Post-launch dependency updates, security reviews, monitoring, and incremental feature updates should be scoped separately from the initial build.
+
+## How to Get an Accurate Quotation
+
+Before requesting a quote from any agency, prepare:
+1. Your business goal (leads, bookings, eCommerce, or internal operations)
+2. Estimated pages or user roles
+3. Required integrations (payments, email, CRM, database)
+4. Target launch timeline
+
+At Kelvyra, pricing is strictly **project-based**. Explore our [Web Development services](/web-development) or [request a custom quotation](/contact) based on your actual requirements.`,
+  },
+  {
+    id: 'b8',
+    slug: 'why-every-growing-indian-business-needs-a-professional-website',
+    title: 'Why Every Growing Indian Business Needs a Professional Website',
+    excerpt:
+      'Why relying solely on social media or messaging apps limits discovery, trust, and lead qualification—and how a fast, structured website builds durable growth for Indian businesses.',
+    category: 'Business Growth',
+    reading_time_mins: 5,
+    published_at: '2026-12-24T09:00:00.000Z',
+    updated_at: '2026-12-25T09:00:00.000Z',
+    author: 'Ashish Yadav',
+    content: `**Short Answer:** A professional website gives growing Indian businesses an owned digital asset they fully control—making them discoverable on Google Search and AI assistants, building buyer credibility, and turning visitor intent into structured inquiries.
+
+## 1. Search & AI Discovery Beyond Social Feeds
+Social media posts disappear quickly inside algorithm-driven feeds. A well-structured website with clear service pages, semantic HTML, and accurate metadata stays discoverable whenever potential customers search on Google, Bing, or AI-powered answer engines.
+
+## 2. Credibility Before the First Call
+Modern buyers—both founders and enterprise procurement teams—verify a business online before sending an inquiry. A fast, mobile-friendly website with clear service deliverables, transparent positioning, and working contact options builds trust immediately.
+
+## 3. Structured Lead Capture Instead of Scattered DMs
+Managing inquiries across scattered chat threads makes follow-ups slow and inconsistent. A dedicated website connects structured project intake forms directly to organized workflows so serious inquiries are acknowledged quickly.
+
+## 4. Full Ownership of Brand & Data
+Unlike third-party directories or social platforms that can change rules or reach overnight, your domain, website codebase, analytics, and inquiry data remain completely under your business ownership.
+
+Ready to build a modern website for your Indian business? Review our [Conversion-Focused Business Websites](/services/conversion-focused-websites) or [start a project](/start-a-project).`,
+  },
+  {
+    id: 'b9',
+    slug: 'custom-website-vs-wordpress-which-is-better',
+    title: 'Custom Website vs WordPress: Which Is Better for Your Business?',
+    excerpt:
+      'An honest, balanced comparison of custom Next.js websites and WordPress across speed, security, maintenance, flexibility, and long-term business fit.',
+    category: 'Web Engineering',
+    reading_time_mins: 6,
+    published_at: '2026-12-23T09:00:00.000Z',
+    updated_at: '2026-12-25T09:00:00.000Z',
+    author: 'Ashish Yadav',
+    content: `**Short Answer:** WordPress fits teams that want a familiar plugin-driven CMS for frequent self-service editing on simple content sites. Custom Next.js websites fit businesses that prioritize speed, lower security surface, clean code maintainability, and tailored web application features.
+
+## Side-by-Side Comparison
+
+| Criteria | Custom Website (Next.js / React) | WordPress |
+|---|---|---|
+| **Performance** | Minimal client JS, fast server rendering & edge delivery | Depends heavily on theme quality, hosting, and plugin count |
+| **Security Surface** | No public plugin ecosystem vulnerabilities or \`wp-admin\` attack surface | Requires disciplined core, theme, and plugin patching |
+| **Customization** | Built specifically around your UI, forms, and workflows | Flexible via plugins, though heavy customization creates bloat |
+| **Content Editing** | Pair with a headless CMS or structured repo content | Built-in visual admin dashboard out of the box |
+| **Long-Term Maintenance** | Dependency updates and versioned Git workflows | Ongoing plugin compatibility and security monitoring |
+
+## When WordPress Makes Sense
+- Your team needs quick, self-managed visual blog publishing without developer involvement
+- You are launching a straightforward brochure site with minimal custom backend logic
+
+## When a Custom Website Makes Sense
+- Performance, Core Web Vitals, and clean technical SEO are core priorities
+- You need custom intake flows, dashboards, role-based access control, or database integrations
+- You want to avoid fragile third-party plugin stacks
+
+Still deciding which approach fits your goals? Explore our [Website Redesign & Speed Optimization](/services/website-redesign-optimization) service or [contact Kelvyra](/contact) to discuss your requirements.`,
+  },
   {
     id: 'b1',
     slug: 'nextjs-conversion-architecture-b2b',
@@ -125,7 +235,7 @@ A modern B2B website should be discoverable in both Google Search and AI assista
 
 ## 3. Look for Transparent Scoping & Communication
 
-Strong remote partners working from India with global clients provide clear written milestones, asynchronous project updates, direct email access to the builders, and realistic timelines—without fake client logos or inflated guarantees.`,
+Strong remote partners working across India provide clear written milestones, asynchronous project updates, direct email access to the builders, and realistic timelines—without fake client logos or inflated guarantees.`,
   },
   {
     id: 'b4',

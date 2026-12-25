@@ -6,6 +6,7 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { isResendConfigured } from '@/lib/email';
 import AdminDashboard from '@/components/AdminDashboard';
 import { getPortfolioProjects } from '@/actions/portfolio';
+import { getBlogPosts } from '@/actions/blog';
 import { getMockLeads, getMockActivities, getMockNotes } from '@/lib/storage/mock-leads';
 import type { CrmClient, CrmProject } from '@/actions/crm';
 import type {
@@ -92,7 +93,10 @@ export default async function AdminPage() {
   let serviceRoleMissing = false;
   let migrationNeeded = false;
 
-  const projects = await getPortfolioProjects();
+  const [projects, blogPosts] = await Promise.all([
+    getPortfolioProjects(),
+    getBlogPosts(true),
+  ]);
 
   if (isConfigured) {
     const adminClient = createAdminClient();
@@ -167,6 +171,7 @@ export default async function AdminPage() {
     <AdminDashboard
       initialLeads={leads}
       initialProjects={projects}
+      initialBlogPosts={blogPosts}
       initialClients={clients}
       initialCrmProjects={crmProjects}
       initialTasks={tasks}

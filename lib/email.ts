@@ -115,7 +115,7 @@ export async function sendInquiryAutoReply(email: string, name: string, serviceT
           <p>This is an automated receipt confirming that your project inquiry regarding <strong>${serviceType}</strong> has been received by our technical team in Lucknow.</p>
           <p>We will analyze the details and follow up with a technical assessment within 24 hours.</p>
           <br />
-          <p style="color: #94a3b8; font-size: 0.85rem;">© 2026 Kelvyra. Built in Lucknow &bull; Working remotely worldwide.</p>
+          <p style="color: #94a3b8; font-size: 0.85rem;">© 2026 Kelvyra. Built in Lucknow &bull; Serving businesses exclusively in India.</p>
         </div>
       `,
     });

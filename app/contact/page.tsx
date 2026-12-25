@@ -77,7 +77,7 @@ export default function ContactPage() {
               Contact Kelvyra
             </h1>
             <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed max-w-2xl">
-              Looking for custom Web Development, verified B2B Lead Generation &amp; Data Research, or both? Share your brief directly below or email our team.
+              Looking for custom Web Development, verified B2B Lead Generation &amp; Data Research, or both? Share your brief directly below or email our team. Kelvyra serves businesses exclusively in India — we do not take on international or worldwide projects.
             </p>
           </div>
         </div>

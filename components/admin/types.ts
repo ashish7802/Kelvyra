@@ -10,6 +10,7 @@ export type AdminTab =
   | 'analytics'
   | 'communications'
   | 'portfolio'
+  | 'blog'
   | 'team'
   | 'notifications'
   | 'settings';

@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   ArrowRight,
   MapPin,
@@ -17,7 +18,7 @@ import { SITE_CONFIG, SITE_URL } from '@/lib/config/site';
 export const metadata: Metadata = {
   title: { absolute: 'About Kelvyra | Web & B2B Data Agency' },
   description:
-    'Meet Kelvyra, a Lucknow-based agency building custom web platforms and delivering verified B2B data research for global businesses.',
+    'Meet Kelvyra, founded by Ashish Yadav in Lucknow, building custom websites, web applications, and AI-powered solutions for businesses across India.',
   keywords: [
     'about Kelvyra',
     'digital growth agency',
@@ -113,13 +114,13 @@ export default function AboutPage() {
                 Agency Overview
               </span>
               <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-white tracking-tight leading-[1.08] mt-4 mb-6">
-                A specialist agency built for{' '}
+                Building Digital Solutions for{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#22D3EE] via-[#38BDF8] to-[#34D399]">
-                  revenue-critical execution.
+                  Businesses Across India.
                 </span>
               </h1>
               <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed max-w-2xl mb-8">
-                Kelvyra is an independent digital growth agency headquartered in Lucknow, India. We combine custom Web Development with verified B2B Lead Generation &amp; Data Research to strengthen both inbound conversion and outbound pipeline.
+                Based in Lucknow, Kelvyra provides custom website development, web applications, and AI-powered business solutions exclusively for businesses in India. We do not offer international or worldwide services.
               </p>
               <div className="flex flex-wrap items-center gap-3.5">
                 <Link href="/start-a-project" className="btn-primary">
@@ -169,7 +170,7 @@ export default function AboutPage() {
                       Delivery Model
                     </span>
                     <span className="text-sm font-semibold text-white text-right">
-                      Remote Worldwide
+                      India Only (No International Clients)
                     </span>
                   </div>
                   <div className="px-6 py-4 flex items-center justify-between gap-4">
@@ -181,6 +182,56 @@ export default function AboutPage() {
                       Within 24 Business Hours
                     </span>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 1.5 Founder Profile */}
+      <section id="founder" className="section-band py-20 md:py-24 scroll-mt-24">
+        <div className="site-container">
+          <div className="card-studio p-8 sm:p-10 lg:p-12">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="md:col-span-4 lg:col-span-3">
+                <div className="relative aspect-[4/5] w-full max-w-[260px] mx-auto md:mx-0 overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0B1120]">
+                  <Image
+                    src="/founder-ashish-yadav.jpg"
+                    alt="Ashish Yadav — Founder, Kelvyra"
+                    fill
+                    sizes="(max-width: 768px) 260px, 280px"
+                    className="object-cover object-top"
+                    priority
+                  />
+                </div>
+              </div>
+              <div className="md:col-span-8 lg:col-span-9">
+                <span className="agency-eyebrow mb-4">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#06B6D4]" />
+                  Founder Profile
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-3 mb-2">
+                  Ashish Yadav
+                </h2>
+                <p className="text-sm font-mono uppercase tracking-[0.12em] text-[#22D3EE] mb-4">
+                  Founder, Kelvyra &bull; Lucknow, Uttar Pradesh, India
+                </p>
+                <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed max-w-2xl mb-4">
+                  Kelvyra was founded by Ashish Yadav with a vision to help Indian businesses build modern, reliable, and performance-focused digital solutions.
+                </p>
+                <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed max-w-2xl mb-6">
+                  We specialize in custom websites, web applications, and AI-powered business solutions designed to solve real business challenges.
+                </p>
+                <div className="inline-flex flex-wrap items-center gap-4 text-xs text-[#94A3B8] pt-4 border-t border-white/[0.08]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-[#22D3EE]" />
+                    Headquartered in Lucknow, Uttar Pradesh, India
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Globe className="w-3.5 h-3.5 text-[#34D399]" />
+                    Serving Businesses Across India
+                  </span>
                 </div>
               </div>
             </div>

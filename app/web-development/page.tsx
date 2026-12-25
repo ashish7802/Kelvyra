@@ -97,7 +97,7 @@ export default function WebDevelopmentPage() {
           name: SITE_CONFIG.name,
           url: siteUrl,
         },
-        areaServed: ['India', 'Worldwide'],
+        areaServed: 'India',
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: 'Web Development Services',

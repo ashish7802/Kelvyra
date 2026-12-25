@@ -98,11 +98,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         },
         datePublished: post.published_at,
         dateModified: post.updated_at || post.published_at,
-        author: {
-          '@type': 'Organization',
-          name: SITE_CONFIG.name,
-          url: siteUrl,
-        },
+        author: post.author
+          ? {
+              '@type': 'Person',
+              name: post.author,
+              jobTitle: 'Founder, Kelvyra',
+              url: `${siteUrl}/about#founder`,
+            }
+          : {
+              '@type': 'Organization',
+              name: SITE_CONFIG.name,
+              url: siteUrl,
+            },
         publisher: {
           '@type': 'Organization',
           '@id': `${siteUrl}/#organization`,
@@ -147,6 +154,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <time dateTime={post.published_at}>{formattedDate}</time>
             <span>•</span>
             <span>{post.reading_time_mins} min read</span>
+            {post.author && (
+              <>
+                <span>•</span>
+                <span>By {post.author}</span>
+              </>
+            )}
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
             {post.title}

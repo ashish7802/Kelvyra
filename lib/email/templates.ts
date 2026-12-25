@@ -202,7 +202,7 @@ export function getProspectConfirmationEmail(lead: LeadSubmissionData) {
 
       <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid #f1f5f9;">
         <p style="margin: 0; font-size: 14px; font-weight: 600; color: #0f172a;">Kelvyra Engineering Team</p>
-        <p style="margin: 2px 0 0 0; font-size: 13px; color: #64748b;">Lucknow, Uttar Pradesh, India &bull; Working remotely worldwide</p>
+        <p style="margin: 2px 0 0 0; font-size: 13px; color: #64748b;">Lucknow, Uttar Pradesh, India &bull; Serving businesses exclusively in India</p>
       </div>
     </div>
 
