@@ -126,23 +126,23 @@ CREATE INDEX IF NOT EXISTS idx_communications_created ON public.communications(c
 -- 10. Updated-at triggers
 DROP TRIGGER IF EXISTS set_tasks_updated_at ON public.tasks;
 CREATE TRIGGER set_tasks_updated_at BEFORE UPDATE ON public.tasks
-    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+    FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
 DROP TRIGGER IF EXISTS set_invoices_updated_at ON public.invoices;
 CREATE TRIGGER set_invoices_updated_at BEFORE UPDATE ON public.invoices
-    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+    FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
 DROP TRIGGER IF EXISTS set_expenses_updated_at ON public.expenses;
 CREATE TRIGGER set_expenses_updated_at BEFORE UPDATE ON public.expenses
-    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+    FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
 DROP TRIGGER IF EXISTS set_email_templates_updated_at ON public.email_templates;
 CREATE TRIGGER set_email_templates_updated_at BEFORE UPDATE ON public.email_templates
-    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+    FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
 DROP TRIGGER IF EXISTS set_agency_settings_updated_at ON public.agency_settings;
 CREATE TRIGGER set_agency_settings_updated_at BEFORE UPDATE ON public.agency_settings
-    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+    FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
 -- 11. Strict RLS using public.is_kelvyra_admin()
 ALTER TABLE public.tasks ENABLE ROW LEVEL SECURITY;
