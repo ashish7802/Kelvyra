@@ -1,39 +1,19 @@
 'use server';
 
-import { createClient } from '@/lib/supabase/server';
+import { createAdminClient } from '@/lib/supabase/admin';
+import { verifyAdminSession } from '@/actions/admin-leads';
 import { revalidatePath } from 'next/cache';
 import { estimateReadingTime } from '@/lib/utils';
 
-const ALLOWED_ROLES = new Set(['owner', 'admin', 'manager']);
-
-// Helper to authenticate & authorize admin calls strictly via ADMIN_EMAIL or admin_profiles role
-async function verifyAdmin() {
-  const supabase = await createClient();
+async function getAuthorizedAdminDb() {
+  const auth = await verifyAdminSession();
+  if (!auth.authorized) {
+    throw new Error(auth.error || 'Unauthorized admin invocation.');
+  }
+  const supabase = createAdminClient();
   if (!supabase) {
-    throw new Error('Supabase is not configured in this environment.');
+    throw new Error('SUPABASE_SERVICE_ROLE_KEY is missing in this environment.');
   }
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user || !user.email) {
-    throw new Error('Unauthorized admin invocation.');
-  }
-
-  const allowedEmail = (process.env.ADMIN_EMAIL || 'ashish@kelvyra.in').toLowerCase();
-  const isOwnerEmail = user.email.toLowerCase() === allowedEmail;
-
-  if (!isOwnerEmail) {
-    const { data: profile } = await supabase
-      .from('admin_profiles')
-      .select('role, is_active')
-      .eq('id', user.id)
-      .maybeSingle();
-
-    if (!profile || !profile.is_active || !ALLOWED_ROLES.has(profile.role)) {
-      throw new Error('Forbidden: Admin role required.');
-    }
-  }
-
   return supabase;
 }
 
@@ -47,7 +27,7 @@ export async function upsertBlogPost(formData: {
   tags: string[];
   published: boolean;
 }) {
-  const supabase = await verifyAdmin();
+  const supabase = await getAuthorizedAdminDb();
   const readingTime = estimateReadingTime(formData.content);
 
   const payload = {
@@ -77,7 +57,7 @@ export async function upsertBlogPost(formData: {
 }
 
 export async function deleteBlogPost(id: string) {
-  const supabase = await verifyAdmin();
+  const supabase = await getAuthorizedAdminDb();
   const { error } = await supabase.from('blog').delete().eq('id', id);
   if (error) {
     return { success: false, error: error.message };
@@ -90,7 +70,7 @@ export async function updateContactStatus(
   id: string,
   status: 'pending' | 'reviewed' | 'archived'
 ) {
-  const supabase = await verifyAdmin();
+  const supabase = await getAuthorizedAdminDb();
   const { error } = await supabase.from('contacts').update({ status }).eq('id', id);
   if (error) {
     return { success: false, error: error.message };
@@ -100,7 +80,7 @@ export async function updateContactStatus(
 }
 
 export async function updateSubscriberStatus(id: string, active: boolean) {
-  const supabase = await verifyAdmin();
+  const supabase = await getAuthorizedAdminDb();
   const { error } = await supabase.from('newsletter').update({ active }).eq('id', id);
   if (error) {
     return { success: false, error: error.message };

@@ -139,38 +139,38 @@ CREATE POLICY "Allow public read on published portfolio projects"
     FOR SELECT
     USING (published = true);
 
--- 2. Authenticated Admin full access
+-- 2. Authenticated Admin full access (restricted to owner email; run 20261224_admin_rbac_crm.sql for multi-admin RBAC)
 DROP POLICY IF EXISTS "Allow authenticated admin full access on leads" ON leads;
 CREATE POLICY "Allow authenticated admin full access on leads"
     ON leads
     FOR ALL
     TO authenticated
-    USING (true)
-    WITH CHECK (true);
+    USING (lower(coalesce(auth.jwt() ->> 'email', '')) = 'ashish@kelvyra.in')
+    WITH CHECK (lower(coalesce(auth.jwt() ->> 'email', '')) = 'ashish@kelvyra.in');
 
 DROP POLICY IF EXISTS "Allow authenticated admin full access on activities" ON lead_activities;
 CREATE POLICY "Allow authenticated admin full access on activities"
     ON lead_activities
     FOR ALL
     TO authenticated
-    USING (true)
-    WITH CHECK (true);
+    USING (lower(coalesce(auth.jwt() ->> 'email', '')) = 'ashish@kelvyra.in')
+    WITH CHECK (lower(coalesce(auth.jwt() ->> 'email', '')) = 'ashish@kelvyra.in');
 
 DROP POLICY IF EXISTS "Allow authenticated admin full access on notes" ON lead_notes;
 CREATE POLICY "Allow authenticated admin full access on notes"
     ON lead_notes
     FOR ALL
     TO authenticated
-    USING (true)
-    WITH CHECK (true);
+    USING (lower(coalesce(auth.jwt() ->> 'email', '')) = 'ashish@kelvyra.in')
+    WITH CHECK (lower(coalesce(auth.jwt() ->> 'email', '')) = 'ashish@kelvyra.in');
 
 DROP POLICY IF EXISTS "Allow authenticated admin full access on portfolio" ON portfolio_projects;
 CREATE POLICY "Allow authenticated admin full access on portfolio"
     ON portfolio_projects
     FOR ALL
     TO authenticated
-    USING (true)
-    WITH CHECK (true);
+    USING (lower(coalesce(auth.jwt() ->> 'email', '')) = 'ashish@kelvyra.in')
+    WITH CHECK (lower(coalesce(auth.jwt() ->> 'email', '')) = 'ashish@kelvyra.in');
 
 -- NOTE ON SERVICE ROLE ACCESS:
 -- Server actions in /actions/ use SUPABASE_SERVICE_ROLE_KEY to perform backend-only

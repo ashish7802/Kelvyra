@@ -1,13 +1,30 @@
 'use server';
 
 import { z } from 'zod';
-import { createClient } from '@/lib/supabase/server';
+import { headers } from 'next/headers';
+import { createAdminClient } from '@/lib/supabase/admin';
+import { isSupabaseConfigured } from '@/lib/supabase/client';
+import { checkRateLimit } from '@/lib/security/rate-limit';
 
 const NewsletterSchema = z.object({
-  email: z.string().email('Please submit a valid corporate email.'),
+  email: z.string().trim().email('Please submit a valid corporate email.'),
 });
 
 export async function subscribeNewsletter(prevState: unknown, formData: FormData) {
+  const headersList = await headers();
+  const clientIp =
+    headersList.get('x-forwarded-for')?.split(',')[0].trim() ||
+    headersList.get('x-real-ip') ||
+    'unknown-client';
+
+  const rateLimit = checkRateLimit(`newsletter-sub:${clientIp}`, 6, 15 * 60 * 1000);
+  if (!rateLimit.success) {
+    return {
+      success: false,
+      message: 'Too many subscription attempts. Please wait a few minutes.',
+    };
+  }
+
   const email = formData.get('email') as string;
 
   // Validate fields
@@ -21,13 +38,19 @@ export async function subscribeNewsletter(prevState: unknown, formData: FormData
   }
 
   try {
-    const supabase = await createClient();
-
     // Fallback if Supabase is unconfigured
-    if (!supabase) {
+    if (!isSupabaseConfigured()) {
       return {
         success: true,
         message: 'Subscribed. Secure updates incoming.',
+      };
+    }
+
+    const supabase = createAdminClient();
+    if (!supabase) {
+      return {
+        success: false,
+        message: 'Database service unavailable. Please try again later.',
       };
     }
 
@@ -60,6 +83,12 @@ export async function subscribeNewsletter(prevState: unknown, formData: FormData
       ]);
 
     if (insertError) {
+      if (insertError.code === '23505') {
+        return {
+          success: true,
+          message: 'This email is already registered for secure updates.',
+        };
+      }
       console.error('Newsletter database insertion failure:', insertError.message);
       return {
         success: false,

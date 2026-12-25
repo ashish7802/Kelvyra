@@ -76,6 +76,9 @@ export async function deleteLeadAction(leadId: string) {
   if (!auth.authorized) {
     return { success: false, message: auth.error || 'Unauthorized' };
   }
+  if (auth.role && !['owner', 'admin'].includes(auth.role)) {
+    return { success: false, message: 'Only owners or admins can delete leads.' };
+  }
 
   if (!isSupabaseConfigured()) {
     return { success: true, message: 'Lead removed (preview mode).' };
@@ -217,6 +220,9 @@ export async function deleteClientAction(clientId: string) {
   if (!auth.authorized) {
     return { success: false, message: auth.error || 'Unauthorized' };
   }
+  if (auth.role && !['owner', 'admin'].includes(auth.role)) {
+    return { success: false, message: 'Only owners or admins can delete clients.' };
+  }
 
   if (!isSupabaseConfigured()) {
     return { success: true, message: 'Client removed (preview mode).' };
@@ -287,6 +293,9 @@ export async function deleteClientProjectAction(projectId: string) {
   const auth = await verifyAdminSession();
   if (!auth.authorized) {
     return { success: false, message: auth.error || 'Unauthorized' };
+  }
+  if (auth.role && !['owner', 'admin'].includes(auth.role)) {
+    return { success: false, message: 'Only owners or admins can delete projects.' };
   }
 
   if (!isSupabaseConfigured()) {

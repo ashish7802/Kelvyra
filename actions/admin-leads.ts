@@ -16,10 +16,22 @@ import {
 /**
  * Validates that the current caller is authenticated and authorized as an administrator.
  */
-export async function verifyAdminSession(): Promise<{ authorized: boolean; email?: string; error?: string }> {
+export async function verifyAdminSession(): Promise<{
+  authorized: boolean;
+  email?: string;
+  role?: 'owner' | 'admin' | 'manager';
+  error?: string;
+}> {
   if (!isSupabaseConfigured()) {
-    // When Supabase is not configured, permit preview/demo access
-    return { authorized: true, email: process.env.ADMIN_EMAIL || 'ashish@kelvyra.in' };
+    if (process.env.NODE_ENV === 'production') {
+      return { authorized: false, error: 'Authentication service is not configured.' };
+    }
+    // In non-production local preview without Supabase, permit demo access
+    return {
+      authorized: true,
+      email: process.env.ADMIN_EMAIL || 'ashish@kelvyra.in',
+      role: 'owner',
+    };
   }
 
   const supabase = await createClient();
@@ -34,7 +46,7 @@ export async function verifyAdminSession(): Promise<{ authorized: boolean; email
 
   const configuredAdminEmail = (process.env.ADMIN_EMAIL || 'ashish@kelvyra.in').toLowerCase();
   if (user.email.toLowerCase() === configuredAdminEmail) {
-    return { authorized: true, email: user.email };
+    return { authorized: true, email: user.email, role: 'owner' };
   }
 
   // Fallback: check role-based admin_profiles table
@@ -45,7 +57,11 @@ export async function verifyAdminSession(): Promise<{ authorized: boolean; email
     .maybeSingle();
 
   if (profile && profile.is_active && ['owner', 'admin', 'manager'].includes(profile.role)) {
-    return { authorized: true, email: user.email };
+    return {
+      authorized: true,
+      email: user.email,
+      role: profile.role as 'owner' | 'admin' | 'manager',
+    };
   }
 
   return { authorized: false, error: 'Access restricted to authorized Kelvyra administrators.' };

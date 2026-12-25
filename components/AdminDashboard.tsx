@@ -576,14 +576,14 @@ export default function AdminDashboard({
   const handleSavePortfolio = (e: React.FormEvent) => {
     e.preventDefault();
     startTransition(async () => {
-      const payload = {
-        id: portfolioForm.id || `proj-${Date.now()}`,
+      const payload: Partial<VerifiedProject> = {
+        id: portfolioForm.id,
         slug:
           portfolioForm.slug ||
           (portfolioForm.title || 'project').toLowerCase().replace(/[^a-z0-9]+/g, '-'),
         title: portfolioForm.title || 'Untitled',
         category: portfolioForm.category || 'Web Engineering',
-        project_type: portfolioForm.projectType || 'Reference Architecture',
+        projectType: portfolioForm.projectType || 'Reference Architecture',
         summary: portfolioForm.summary || '',
         challenge: portfolioForm.challenge || '',
         solution: portfolioForm.solution || '',
@@ -591,24 +591,24 @@ export default function AdminDashboard({
         technologies: techInput.split(',').map((s) => s.trim()).filter(Boolean),
         featured: Boolean(portfolioForm.featured),
         published: portfolioForm.published ?? true,
-        live_url: portfolioForm.liveUrl || undefined,
+        liveUrl: portfolioForm.liveUrl || undefined,
       };
       const res = await upsertPortfolioProject(payload);
       if (res.success) {
         const mapped: VerifiedProject = {
-          id: payload.id,
-          slug: payload.slug,
-          title: payload.title,
-          category: payload.category,
-          projectType: payload.project_type,
-          summary: payload.summary,
-          challenge: payload.challenge,
-          solution: payload.solution,
-          deliverables: payload.deliverables,
-          technologies: payload.technologies,
-          featured: payload.featured,
-          published: payload.published,
-          liveUrl: payload.live_url,
+          id: payload.id || `proj-${Date.now()}`,
+          slug: payload.slug!,
+          title: payload.title!,
+          category: payload.category!,
+          projectType: payload.projectType!,
+          summary: payload.summary!,
+          challenge: payload.challenge!,
+          solution: payload.solution!,
+          deliverables: payload.deliverables!,
+          technologies: payload.technologies!,
+          featured: Boolean(payload.featured),
+          published: Boolean(payload.published),
+          liveUrl: payload.liveUrl,
         };
         setPortfolio((prev) =>
           prev.some((p) => p.id === mapped.id)

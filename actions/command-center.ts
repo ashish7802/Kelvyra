@@ -6,6 +6,7 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { isSupabaseConfigured } from '@/lib/supabase/client';
 import { verifyAdminSession } from '@/actions/admin-leads';
 import { calculateLeadScore } from '@/lib/scoring/lead-score';
+import { addMockLead } from '@/lib/storage/mock-leads';
 import type { LeadStatus } from '@/lib/supabase/types';
 import type {
   AgencySettingsItem,
@@ -69,8 +70,7 @@ export async function createLeadAdminAction(input: unknown) {
   });
 
   if (!isSupabaseConfigured()) {
-    const lead: LeadItem = {
-      id: `lead-${Date.now()}`,
+    const created = addMockLead({
       full_name: d.full_name,
       email: d.email,
       phone: d.phone || null,
@@ -79,15 +79,20 @@ export async function createLeadAdminAction(input: unknown) {
       service_interests: d.service_interests,
       budget_range: d.budget_range,
       timeline: d.timeline,
+      business_challenge: null,
       project_description: d.project_description,
       referral_source: d.referral_source || 'Manual',
-      location: d.location || null,
+      privacy_consent: true,
       assigned_to: d.assigned_to || auth.email || null,
       status: d.status as LeadStatus,
       score: scoring.score,
       priority: scoring.priority,
       scoring_reasons: scoring.reasons,
-      created_at: new Date().toISOString(),
+      ai_summary: null,
+    });
+    const lead: LeadItem = {
+      ...created,
+      location: d.location || null,
     };
     return { success: true, lead, message: 'Lead created (preview mode).' };
   }

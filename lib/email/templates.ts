@@ -2,13 +2,47 @@ import { LeadSubmissionData } from '../validation/lead';
 import { LeadScoreResult } from '../scoring/lead-score';
 import { SITE_CONFIG } from '../config/site';
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function sanitizeHttpUrl(rawUrl: string): string | null {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return null;
+  const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  try {
+    const parsed = new URL(candidate);
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      return parsed.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export function getAdminNotificationEmail(
   lead: LeadSubmissionData,
   scoreResult: LeadScoreResult,
   leadId: string
 ) {
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.kelvyra.in').replace(/\/$/, '');
-  const adminLeadUrl = `${siteUrl}/admin/leads/${leadId}`;
+  const adminLeadUrl = `${siteUrl}/admin`;
+  const safeName = escapeHtml(lead.fullName);
+  const safeEmail = escapeHtml(lead.email);
+  const safeCompany = escapeHtml(lead.companyName || 'Not specified');
+  const safeWebsiteUrl = lead.websiteUrl ? sanitizeHttpUrl(lead.websiteUrl) : null;
+  const safeWebsiteLabel = lead.websiteUrl ? escapeHtml(lead.websiteUrl) : '';
+  const safeServices = escapeHtml(lead.serviceInterests.join(', '));
+  const safeBudget = escapeHtml(lead.budgetRange);
+  const safeTimeline = escapeHtml(lead.timeline);
+  const safeDescription = escapeHtml(lead.projectDescription);
+  const safePriority = escapeHtml(scoreResult.priority);
 
   const priorityColor =
     scoreResult.priority === 'urgent'
@@ -24,7 +58,7 @@ export function getAdminNotificationEmail(
 <html>
 <head>
   <meta charset="utf-8">
-  <title>New Lead Inbound: ${lead.fullName}</title>
+  <title>New Lead Inbound: ${safeName}</title>
 </head>
 <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f8fafc; margin: 0; padding: 24px; color: #0f172a;">
   <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden;">
@@ -41,7 +75,7 @@ export function getAdminNotificationEmail(
           <div style="font-size: 24px; font-weight: 800; color: #0b0f19;">${scoreResult.score}<span style="font-size: 14px; font-weight: 500; color: #64748b;"> / 100</span></div>
         </div>
         <div style="background-color: ${priorityColor}; color: #ffffff; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.05em;">
-          ${scoreResult.priority} PRIORITY
+          ${safePriority} PRIORITY
         </div>
       </div>
 
@@ -49,38 +83,38 @@ export function getAdminNotificationEmail(
       <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 20px;">
         <tr>
           <td style="padding: 8px 0; color: #64748b; width: 35%; border-bottom: 1px solid #f1f5f9;">Prospect Name:</td>
-          <td style="padding: 8px 0; font-weight: 600; color: #0f172a; border-bottom: 1px solid #f1f5f9;">${lead.fullName}</td>
+          <td style="padding: 8px 0; font-weight: 600; color: #0f172a; border-bottom: 1px solid #f1f5f9;">${safeName}</td>
         </tr>
         <tr>
           <td style="padding: 8px 0; color: #64748b; border-bottom: 1px solid #f1f5f9;">Corporate Email:</td>
-          <td style="padding: 8px 0; font-weight: 600; color: #0f172a; border-bottom: 1px solid #f1f5f9;"><a href="mailto:${lead.email}" style="color: #0284c7; text-decoration: none;">${lead.email}</a></td>
+          <td style="padding: 8px 0; font-weight: 600; color: #0f172a; border-bottom: 1px solid #f1f5f9;"><a href="mailto:${safeEmail}" style="color: #0284c7; text-decoration: none;">${safeEmail}</a></td>
         </tr>
         <tr>
           <td style="padding: 8px 0; color: #64748b; border-bottom: 1px solid #f1f5f9;">Company:</td>
-          <td style="padding: 8px 0; font-weight: 600; color: #0f172a; border-bottom: 1px solid #f1f5f9;">${lead.companyName || 'Not specified'}</td>
+          <td style="padding: 8px 0; font-weight: 600; color: #0f172a; border-bottom: 1px solid #f1f5f9;">${safeCompany}</td>
         </tr>
         <tr>
           <td style="padding: 8px 0; color: #64748b; border-bottom: 1px solid #f1f5f9;">Existing Site:</td>
-          <td style="padding: 8px 0; font-weight: 600; color: #0f172a; border-bottom: 1px solid #f1f5f9;">${lead.websiteUrl ? `<a href="${lead.websiteUrl.startsWith('http') ? lead.websiteUrl : 'https://' + lead.websiteUrl}" target="_blank" style="color: #0284c7;">${lead.websiteUrl}</a>` : 'None provided'}</td>
+          <td style="padding: 8px 0; font-weight: 600; color: #0f172a; border-bottom: 1px solid #f1f5f9;">${safeWebsiteUrl ? `<a href="${escapeHtml(safeWebsiteUrl)}" target="_blank" style="color: #0284c7;">${safeWebsiteLabel}</a>` : 'None provided'}</td>
         </tr>
         <tr>
           <td style="padding: 8px 0; color: #64748b; border-bottom: 1px solid #f1f5f9;">Services Requested:</td>
-          <td style="padding: 8px 0; font-weight: 600; color: #0f172a; border-bottom: 1px solid #f1f5f9;">${lead.serviceInterests.join(', ')}</td>
+          <td style="padding: 8px 0; font-weight: 600; color: #0f172a; border-bottom: 1px solid #f1f5f9;">${safeServices}</td>
         </tr>
         <tr>
           <td style="padding: 8px 0; color: #64748b; border-bottom: 1px solid #f1f5f9;">Budget Tier:</td>
-          <td style="padding: 8px 0; font-weight: 600; color: #0f172a; border-bottom: 1px solid #f1f5f9;">${lead.budgetRange}</td>
+          <td style="padding: 8px 0; font-weight: 600; color: #0f172a; border-bottom: 1px solid #f1f5f9;">${safeBudget}</td>
         </tr>
         <tr>
           <td style="padding: 8px 0; color: #64748b; border-bottom: 1px solid #f1f5f9;">Target Timeline:</td>
-          <td style="padding: 8px 0; font-weight: 600; color: #0f172a; border-bottom: 1px solid #f1f5f9;">${lead.timeline}</td>
+          <td style="padding: 8px 0; font-weight: 600; color: #0f172a; border-bottom: 1px solid #f1f5f9;">${safeTimeline}</td>
         </tr>
       </table>
 
       <!-- Project Description -->
       <div style="background: #f8fafc; border-left: 3px solid #06b6d4; padding: 14px 16px; border-radius: 0 8px 8px 0; margin-bottom: 24px;">
         <div style="font-size: 12px; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 6px;">Project Specifications:</div>
-        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #1e293b; white-space: pre-wrap;">${lead.projectDescription}</p>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #1e293b; white-space: pre-wrap;">${safeDescription}</p>
       </div>
 
       <!-- Action Button -->
@@ -122,6 +156,10 @@ Admin Lead URL: ${adminLeadUrl}
 
 export function getProspectConfirmationEmail(lead: LeadSubmissionData) {
   const firstName = lead.fullName.split(' ')[0] || lead.fullName;
+  const safeFirstName = escapeHtml(firstName);
+  const safeServices = escapeHtml(lead.serviceInterests.join(', '));
+  const safeTimeline = escapeHtml(lead.timeline);
+  const safeBudget = escapeHtml(lead.budgetRange);
 
   const html = `
 <!DOCTYPE html>
@@ -138,7 +176,7 @@ export function getProspectConfirmationEmail(lead: LeadSubmissionData) {
     </div>
 
     <div style="padding: 28px 24px;">
-      <p style="font-size: 16px; line-height: 1.6; margin-top: 0;">Hello ${firstName},</p>
+      <p style="font-size: 16px; line-height: 1.6; margin-top: 0;">Hello ${safeFirstName},</p>
 
       <p style="font-size: 15px; line-height: 1.6; color: #334155;">
         Thank you for reaching out to Kelvyra. We have securely received your project specifications and requirements.
@@ -146,9 +184,9 @@ export function getProspectConfirmationEmail(lead: LeadSubmissionData) {
 
       <div style="background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; padding: 18px; margin: 20px 0;">
         <h3 style="margin: 0 0 10px 0; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; color: #475569;">Inquiry Summary</h3>
-        <p style="margin: 4px 0; font-size: 14px; color: #0f172a;"><strong>Requested:</strong> ${lead.serviceInterests.join(', ')}</p>
-        <p style="margin: 4px 0; font-size: 14px; color: #0f172a;"><strong>Target Timeline:</strong> ${lead.timeline}</p>
-        <p style="margin: 4px 0; font-size: 14px; color: #0f172a;"><strong>Budget Tier:</strong> ${lead.budgetRange}</p>
+        <p style="margin: 4px 0; font-size: 14px; color: #0f172a;"><strong>Requested:</strong> ${safeServices}</p>
+        <p style="margin: 4px 0; font-size: 14px; color: #0f172a;"><strong>Target Timeline:</strong> ${safeTimeline}</p>
+        <p style="margin: 4px 0; font-size: 14px; color: #0f172a;"><strong>Budget Tier:</strong> ${safeBudget}</p>
       </div>
 
       <h3 style="font-size: 15px; color: #0f172a; margin: 20px 0 8px 0;">What happens next?</h3>

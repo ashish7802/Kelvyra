@@ -1,10 +1,12 @@
 'use server';
 
 import { z } from 'zod';
+import { headers } from 'next/headers';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { isSupabaseConfigured } from '@/lib/supabase/client';
 import { isResendConfigured, sendInquiryAutoReply, sendAdminInquiryNotification } from '@/lib/email';
 import { calculateLeadScore } from '@/lib/scoring/lead-score';
+import { checkRateLimit } from '@/lib/security/rate-limit';
 import { addMockLead } from '@/lib/storage/mock-leads';
 
 const ContactSchema = z.object({
@@ -27,6 +29,20 @@ export async function submitInquiry(prevState: unknown, formData: FormData) {
   // Spam Honeypot Check
   if (website_confirm && website_confirm.length > 0) {
     return { success: true, message: 'Inquiry received.' };
+  }
+
+  // Rate Limiting Check
+  const headersList = await headers();
+  const clientIp =
+    headersList.get('x-forwarded-for')?.split(',')[0].trim() ||
+    headersList.get('x-real-ip') ||
+    'unknown-client';
+  const rateLimit = checkRateLimit(`contact-submit:${clientIp}`, 6, 15 * 60 * 1000);
+  if (!rateLimit.success) {
+    return {
+      success: false,
+      message: 'Too many submissions received. Please wait a few minutes before trying again.',
+    };
   }
 
   // Validate fields

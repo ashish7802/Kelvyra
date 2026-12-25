@@ -39,7 +39,7 @@ export async function getPortfolioProjects(includeUnpublished = false): Promise<
     id: item.id,
     slug: item.slug,
     title: item.title,
-    category: item.technologies?.[0] || 'Web Systems',
+    category: item.category || item.technologies?.[0] || 'Web Systems',
     projectType: item.project_type || 'Concept Project / Product Demo',
     summary: item.summary,
     challenge: item.challenge,
@@ -73,6 +73,8 @@ export async function upsertPortfolioProject(project: Partial<VerifiedProject>) 
   const payload = {
     slug,
     title: project.title || 'Untitled Project',
+    category: project.category || 'Web Systems',
+    project_type: project.projectType || 'Concept Project / Product Demo',
     summary: project.summary || '',
     challenge: project.challenge || '',
     solution: project.solution || '',
@@ -83,22 +85,30 @@ export async function upsertPortfolioProject(project: Partial<VerifiedProject>) 
     project_url: project.liveUrl || null,
   };
 
-  if (project.id && !project.id.startsWith('proj-')) {
-    const { error } = await supabase
+  if (project.id) {
+    const { data: existing } = await supabase
       .from('portfolio_projects')
-      .update(payload)
-      .eq('id', project.id);
+      .select('id')
+      .eq('id', project.id)
+      .maybeSingle();
 
-    if (error) return { success: false, message: error.message };
-    return { success: true, message: 'Project updated successfully' };
-  } else {
-    const { error } = await supabase
-      .from('portfolio_projects')
-      .insert(payload);
+    if (existing) {
+      const { error } = await supabase
+        .from('portfolio_projects')
+        .update(payload)
+        .eq('id', project.id);
 
-    if (error) return { success: false, message: error.message };
-    return { success: true, message: 'Project created successfully' };
+      if (error) return { success: false, message: error.message };
+      return { success: true, message: 'Project updated successfully' };
+    }
   }
+
+  const { error } = project.id
+    ? await supabase.from('portfolio_projects').insert({ id: project.id, ...payload })
+    : await supabase.from('portfolio_projects').insert(payload);
+
+  if (error) return { success: false, message: error.message };
+  return { success: true, message: 'Project created successfully' };
 }
 
 /**
