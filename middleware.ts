@@ -9,6 +9,16 @@ export async function middleware(request: NextRequest) {
   });
 
   const pathname = request.nextUrl.pathname;
+  const hostname = request.nextUrl.hostname.toLowerCase();
+
+  // Send the admin subdomain's root URL to the protected admin dashboard.
+  // The redirect makes the existing /admin auth middleware run normally.
+  if (hostname === 'admin.kelvyra.in' && pathname === '/') {
+    const url = request.nextUrl.clone();
+    url.pathname = '/admin';
+    return NextResponse.redirect(url);
+  }
+
   const isAdminRoute = pathname.startsWith('/admin') && !pathname.startsWith('/admin/login');
 
   // Skip Supabase auth network round-trip on public & login routes
@@ -93,5 +103,5 @@ export async function middleware(request: NextRequest) {
 
 // Only run auth middleware on protected admin routes — keeps all public pages instant
 export const config = {
-  matcher: ['/admin/:path*'],
+  matcher: ['/', '/admin/:path*'],
 };
