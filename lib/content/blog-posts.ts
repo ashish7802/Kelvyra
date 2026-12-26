@@ -14,6 +14,72 @@ export interface BlogPostEntry {
 
 export const FALLBACK_BLOG_POSTS: BlogPostEntry[] = [
   {
+    id: 'b10',
+    slug: 'how-to-build-an-icp-based-b2b-prospect-list-without-wasting-budget',
+    title: 'How to Build an ICP-Based B2B Prospect List Without Wasting Outbound Budget',
+    excerpt:
+      'A practical framework for defining your Ideal Customer Profile, filtering target accounts, verifying decision-maker contacts, and formatting CRM-ready prospect sheets.',
+    category: 'Lead Generation',
+    reading_time_mins: 6,
+    published_at: '2026-12-26T09:00:00.000Z',
+    updated_at: '2026-12-26T09:00:00.000Z',
+    author: 'Ashish Yadav',
+    featured: true,
+    content: `**Short Answer:** Effective B2B outbound starts with a narrow Ideal Customer Profile (ICP), manual account qualification, verified decision-maker contacts, and clean spreadsheet hygiene—not bulk unverified lists.
+
+## 1. Define Firmographic Boundaries First
+
+Before collecting a single email address, document the exact companies you want to reach:
+- **Industry & Sub-Vertical:** Specify exact niches (e.g., IT Consulting, Industrial Manufacturing, Healthcare Clinics, or Recruitment Agencies).
+- **Geography & Market:** Target regions where your delivery model, timezone, and pricing fit best.
+- **Company Size:** Set realistic headcount or operational maturity filters so outreach matches buyer capacity.
+
+## 2. Map the Right Buyer Roles
+
+Sending the same pitch to generic \`info@\` inboxes wastes domain reputation. Identify the specific decision-maker role for your offer:
+- **Founders & Managing Directors** for agency, website, and growth retainers
+- **VP of Sales / Revenue Operations** for B2B lead intelligence and CRM enrichment
+- **Operations or IT Heads** for internal dashboards and custom workflow automation
+
+## 3. Verify Every Contact Before Import
+
+Run syntax, DNS/MX, and SMTP verification on every work email, deduplicate domains, and standardize columns (\`Company\`, \`Website\`, \`City\`, \`Industry\`, \`Buyer Role\`, \`Email\`, \`Verification Status\`) so your team can import straight into HubSpot, Salesforce, or Pipedrive.
+
+Need a custom-researched prospect list built around your ICP? Explore our [B2B Lead Generation services](/lead-generation) or [request a sample scope](/start-a-project).`,
+  },
+  {
+    id: 'b11',
+    slug: 'technical-seo-and-ai-search-readiness-checklist-for-nextjs-websites',
+    title: 'Technical SEO & AI Search Readiness Checklist for Next.js Websites',
+    excerpt:
+      'Essential technical foundations—canonical tags, sitemaps, JSON-LD structured data, static favicons, and crawler rules—to help Next.js sites rank in Google, Bing, and AI answer engines.',
+    category: 'Web Engineering',
+    reading_time_mins: 5,
+    published_at: '2026-12-26T08:30:00.000Z',
+    updated_at: '2026-12-26T08:30:00.000Z',
+    author: 'Ashish Yadav',
+    featured: true,
+    content: `**Short Answer:** Modern Next.js websites earn consistent visibility across Google, Bing, and AI search assistants when they pair fast server-rendered HTML with clean canonical URLs, accurate JSON-LD schema, permissive \`robots.txt\` rules, and properly sized static favicons.
+
+## 1. Consistent Canonical Host & XML Sitemap
+
+Pick one canonical host (for example, \`https://www.kelvyra.in\`) and enforce it across \`metadataBase\`, canonical \`<link>\` tags, and \`sitemap.xml\`. Mixing apex and \`www\` URLs splits crawl signals across duplicate endpoints.
+
+## 2. Structured Data (JSON-LD) for Brand Entities
+
+Include clean \`Organization\`, \`WebSite\`, \`Service\`, and \`FAQPage\` JSON-LD blocks so search engines and AI systems can verify your business name, headquarters, official logo URL, contact email, and core offerings without ambiguity.
+
+## 3. Search-Engine-Ready Favicons
+
+Provide static, extensioned icon files—including \`/favicon.ico\` (16×16, 32×32, 48×48), \`/favicon-48x48.png\`, and \`/favicon-192x192.png\`—with \`200 OK\` responses and zero \`noindex\` headers so favicon crawlers can reliably display your brand mark in SERPs.
+
+## 4. Crawler Access & Core Web Vitals
+
+Keep public marketing pages server-rendered with minimal client-side JavaScript, verify \`robots.txt\` allows public indexing while excluding \`/admin/\` and \`/api/\`, and submit your sitemap in both Google Search Console and Bing Webmaster Tools.
+
+Planning a fast, search-ready Next.js build? Review our [Web Development capabilities](/web-development) or [contact our engineering team](/contact).`,
+  },
+  {
     id: 'b7',
     slug: 'how-much-does-website-development-cost-in-india',
     title: 'How Much Does Website Development Cost in India?',
